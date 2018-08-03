@@ -493,5 +493,5 @@ The above should do the trick.
 [google-test]: https://github.com/google/googletest
 [cmake-link]: https://cmake.org/
 [wget-link]: https://www.gnu.org/software/wget/
-[tutorial-link]: http://istc-bigdata.org/tiledb/tutorials/
+[tutorial-link]: https://web.archive.org/web/20171230150211/http://istc-bigdata.org:80/tiledb/tutorials/index.html
 [doxygen]: http://www.stack.nl/~dimitri/doxygen/

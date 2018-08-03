@@ -1,1 +1,1 @@
-We are eager to hear your feedback on potential problems you are running into with the software. You can raise your issues on the [TileDB GitHub Issues](https://github.com/Intel-HLS/TileDB/issues). Alternatively, you can contact us at <stavrosp@csail.mit.edu> with email subject **[TileDB-trouble]**.
+We are eager to hear your feedback on potential problems you are running into with the software. You can raise your issues on the [TileDB GitHub Issues](https://github.com/OmicsDataAutomation/TileDB/issues).

@@ -40,4 +40,4 @@ The above should work given that the TileDB header files and libraries are in pa
 
 in case your dynamic linker still cannot locate the TileDB shared library. Please contact us if you encounter any problems.
 
-[build-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
+[build-TileDB]: https://github.com/OmicsDataAutomation/TileDB/wiki/Building-TileDB

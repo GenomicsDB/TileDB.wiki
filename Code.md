@@ -38,7 +38,7 @@ in your build directory and open `doxygen/html/index.html` in your browser. You 
 
 We have set up the [Google Test][google-test] infrastructure for code testing for TileDB. All the tests are in directory `test`. We will be constantly augmenting our tests in the future releases. To run the tests, follow the instructions of the [Building TileDB][build-TileDB] section.
 
-[tiledb-website]: http://istc-bigdata.org/tiledb/ 
-[tiledb-tutorials]: http://istc-bigdata.org/tiledb/tutorials/
-[build-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
+[tiledb-website]: https://web.archive.org/web/20180107202521/http://istc-bigdata.org:80/tiledb/ 
+[tiledb-tutorials]: https://web.archive.org/web/20171230150211/http://istc-bigdata.org:80/tiledb/tutorials/index.html
+[build-TileDB]: https://github.com/OmicsDataAutomation/TileDB/wiki/Building-TileDB
 [google-test]: https://github.com/google/googletest
