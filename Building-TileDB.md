@@ -275,7 +275,15 @@ Please make sure to read the [Compilation Flags](build-flags) and [Troubleshooti
 
 # Build on Mac OS X
 
-Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does not support OpenMP. Therefore, the TileDB builder deactivates OpenMP under Mac OS X, which comes at some small performance cost (e.g., internal sorting is not parallel any more when loading unsorted sparse cells into an array).
+Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does not support OpenMP. Therefore, the TileDB builder deactivates OpenMP under Mac OS X, which comes at some small performance cost (e.g., internal sorting is not parallel any more when loading unsorted sparse cells into an array). 
+To use Xcode with cmake for development, do the following -
+
+* sudo xcode-select --reset
+* xcode-select --install
+* mkdir <TileDB>/build 
+* cd <TileDB>/build
+* cmake -G Xcode ..
+* Double Click on the generated TileDB.xcodeproj folder to get Xcode to open up the project.
 
 ### Step 1 - Install Homebrew
 
