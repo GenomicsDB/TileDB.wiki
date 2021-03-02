@@ -2,11 +2,11 @@
 
 # Development Strategy
 
-We strongly encourage source code contributions. Observe that The TileDB consists of two main branches, **master** and **dev**. The **master** branch is always in sync with the latest release, i.e., we never push code to that branch, unless we are publishing a new release. All code contributions must be performed on the **dev** branch. These contributions may be either minor edits and bug fixes, or new entire feature additions.
+We strongly encourage source code contributions. Observe that The TileDB consists of two main branches, **master** and **develop**. The **master** branch is always in sync with the latest release, i.e., we never push code to that branch, unless we are publishing a new release. All code contributions must be performed on the **develop** branch. These contributions may be either minor edits and bug fixes, or new entire feature additions.
 
 It is recommended to perform small contributions at a time, e.g., one feature at a time, one bug fix at a time, etc, and include unit tests of your new features.
 
-Also please always keep in sync with **dev**. When you pull from our remote branch, please use 
+Also please always keep in sync with **develop**. When you pull from our remote branch, please use 
 
     git pull --rebase <remote_dev_branch> <local_branch>
 
@@ -22,7 +22,7 @@ Please follow the simple procedure below:
 
 ### Step 1 - Fork
 
-[Fork](https://help.github.com/articles/fork-a-repo/) the TileDB **dev** branch.
+[Fork](https://help.github.com/articles/fork-a-repo/) the TileDB **develop** branch.
 
 ### Step 2 - Implement
 
