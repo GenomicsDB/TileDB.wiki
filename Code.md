@@ -14,12 +14,12 @@ The code is organized into the following directories:
 
 If you wish to dive into the implementation details of TileDB, we recommend the following steps:
 * **Step 1 - Learn the TileDB internal mechanics**<br>
-  Visit the [TileDB mechanics][tiledb-mechanics] and read the TileDB Mechanics 101 tutorial.
-* **Step 2 - Run all the TileDB examples**<br>
-  Visit the [TileDB examples][tiledb-examples], read the TileDB C API tutorial, and run all the examples locally. Also try to study the code of the examples.
-* **Step 3 - Learn the C API code**<br>
-  Read through files `core/include/c_api/constants.h`, `core/include/c_api/c_api.h` and `core/src/c_api/c_api.cc`. If support for additional compression algorithms is needed, also read through `core/include/codec/codec.h` and `core/src/codec/coded.cc`.
-* **Step 4 - Dive deeper into the rest of the classes**<br>
+  Visit [TileDB Mechanics][tiledb-mechanics] and read the TileDB Mechanics 101 tutorial.
+* **Step 2 - Learn the C API code**<br>
+  Visit [TileDB API][tiledb-c-api] and read through files `core/include/c_api/constants.h`, `core/include/c_api/c_api.h` and `core/src/c_api/c_api.cc`. If support for additional compression algorithms is needed, also read through `core/include/codec/codec.h` and `core/src/codec/coded.cc`. Visit
+* **Step 3 - Run all the TileDB examples**<br>
+  Visit the [TileDB Examples][tiledb-examples], read the TileDB C API tutorial, and run all the examples locally. Also try to study the code of the examples.
+ **Step 4 - Dive deeper into the rest of the classes**<br>
   For each C API function, follow the code and read through the rest of the files in `core/include` and `core/src`
 
 <a name="documentation"/>
@@ -41,7 +41,7 @@ all the C++ unit tests using [Catch2](https://github.com/catchorg/Catch2)
 
     make tests
 
-[tiledb-mechanics]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Mechanics.md
-[tiledb-tutorials]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials.md
+[tiledb-mechanics]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Mechanics.md#tiledb-mechanics
+[tiledb-mechanics]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Mechanics.md#tiledb-c-api
+[tiledb-examples]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials.md#tiledb-examples
 [build-TileDB]: https://github.com/OmicsDataAutomation/TileDB/wiki/Building-TileDB
-[google-test]: https://github.com/google/googletest

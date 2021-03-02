@@ -3,7 +3,9 @@
 
 ### Table of Contents
 
-*   TileDB Mechanics 101
+<a name="tiledb-mechanics"/>
+
+*   TileDB Mechanics
     
     * [Overview](#overview)
     * [Physical Organization](#physical_organization)
@@ -15,7 +17,9 @@
     * [Parallel Programming](#parallel)
     * [Advanced I/O](#advanced_io)
     * [Compression Methods](#compression_methods)
-    
+
+<a name="tiledb-c-api"/>
+
 *  TileDB C API
     
     * [Constants](#constants)
@@ -2138,6 +2142,8 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 **Note**
 
 If the same input request is in progress, the function will fail. Moreover, if the input request was issued in the past and caused an overflow, the new call will resume it IF there was no other request in between the two separate calls for the same input request. In other words, a new request that is different than the previous one resets the internal read state.
+
+<a name="tiledb-examples"/>
 
 Examples
 --------
