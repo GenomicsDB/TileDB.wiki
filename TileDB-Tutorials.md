@@ -45,7 +45,8 @@ Arrays in TileDB can be **dense**, where every cell contains an attribute tuple,
 
 [Figure 1](#figure_1) shows two example arrays, one dense one sparse. Both arrays have two dimensions, **rows** and **columns**. Both dimensions have domain \\(\[1,4\]\\) (in general, the arrays do not need to have square shape, and domains may be real-valued). The arrays have two attributes, **a1** of type int32 and **a2** of type variable char. Every cell is identified by its coordinates, i.e., a pair of rows, columns. In our examples throughout this tutorial, empty cells are shown in white, and non-empty cells in gray. Hence, in the dense array, every cell has an attribute tuple, e.g., cell \\((4,4)\\) contains \\(\\langle 15, \\textrm{pppp} \\rangle\\), whereas several cells in the sparse array are empty, e.g., cell \\((4,1)\\).
 
-[The logical array view](images/Figure_1.png)
+<a name="figure_1"></a>
+[[https://github.com/OmicsDataAutomation/TileDB/wiki/images/Figure_1.png|alt=Figure_1]]
 
 ![](images/Figure_1.png) **Figure 1:** The logical array view
 
