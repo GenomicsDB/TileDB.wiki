@@ -328,7 +328,7 @@ Recall that TileDB provides attribute-based compression, and compresses each til
 
 Note that Blosc comes with multiple compressors; BloscLZ is the default one, but it works also in combination with LZ4, LZ4HC, Snappy, Zlib, and Zstandard.
 
-For GZIP, Zstandard, and Blosc, TileDB allows the user to optionally define the compression level upon compilation time (if no level is provided, TileDB uses the default level of the corresponding libarary). See the [TileDB GitHub Wiki](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/wiki) for more information on setting various flags at compilation time.
+For GZIP, Zstandard, and Blosc, TileDB allows the user to optionally define the compression level upon compilation time (if no level is provided, TileDB uses the default level of the corresponding libarary). See the [TileDB GitHub Wiki](https://github.com/OmicsDataAutomation/TileDB/wiki) for more information on setting various flags at compilation time.
 
 Recall that TileDB writes the coordinates of all dimensions in a single file, treating them as tuples \\(c\_1, c\_2, \\ldots, c_d\\), where \\(d\\) is the number of dimensions. To make compression more effective, prior to compressing a coordinate tile, TileDB splits the coordinate values into \\(d\\) vectors, such that the coordinates of each dimension are stored consecutively in a single vector. This is because the coordinates are always written sorted in row- or column-major and, thus, it is highly likely that the coordinates of one dimension are highly repetitive, considerably facilitating the compressor.
 
@@ -336,7 +336,7 @@ TileDB offers its own RLE implementation. For **attributes**, the algorithm is q
 
 The case of compressing the **coordinates** with RLE is more interesting. We make two observations, both of which depend on the cell order: (i) Some dimension coordinates are repetitive, (ii) some are less so. Consider for example a 2-dimensional array with row-major cell order, and coordinates \[(1,1), (1,3), (1,4), (2,2), (2,4), (2,5)\]. Naively applying RLE here leads essentially to inflating the storage size rather than deflating it. Observing that the coordinates of the first dimension, when considered alone, do indeed feature repetition in contiguous coordinates, whereas those of the second do not, we **split** the coordinates based on the dimension first. In other words, we produce two cooordinate vectors, \[1,1,1,2,2,2\] for the first dimension, and \[1,3,4,2,4,5\] for the second. Now observe that the first vector is nicely compressible with RLE to \[(1,3), (2,3)\], whereas the second not at all. TileDB in this case compresses only the first dimension vector, leaving the second one intact. In the general case of a d-dimensional array with row-major cell order, TileDB splits and compresses with RLE the **first (d-1)** coordinate vectors, leaving the d-th intact. For the case of column-major order. TileDB compresses the **last (d-1)** coordinate vectors, leaving the first one intact.
 
-Note that the compression method must be selected based on the application, as well as the nature of the data for each attribute. With support for a wide variety of compressions, TileDB provides flexibility and enables the user to explore and choose the most appropriate one for her use case. Moreover, note that TileDB allows the user to set the compression level (for the compression methods that admit one, e.g., GZIP, Blosc, and Zstandard). Please see the [TileDB GitHub Wiki](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/wiki/Building-TileDB#build-flags) for more details on setting the compression level upon compilation time.
+Note that the compression method must be selected based on the application, as well as the nature of the data for each attribute. With support for a wide variety of compressions, TileDB provides flexibility and enables the user to explore and choose the most appropriate one for her use case. Moreover, note that TileDB allows the user to set the compression level (for the compression methods that admit one, e.g., GZIP, Blosc, and Zstandard). Please see the [TileDB GitHub Wiki](https://github.com/OmicsDataAutomation/TileDB/wiki/Building-TileDB#build-flags) for more details on setting the compression level upon compilation time.
 
 TileDB C API
 ============
@@ -2188,7 +2188,7 @@ Below we provide a wide set of examples for using the TileDB C API. The examples
 
 ### Example #1: Creating Workspaces and Groups
 
-[tiledb\_workspace\_group_create.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_workspace_group_create.cc)
+[tiledb\_workspace\_group_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_workspace_group_create.cc)
 
 This shows how to create a workspace called my_workspace inside the current working directory, and two groups inside it, called dense_arrays and sparse_arrays.
 
@@ -2216,7 +2216,7 @@ master_catalog
 
 ### Example #2: Creating a Dense Array
 
-[tiledb\_array\_create_dense.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_create_dense.cc)
+[tiledb\_array\_create_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_dense.cc)
 
 This example shows how to create a dense array called my\_array\_A inside group my\_workspace/dense\_arrays. The array has similar schema to the dense array used in the examples of TileDB Mechanics 101. Specifically, it assumes the tile and cell orders depicted in [Figure 6](#figure_6). Moreover, it has an extra attribute a3, which is used to demonstrate how TileDB handles fixed-sized attributes admitting multiple values per cell (2 in this example for a3).
 
@@ -2242,7 +2242,7 @@ $ ls -1a my\_workspace/dense\_arrays/my\_array\_A/
 
 ### Example #3: Creating a Sparse Array
 
-[tiledb\_array\_create_sparse.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_create_sparse.cc)
+[tiledb\_array\_create_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_sparse.cc)
 
 This example shows how to create a sparse array called my\_array\_B inside group my\_workspace/sparse\_arrays. The array has similar schema to the sparse array used in the examples of TileDB Mechanics 101. Specifically, it assumes the tile and cell orders depicted in [Figure 7](#figure_7). Moreover, it has an extra attribute a3, which is used to demonstrate how TileDB handles fixed-sized attributes admitting multiple values per cell (2 in this example for a3).
 
@@ -2269,7 +2269,7 @@ $ ls -1a my\_workspace/sparse\_arrays/my\_array\_B/
 
 ### Example #4: Primitive Array Operations
 
-[tiledb\_array\_primitive.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_primitive.cc)
+[tiledb\_array\_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_primitive.cc)
 
 This example demonstrates how to initialize/finalize an array. Moreover, it shows the two ways with which one can get the schema of an array, depending on whether the array is initialized or not.
 
@@ -2294,7 +2294,7 @@ The array is sparse
 
 ### Example #5: Writing to a Dense Array (1/2)
 
-[tiledb\_array\_write\_dense\_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_write_dense_1.cc)
+[tiledb\_array\_write\_dense\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_1.cc)
 
 This example demonstrates how to write to a dense array.
 
@@ -2322,7 +2322,7 @@ a3.tdb
 
 ### Example #6: Writing to a Dense Array (2/2)
 
-[tiledb\_array\_write\_dense\_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_write_dense_2.cc)
+[tiledb\_array\_write\_dense\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_2.cc)
 
 This example demonstrates how to write to a dense array, invoking the write function multiple times. This will have the same effect as [Example #5](#example_5). The only difference is that most likely a different thread will create the array fragment, and at a new timestamp. Therefore, the created fragment directory will have a different name this time.
 
@@ -2350,7 +2350,7 @@ a3.tdb
 
 ### Example #7: Writing to a Dense Array in Sorted Mode
 
-[tiledb\_array\_write\_dense\_sorted.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_write_dense_sorted.cc)
+[tiledb\_array\_write\_dense\_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_sorted.cc)
 
 This example demonstrates how to write to a subarray of a dense array, providing the cell values sorted in row-major order withing the specified subarray. This will have the same effect as [Example #11](#example_11).
 
@@ -2378,7 +2378,7 @@ a3.tdb
 
 ### Example #8: Writing to a Sparse Array (1/4)
 
-[tiledb\_array\_write\_sparse\_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_write_sparse_1.cc)
+[tiledb\_array\_write\_sparse\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_1.cc)
 
 This example demonstrates how to write to a sparse array.
 
@@ -2407,7 +2407,7 @@ __coords.tdb
 
 ### Example #9: Writing to a Sparse Array (2/4)
 
-[tiledb\_array\_write\_sparse\_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_write_sparse_2.cc)
+[tiledb\_array\_write\_sparse\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_2.cc)
 
 This example demonstrates how to write to a sparse array with two sorted batch writes. This will have the same effect as [Example #8](#example_8). The only difference is that most likely a different thread will create the array fragment, and at a new timestamp. Therefore, the created fragment directory will have a different name this time.
 
@@ -2436,7 +2436,7 @@ __coords.tdb
 
 ### Example #10: Writing to a Sparse Array (3/4)
 
-[tiledb\_array\_write\_sparse\_3.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_write_sparse_3.cc)
+[tiledb\_array\_write\_sparse\_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_3.cc)
 
 This example demonstrates how to write unsorted cells to a sparse array. This will have the same effect as [Example #8](#example_8). The only difference is that most likely a different thread will create the array fragment, and at a new timestamp. Therefore, the created fragment directory will have a different name this time.
 
@@ -2465,7 +2465,7 @@ __coords.tdb
 
 ### Example #11: Writing to a Sparse Array (4/4)
 
-[tiledb\_array\_write\_sparse\_4.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_write_sparse_4.cc)
+[tiledb\_array\_write\_sparse\_4.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_4.cc)
 
 This example demonstrates how to write unsorted cells to a sparse array with two batch writes. This will **not** have the same effect as [Example #8](#example_8), since there are two separate fragments created. However, the logical view of this array remains the same.
 
@@ -2503,7 +2503,7 @@ __coords.tdb
 
 ### Example #12: Updating a Dense Array (1/2)
 
-[tiledb\_array\_update\_dense\_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_update_dense_1.cc)
+[tiledb\_array\_update\_dense\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_1.cc)
 
 This example demonstrates how to update a dense array, writing into a subarray of the entire array domain. Observe that updates are carried out as simple writes.
 
@@ -2536,7 +2536,7 @@ a3.tdb
 
 ### Example #13: Updating a Dense Array (2/2)
 
-[tiledb\_array\_update\_dense\_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_update_dense_2.cc)
+[tiledb\_array\_update\_dense\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_2.cc)
 
 This example demonstrates how to update a dense array, writing random sparse updates. Observe that the created fragment is sparse, i.e., it contains a coordinates file.
 
@@ -2569,7 +2569,7 @@ __coords.tdb
 
 ### Example #14: Updating a Sparse Array (1/2)
 
-[tiledb\_array\_update\_sparse\_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_update_sparse_1.cc)
+[tiledb\_array\_update\_sparse\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_1.cc)
 
 This example demonstrates how to update a sparse array. Observe that updates are carried out as simple writes.
 
@@ -2603,7 +2603,7 @@ __coords.tdb
 
 ### Example #15: Updating a Sparse Array (2/2)
 
-[tiledb\_array\_update\_sparse\_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_update_sparse_2.cc)
+[tiledb\_array\_update\_sparse\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_2.cc)
 
 This example demonstrates how to update a sparse array, including how to handle deletions. Observe that updates (even deletions) are carried out as simple writes.
 
@@ -2637,7 +2637,7 @@ __coords.tdb
 
 ### Example #16: Writing to a Dense Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_write\_dense_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_1.cc)
+[tiledb\_array\_parallel\_write\_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_1.cc)
 
 This example demonstrates how to write to a dense array in parallel with pthreads. It spawns four threads, each of which creates a separate fragment. Observe that the fragments are created at the same time instant (second number in the fragment names), but each fragment name carries a different thread id (first number in the fragment names). The logical view of this array is the same as that of [Example #5](#example_5).
 
@@ -2661,7 +2661,7 @@ $ ls -1 my\_workspace/dense\_arrays/my\_array\_A/
 
 ### Example #17: Writing to a Dense Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_write\_dense_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_2.cc)
+[tiledb\_array\_parallel\_write\_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_2.cc)
 
 This example is equivalent to that of [Example #16](#example_16). The only difference is that it utilizes OpenMP instead of pthreads.
 
@@ -2685,7 +2685,7 @@ $ ls -1 my\_workspace/dense\_arrays/my\_array\_A/
 
 ### Example #18: Writing to a Sparse Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_write\_sparse_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_1.cc)
+[tiledb\_array\_parallel\_write\_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_1.cc)
 
 This example demonstrates how to write to a sparse array in parallel with pthreads. It spawns two threads, each of which creates a separate fragment. Observe that the fragments are created at the same time instant (second number in the fragment names), but each fragment name carries a different thread id (first number in the fragment names). The logical view of this array is the same as that of [Example #8](#example_8).
 
@@ -2707,7 +2707,7 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/
 
 ### Example #19: Writing to a Sparse Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_write\_sparse_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_2.cc)
+[tiledb\_array\_parallel\_write\_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_2.cc)
 
 This example is equivalent to that of [Example #18](#example_18). The only difference is that it utilizes OpenMP instead of pthreads.
 
@@ -2729,7 +2729,7 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/
 
 ### Example #20: Consolidating Arrays
 
-[tiledb\_array\_consolidate.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_consolidate.cc)
+[tiledb\_array\_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_consolidate.cc)
 
 This example demonstrates how to consolidate arrays. After array consolidation, there will exist a single fragment in the array. Observe also that, for the dense array, its single fragment is always dense (there is no coordinates file).
 
@@ -2782,7 +2782,7 @@ __coords.tdb
 
 ### Example #21: Reading from a Dense Array (1/3)
 
-[tiledb\_array\_read\_dense\_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_read_dense_1.cc)
+[tiledb\_array\_read\_dense\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_1.cc)
 
 This example demonstrates how to read a complete dense array. Observe that the contents of the array (printed in the global cell order) are the same as those depicted in the collective logical view of [Figure 14](#figure_14) in the TileDB Mechanics 101.
 
@@ -2821,7 +2821,7 @@ $ ./tiledb\_array\_read\_dense\_1
 
 ### Example #22: Reading from a Dense Array (2/3)
 
-[tiledb\_array\_read\_dense\_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_read_dense_2.cc)
+[tiledb\_array\_read\_dense\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_2.cc)
 
 This example demonstrates how to read a subarray from a dense array. Moreover it shows how to subset over the attributes, and how to handle overflow. Observe that the result is the same as that depicted in [Figure 17](#figure_17) in the TileDB Mechanics 101.
 
@@ -2852,7 +2852,7 @@ Reading cells...
 
 ### Example #23: Reading from a Dense Array (3/3)
 
-[tiledb\_array\_read\_dense\_3.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_read_dense_3.cc)
+[tiledb\_array\_read\_dense\_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_3.cc)
 
 This example demonstrates how to read from a dense array, resetting the selected attributes and subarray.
 
@@ -2875,7 +2875,7 @@ s2 for (4,3): OOO
 
 ### Example #24: Reading from a Dense Array in Sorted Mode
 
-[tiledb\_array\_read\_dense\_sorted.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_read_dense_sorted.cc)
+[tiledb\_array\_read\_dense\_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_sorted.cc)
 
 This example demonstrates how to read a subarray from a dense array, retrieving the cells in row-major order within the specified subarray. This example is essentially identical to [Example #22](#example_22) with the difference that the order of the returned cells now changes. Observe that the result is the same as that depicted in [Figure 18](#figure_18) in the TileDB Mechanics 101.
 
@@ -2933,7 +2933,7 @@ Reading cells...
 
 ### Example #26: Reading from a Sparse Array (1/2)
 
-[tiledb\_array\_read\_sparse\_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_read_sparse_1.cc)
+[tiledb\_array\_read\_sparse\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_1.cc)
 
 This example demonstrates how to read a complete sparse array. Observe that the contents of the array (printed in the global cell order) are the same as those depicted in the collective logical view of [Figure 15](#figure_15) in the TileDB Mechanics 101.
 
@@ -2965,7 +2965,7 @@ coords    a1         a2     (a3.first, a3.second)
 
 ### Example #27: Reading from a Sparse Array (2/2)
 
-[tiledb\_array\_read\_sparse\_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_read_sparse_2.cc)
+[tiledb\_array\_read\_sparse\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_2.cc)
 
 This example demonstrates how to read from a sparse array, constraining the read to a specific subarray and subset of attributes. Moreover, it shows how to handle deletions and detect buffer overflow. Observe that the result of the first execution (printed in the global cell order) is the same as that depicted in [Figure 19](#figure_19) in the TileDB Mechanics 101.
 
@@ -3013,7 +3013,7 @@ Reading cells...
 
 ### Example #28: Reading from a Sparse Array in Sorted Mode
 
-[tiledb\_array\_read\_sparse\_sorted.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_read_sparse_sorted.cc)
+[tiledb\_array\_read\_sparse\_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_sorted.cc)
 
 This example demonstrates how to read from a sparse array, constraining the read to a specific subarray and subset of attributes and returning the cells in row-major order within the specified subarray. This example is identical to the first part of [Example #27](#example_27), but now the order of the results changes. Observe that the result is the same as that depicted in [Figure 20](#figure_20) in the TileDB Mechanics 101.
 
@@ -3041,7 +3041,7 @@ Reading cells...
 
 ### Example #29: Using a Dense Array Iterator
 
-[tiledb\_array\_iterator_dense.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_iterator_dense.cc)
+[tiledb\_array\_iterator_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_dense.cc)
 
 This example demonstrates how to use an iterator for a dense array. Observe that the result is the same as that of [Example 22](#example_22).
 
@@ -3070,7 +3070,7 @@ $ ./tiledb\_array\_iterator_dense
 
 ### Example #30: Using a Sparse Array Iterator
 
-[tiledb\_array\_iterator_sparse.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_iterator_sparse.cc)
+[tiledb\_array\_iterator_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_sparse.cc)
 
 This example demonstrates how to use an iterator for a sparse array. Observe that the result is the same as that of the second program execution in [Example 27](#example_27).
 
@@ -3095,7 +3095,7 @@ $ ./tiledb\_array\_iterator_sparse
 
 ### Example #31: Reading from a Dense Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_read\_dense_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_1.cc)
+[tiledb\_array\_parallel\_read\_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_1.cc)
 
 This example demonstrates how to read from a dense array in parallel with pthreads. It spawns four threads, each of which reads a separate part of the array. The program outputs the number of values on attribute a1 that are larger than 10.
 
@@ -3115,7 +3115,7 @@ Number of a1 values greater than 10: 5
 
 ### Example #32: Reading from a Dense Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_read\_dense_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_2.cc)
+[tiledb\_array\_parallel\_read\_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_2.cc)
 
 This example is equivalent to that of [Example #31](#example_31). The only difference is that it utilizes OpenMP instead of pthreads.
 
@@ -3135,7 +3135,7 @@ Number of a1 values greater than 10: 5
 
 ### Example #33: Reading from a Sparse Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_read\_sparse_1.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_1.cc)
+[tiledb\_array\_parallel\_read\_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_1.cc)
 
 This example demonstrates how to read from a sparse array in parallel with pthreads. It spawns two threads, each of which reads a separate part of the array. The program outputs the number of values on attribute a1 that are larger than 5.
 
@@ -3155,7 +3155,7 @@ Number of a1 values greater than 5: 2
 
 ### Example #34: Reading from a Sparse Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_read\_sparse_2.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_2.cc)
+[tiledb\_array\_parallel\_read\_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_2.cc)
 
 This example is equivalent to that of [Example #33](#example_33). The only difference is that it utilizes OpenMP instead of pthreads.
 
@@ -3175,7 +3175,7 @@ Number of a1 values greater than 5: 2
 
 ### Example #35: Consolidating a Dense Array in Parallel
 
-[tiledb\_array\_parallel\_consolidate\_dense.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_dense.cc)
+[tiledb\_array\_parallel\_consolidate\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_dense.cc)
 
 This example demonstrates how to consolidate a dense array, while performing 4 concurrent reads. This program uses pthreads, but it is straightforward to modify it to use OpenMP instead.
 
@@ -3207,7 +3207,7 @@ Number of a1 values greater than 10: 6
 
 ### Example #36: Consolidating a Sparse Array in Parallel
 
-[tiledb\_array\_parallel\_consolidate\_sparse.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_sparse.cc)
+[tiledb\_array\_parallel\_consolidate\_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_sparse.cc)
 
 This example demonstrates how to consolidate a sparse array, while performing 2 concurrent reads. This program uses pthreads, but it is straightforward to modify it to use OpenMP instead.
 
@@ -3234,7 +3234,7 @@ Number of a1 values greater than 5: 4
 
 ### Example #37: Creating Metadata
 
-[tiledb\_metadata\_create.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_metadata_create.cc)
+[tiledb\_metadata\_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_create.cc)
 
 This example shows how to create metadata associated with sparse array my\_workspace/sparse\_arrays/my\_array\_B.
 
@@ -3260,7 +3260,7 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/
 
 ### Example #38: Primitive Metadata Operations
 
-[tiledb\_metadata\_primitive.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_metadata_primitive.cc)
+[tiledb\_metadata\_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_primitive.cc)
 
 This example shows how to initialize/finalize a metadata object. Moreover, it shows the two ways one can get the schema of a metadata object, depending on whether the metadata object is initialized or not.
 
@@ -3284,7 +3284,7 @@ Attributes: a1 a2
 
 ### Example #39: Writing Metadata
 
-[tiledb\_metadata\_write.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_metadata_write.cc)
+[tiledb\_metadata\_write.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_write.cc)
 
 This example shows how to write metadata. This creates the metadata shown in [Figure 23](#figure_23) in the TileDB Mechanics 101.
 
@@ -3316,7 +3316,7 @@ __key.tdb
 
 ### Example #40: Updating Metadata
 
-[tiledb\_metadata\_update.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_metadata_update.cc)
+[tiledb\_metadata\_update.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_update.cc)
 
 This example shows how to modify or delete a metadata item.
 
@@ -3353,7 +3353,7 @@ __key.tdb
 
 ### Example #41: Consolidating Metadata
 
-[tiledb\_metadata\_consolidate.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_metadata_consolidate.cc)
+[tiledb\_metadata\_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_consolidate.cc)
 
 This example shows how to consolidate metadata.
 
@@ -3382,7 +3382,7 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/
 
 ### Example #42: Reading Metadata
 
-[tiledb\_metadata\_read.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_metadata_read.cc)
+[tiledb\_metadata\_read.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_read.cc)
 
 This example shows how to read metadata, demonstrating how to detect buffer overflow. Observe also that after the metadata update, the metadata item with key k2 is deleted.
 
@@ -3417,7 +3417,7 @@ Key 'k2' has been deleted!
 
 ### Example #43: Using a Metadata Iterator
 
-[tiledb\_metadata\_iterator.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_metadata_iterator.cc)
+[tiledb\_metadata\_iterator.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_iterator.cc)
 
 This example shows how to use a metadata iterator. Observe in the results of the program execution that the metadata items are stored in a random order (determined by an MD5 hash on the key).
 
@@ -3441,7 +3441,7 @@ k2
 
 ### Example #44: Clearing, Deleting and Moving TileDB objects
 
-[tiledb\_clear\_delete_move.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_clear_delete_move.cc)
+[tiledb\_clear\_delete_move.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_clear_delete_move.cc)
 
 This example shows how to clear, delete and move TileDB objects. Specifically, it clears array my\_workspace/sparse\_arrays/my\_array\_B, deletes group my\_workspace/dense\_arrays/ and renames workspace my_workspace to my\_workspace\_2.
 
@@ -3471,7 +3471,7 @@ $ ls -1 my\_workspace\_2/sparse\_arrays/my\_array_B
 
 ### Example #45: Listing the TileDB Workspaces
 
-[tiledb\_ls\_workspaces.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_ls_workspaces.cc)
+[tiledb\_ls\_workspaces.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_ls_workspaces.cc)
 
 This example shows how to list the TileDB workspaces.
 
@@ -3489,7 +3489,7 @@ $ ./tiledb\_ls\_workspaces
 
 ### Example #46: Listing the TileDB Objects in a Directory
 
-[tiledb_ls.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_ls.cc)
+[tiledb_ls.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_ls.cc)
 
 This example shows how to explore the contents of a TileDB directory.
 
@@ -3517,7 +3517,7 @@ meta METADATA
 
 ### Example #47: Changing the TileDB Configuration
 
-[tiledb_config.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_config.cc)
+[tiledb_config.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_config.cc)
 
 This example shows how to change the TileDB configuration parameters. Observe that in this example we are changing the TileDB home directory from the default ~/.tiledb/ to the current working directory, in which the TileDB master catalog is created.
 
@@ -3535,7 +3535,7 @@ master_catalog
 
 ### Example #48: Reading an Array in Parallel with MPI and MPI-IO
 
-[tiledb\_array\_parallel\_read\_mpi\_io\_dense.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_parallel_read_mpi_io_dense.cc)
+[tiledb\_array\_parallel\_read\_mpi\_io\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_mpi_io_dense.cc)
 
 This example shows how to read an array in parallel with MPI, activating also the MPI-IO read mode. The program focuses on a dense array, but the case of sparse arrays is very similar. Moreover, the MPI-IO read mode is optional - the user can alternative use mmap or standard OS read (i.e., MPI-IO is not obligatory when using MPI for parallelism). The example spawns 4 processes, each reading a separate tile and reporting the number of a1 values that are greater than 10.
 
@@ -3558,7 +3558,7 @@ Process 3: Number of a1 values greater than 10: 4
 
 ### Example #49: Writing to an Array Asynchronously
 
-[tiledb\_array\_aio\_write\_dense.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_aio_write_dense.cc)
+[tiledb\_array\_aio\_write\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_aio_write_dense.cc)
 
 This example shows how to write to an array asynchronously. The effect of this example is the same as [Example #5](#example_5). The difference is that the write command returns immediately control to the main function, and performs the write operation in the background. As soon as the write completes, it sets a flag and invokes a user defined function. Note that this example focuses on a dense array, but the case of sparse arrays is similar.
 
@@ -3578,7 +3578,7 @@ AIO request completed
 
 ### Example #50: Reading from an Array Asynchronously
 
-[tiledb\_array\_aio\_read\_dense.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_array_aio_read_dense.cc)
+[tiledb\_array\_aio\_read\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_aio_read_dense.cc)
 
 This example shows how to read a subarray of an array asynchronously. Observe that the read command returns immediately control to the main function, and performs the read operation in the background. As soon as the read completes, it sets a flag and invokes a user defined function. Note that this example focuses on a dense array, but the case of sparse arrays is similar.
 
@@ -3608,7 +3608,7 @@ AIO request completed
 
 ### Example #51: Catching Errors
 
-[tiledb\_catching\_errors.cc](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/blob/master/examples/src/tiledb_catching_errors.cc)
+[tiledb\_catching\_errors.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_catching_errors.cc)
 
 This shows how to catch TileDB errors. The program initially creates a workspace successfully. Then it attempts to create the same workspace, and TileDB returns an error. The code shows how to catch and print this error to standard output.
 
