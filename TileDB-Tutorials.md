@@ -93,6 +93,8 @@ TileDB is a storage manager that exposes an API to users. The system architectur
 
 ![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_5.png) **Figure 5:** The TileDB system architecture
 
+<a name="physical_organization"></a>
+
 Physical Organization
 ---------------------
 
