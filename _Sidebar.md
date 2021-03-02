@@ -38,7 +38,7 @@
 [code-documentation]: https://github.com/OmicsDataAutomation/TileDB/wiki/Code#documentation
 [code-testing]: https://github.com/OmicsDataAutomation/TileDB/wiki/Code#testing
 [contribute]: https://github.com/OmicsDataAutomation/TileDB/wiki/Contribute
-[tiledb-mechanics]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials
-[tiledb-c-api]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials
-[tiledb-examples]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials
+[tiledb-mechanics]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials#tiledb-mechanics
+[tiledb-c-api]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials#tiledb-c-api
+[tiledb-examples]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials#examples
 [Troubleshooting]: https://github.com/OmicsDataAutomation/TileDB/wiki/Troubleshooting
