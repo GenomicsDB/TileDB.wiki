@@ -1,6 +1,3 @@
-
-## __TileDB Tutorials__
-    
 TileDB Mechanics
 =================
 
