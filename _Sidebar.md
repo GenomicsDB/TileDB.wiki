@@ -8,11 +8,14 @@
   * [Build on Lustre][build-lustre]
   * [Compilation Flags][build-flags]
   * [Troubleshooting][build-troubleshooting]
-* [**Using the TileDB C Library**][Using-TileDB]
 * [**Code**][code]
   * [Organization][code-organization]
   * [Documentation][code-documentation]
   * [Testing][code-testing]
+* [**Using the TileDB C Library**][Using-TileDB]
+  * [TileDB Mechanics][tiledb-mechanics]
+  * [TileDB C API][tiledb-c-api]
+  * [TileDB Examples][tiledb-examples]
 * [**Contribute**][contribute]
   * [Development Strategy](https://github.com/OmicsDataAutomation/TileDB/wiki/Contribute#strategy)
   * [How to Contribute Code](https://github.com/OmicsDataAutomation/TileDB/wiki/Contribute#how-to-contribute)
@@ -35,4 +38,7 @@
 [code-documentation]: https://github.com/OmicsDataAutomation/TileDB/wiki/Code#documentation
 [code-testing]: https://github.com/OmicsDataAutomation/TileDB/wiki/Code#testing
 [contribute]: https://github.com/OmicsDataAutomation/TileDB/wiki/Contribute
+[tiledb-mechanics]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials
+[tiledb-c-api]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials
+[tiledb-examples]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials
 [Troubleshooting]: https://github.com/OmicsDataAutomation/TileDB/wiki/Troubleshooting

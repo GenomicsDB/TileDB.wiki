@@ -11,15 +11,13 @@ TileDB has minimal dependencies, relying only on the following standard librarie
 **Required dependencies:**
 
 * [zlib][zlib-link] (for compression)
-* [LZ4][lz4-link] (for compression)
-* [Blosc][blosc-link] (for compression)
-* [Zstandard][zstd-link] (for compression)
 * [OpenSSL][openssl-link] (for the MD5 hash)
 
 **Optional dependencies:**
+* [Blosc][blosc-link] (for compression)
+* [Zstandard][zstd-link] (for compression)
 * [MPI][mpich-link] (for multi-processing operations)
 * [OpenMP][openmp-link] (for multi-threaded operations)
-* [Google Test][google-test] (for code testing)
 * [Doxygen][doxygen] (for code documentation)
 
 <a name=build-ubuntu />
@@ -80,26 +78,13 @@ Then install the library:
     cd zstd-1.0.0
     sudo make install PREFIX='/usr'
 
-### Step 5 - Install Google Test
-
-First run:
-
-    sudo apt-get install libgtest-dev
-
-This command does not create the library - you need to do some manual building. Run the following:
-
-    cd /usr/src/gtest
-    sudo cmake .
-    sudo make
-    sudo mv libgtest* /usr/lib/
-
-### Step 6 - Install Doxygen
+### Step 5 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     sudo apt-get install doxygen
 
-### Step 7 - Clone the TileDB Repo
+### Step 6 - Clone the TileDB Repo
 
 Run:
 
@@ -107,7 +92,7 @@ Run:
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
-### Step 8 - Build TileDB
+### Step 7 - Build TileDB
 
 Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
@@ -141,6 +126,9 @@ To create the **examples**, run:
 To run the **code tests**, run:
 
     make check -j X
+    
+To run a subset of **examples** and **tests**, run:
+    make tests -j X
 
 You can create the **Doxygen documentation** by running:
 
@@ -194,39 +182,21 @@ Then install the library:
     cd zstd-1.0.0
     sudo make install PREFIX='/usr'
 
-### Step 4 - Install Google Test
-
-Get the [Google Test][google-test] development release:
-
-    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
-    tar xf release-1.7.0.tar.gz
-
-Compile the sources:
-
-    cd googletest-release-1.7.0
-    cmake .
-    make
-
-Move the header and library files:
-
-    sudo mv include/gtest /usr/include/gtest
-    sudo mv libgtest_main.a libgtest.a /usr/lib/
-
-### Step 5 - Install Doxygen
+### Step 4 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     sudo yum install doxygen
 
-### Step 6 - Clone the TileDB Repo
+### Step 5 - Clone the TileDB Repo
 
 Run:
 
-    git clone https://github.com/Intel-HLS/TileDB.git
+    git clone https://github.com/OmicsDataAutomation/TileDB.git
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
-### Step 7 - Build TileDB
+### Step 6 - Build TileDB
 
 Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
@@ -260,6 +230,9 @@ To create the **examples**, run:
 To run the **code tests**, run:
 
     make check -j X
+    
+To run a subset of **examples** and **tests**, run:
+    make tests -j X
 
 You can create the **Doxygen documentation** by running:
 
@@ -347,38 +320,13 @@ Then install the library:
     cd zstd-1.0.0
     sudo make install PREFIX='/usr'
 
-### Step 6 - Install Google Test
-
-Get the [Google Test][google-test] development release:
-
-    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
-    tar xf release-1.7.0.tar.gz
-
-Compile the sources:
-
-    cd googletest-release-1.7.0
-    cmake .
-    make
-
-Move the header and library files:
-
-    sudo mv include/gtest /usr/include/gtest
-    sudo mv libgtest_main.a libgtest.a /usr/lib/
-
-**Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case, you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to ``Utilities > Terminal`` from the menu at the top, and run the following commands:
-
-    csrutil disable
-    reboot 
-
-This will reboot your system, and then you will be able to move the header and library files as described above.
-
-### Step 7 - Install Doxygen
+### Step 6 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     brew install doxygen
 
-### Step 8 - Clone the TileDB Repo
+### Step 7 - Clone the TileDB Repo
 
 Run:
 
@@ -386,7 +334,7 @@ Run:
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
-### Step 9 - Build TileDB
+### Step 8 - Build TileDB
 
 Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
@@ -420,6 +368,9 @@ To create the **examples**, run:
 To run the **code tests**, run:
 
     make check -j X
+    
+To run a subset of **examples** and **tests**, run:
+    make tests -j X
 
 You can create the **Doxygen documentation** by running:
 
@@ -454,10 +405,6 @@ You can pass various flags to ``cmake`` before building TileDB. Specifically:
 - To enable MPI, use flag ``-DUSE_MPI=1``.
 
 - To enable OpenMP for multi-threading, add flag ``-DUSE_OPENMP=1`` (the default is 0, i.e., OpenMP is disabled). Note that OpenMP is not supported with Clang on Mac OS X and, thus, this flag will be ignored.
-
-- TileDB needs your MAC address for creating certain folder names (this is important if you use TileDB in a parallel file system). The MAC address is typically retrieved through some network interface, e.g., "eth0" for late Ubuntu versions, and "en0" for Mac OS X. If your network interface is not "eth0" for Ubuntu or "en0" for Mac OS X, you need to find which interface carries your MAC address (by running ``ifconfig`` in terminal) and then set it with flag ``-DMAC_ADDRESS_INTERFACE``, e.g., ``cmake -DMAC_ADDRESS_INTERFACE=em0``.
-
-- You can tune the compression level of GZIP, Zstandard and Blosc by setting flags ``-DCOMPRESSION_LEVEL_GZIP``, ``-DCOMPRESSION_LEVEL_ZSTD`` and ``-DCOMPRESSION_LEVEL_BLOSC``, respectively. If you omit these flags, TileDB will use their respective defaults ones.
 
 - You can enable/disable parallel sort in the case of sparse arrays when you write in unsorted mode through flag ``-DUSE_PARALLE_SORT``, e.g., ``cmake -DUSE_PARALLE_SORT=1`` enables the parallel sort. Note that parallel sort is disabled by default. 
 

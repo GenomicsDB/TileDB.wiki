@@ -28,9 +28,9 @@ Please follow the simple procedure below:
 
 Implement your feature. We strongly recommend you to follow our coding style, which complies to a great extent with the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).
 
-It is also always a good idea to contact us by about the feature you are planning to implement, in case this is already under development by another team by issueing a GitHub Issue.
+It is also always a good idea to contact us about the feature you are planning to implement, in case this is already under development by another team by issuing a GitHub Issue.
 
 #### Step 3 - Issue a Pull Request
 
-Issue a pull request through the TileDB GitHub repo on the **dev** branch.
+Issue a pull request through the TileDB GitHub repo on the **develop** branch.
 
