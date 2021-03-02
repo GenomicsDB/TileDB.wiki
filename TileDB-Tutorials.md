@@ -36,8 +36,8 @@
     * [Asynchronous I/O](#aio)
     * [Examples](#examples)
     
-TileDB Mechanics 101
-====================
+TileDB Mechanics
+=================
 
 This tutorial explains the internals and basic operations of the TileDB storage manager.
 
