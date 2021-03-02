@@ -1,1 +1,1 @@
-[TileDB Mechanics](https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials#tiledb-mechanics-101)
+[TileDB Tutorials](https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials)
