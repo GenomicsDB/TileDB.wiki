@@ -3,6 +3,16 @@ TileDB is a new system for efficient management of scientific data, i.e., of mas
 Visit the [TileDB paper][tiledb-paper]
 as well as [TileDB tutorials][tiledb-tutorials] to read the detailed documentation on the internal TileDB mechanics and the usage of the C API library.
 
+Building `TileDB` itself is pretty simple. 
+```
+git clone https://github.com/OmicsDataAutomation/TileDB.git
+cd TileDB
+mkdir build
+cd build
+cmake ..
+make -j4
+```
+
 [mit-license]: https://github.com/Intel-HLS/TileDB/blob/master/LICENSE
 [tiledb-paper]: https://people.csail.mit.edu/stavrosp/papers/vldb2017/VLDB17_TileDB.pdf 
-[tiledb-tutorials]: https://web.archive.org/web/20171130001625/http://istc-bigdata.org:80/tiledb/tutorials/index.html
+[tiledb-tutorials]: https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials
