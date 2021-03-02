@@ -45,7 +45,7 @@ Arrays in TileDB can be **dense**, where every cell contains an attribute tuple,
 
 [Figure 1](#figure_1) shows two example arrays, one dense one sparse. Both arrays have two dimensions, **rows** and **columns**. Both dimensions have domain \\(\[1,4\]\\) (in general, the arrays do not need to have square shape, and domains may be real-valued). The arrays have two attributes, **a1** of type int32 and **a2** of type variable char. Every cell is identified by its coordinates, i.e., a pair of rows, columns. In our examples throughout this tutorial, empty cells are shown in white, and non-empty cells in gray. Hence, in the dense array, every cell has an attribute tuple, e.g., cell \\((4,4)\\) contains \\(\\langle 15, \\textrm{pppp} \\rangle\\), whereas several cells in the sparse array are empty, e.g., cell \\((4,1)\\).
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_1.png) **Figure 1:** The logical array view
+![](images/Figure_1.png) **Figure 1:** The logical array view
 
 **Note:** Although TileDB does not support (variable) char dimension domains (i.e., string coordinates), it does support arbitrary **metadata** that can be attached to the dimension domains that can act as **axes labels**. See the [Metadata](#metadata) section for more details on how TileDB supports arbitrary metadata. In the future, TileDB will seamlessly integrate char dimension types so that the user can directly query on string coordinates.
 
