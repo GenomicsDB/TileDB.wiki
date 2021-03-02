@@ -1,6 +1,6 @@
 Here you can learn how to use the TileDB C Library when writing your own programs.
 
-First, build the TileDB library as described in the [Building TileDB][build-TileDB] section. 
+First, build the TileDB library as described in the [Building TileDB][build-TileDB] section. Optionally, read [TileDB Tutorials](https://github.com/OmicsDataAutomation/TileDB/wiki/TileDB-Tutorials).
 
 Now, let's create a simple program, called `my_program.cc`
 
