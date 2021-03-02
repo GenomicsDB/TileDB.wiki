@@ -1,3 +1,10 @@
+# Table of Contents
+ * [TileDB Mechanics](#tiledb_mechanics)
+ * [TileDB C/C++ API](#tiledb_c_api)
+ * [TileDB Examples](#tiledb_examples)
+
+<a name="tiledb_mechanics"></a>
+
 TileDB Mechanics
 =================
 
@@ -369,6 +376,8 @@ TileDB offers its own RLE implementation. For **attributes**, the algorithm is q
 The case of compressing the **coordinates** with RLE is more interesting. We make two observations, both of which depend on the cell order: (i) Some dimension coordinates are repetitive, (ii) some are less so. Consider for example a 2-dimensional array with row-major cell order, and coordinates \[(1,1), (1,3), (1,4), (2,2), (2,4), (2,5)\]. Naively applying RLE here leads essentially to inflating the storage size rather than deflating it. Observing that the coordinates of the first dimension, when considered alone, do indeed feature repetition in contiguous coordinates, whereas those of the second do not, we **split** the coordinates based on the dimension first. In other words, we produce two cooordinate vectors, \[1,1,1,2,2,2\] for the first dimension, and \[1,3,4,2,4,5\] for the second. Now observe that the first vector is nicely compressible with RLE to \[(1,3), (2,3)\], whereas the second not at all. TileDB in this case compresses only the first dimension vector, leaving the second one intact. In the general case of a d-dimensional array with row-major cell order, TileDB splits and compresses with RLE the **first (d-1)** coordinate vectors, leaving the d-th intact. For the case of column-major order. TileDB compresses the **last (d-1)** coordinate vectors, leaving the first one intact.
 
 Note that the compression method must be selected based on the application, as well as the nature of the data for each attribute. With support for a wide variety of compressions, TileDB provides flexibility and enables the user to explore and choose the most appropriate one for her use case. Moreover, note that TileDB allows the user to set the compression level (for the compression methods that admit one, e.g., GZIP, Blosc, and Zstandard). Please see the [TileDB GitHub Wiki](https://github.com/OmicsDataAutomation/TileDB/wiki/Building-TileDB#build-flags) for more details on setting the compression level upon compilation time.
+
+<a name="tiledb_c_api"></a>
 
 TileDB C API
 ============
@@ -2192,6 +2201,8 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 **Note**
 
 If the same input request is in progress, the function will fail. Moreover, if the input request was issued in the past and caused an overflow, the new call will resume it IF there was no other request in between the two separate calls for the same input request. In other words, a new request that is different than the previous one resets the internal read state.
+
+<a name="tiledb_examples"></a>
 
 Examples
 --------
