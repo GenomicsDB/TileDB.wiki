@@ -1,43 +1,19 @@
 
 ## __TileDB Tutorials__
-
-### Table of Contents
-
-*   TileDB Mechanics
-    
-    * [Overview](#overview)
-    * [Physical Organization](#physical_organization)
-    * [Writing to an Array](#writing)
-    * [Reading from an Array](#reading)
-    * [Workspaces and Groups](#workspaces_groups)
-    * [Metadata](#metadata)
-    * [Directory Management](#directory_management)
-    * [Parallel Programming](#parallel)
-    * [Advanced I/O](#advanced_io)
-    * [Compression Methods](#compression_methods)
-
-*  TileDB C API
-    
-    * [Constants](#constants)
-    * [Configuration](#configuration)
-    * [Context](#context)
-    * [Creating Workspaces and Groups](#workspace_group)
-    * [Creating an Array](#array_create)
-    * [Primitive Array Operations](#array_primitive)
-    * [Writing to an Array](#array_write)
-    * [Reading from an Array](#array_read)
-    * [Array Iterator](#array_iterator)
-    * [Creating Metadata](#metadata_create)
-    * [Primitive Metadata Operations](#metadata_primitive)
-    * [Writing Metadata](#metadata_write)
-    * [Reading Metadata](#metadata_read)
-    * [Metadata Iterator](#metadata_iterator)
-    * [Directory Management](#capi_directory_management)
-    * [Asynchronous I/O](#aio)
-    * [Examples](#examples)
     
 TileDB Mechanics
 =================
+
+ * [Overview](#overview)
+ * [Physical Organization](#physical_organization)
+ * [Writing to an Array](#writing)
+ * [Reading from an Array](#reading)
+ * [Workspaces and Groups](#workspaces_groups)
+ * [Metadata](#metadata)
+ * [Directory Management](#directory_management)
+ * [Parallel Programming](#parallel)
+ * [Advanced I/O](#advanced_io)
+ * [Compression Methods](#compression_methods)
 
 This tutorial explains the internals and basic operations of the TileDB storage manager.
 
@@ -368,7 +344,25 @@ Note that the compression method must be selected based on the application, as w
 TileDB C API
 ============
 
-This tutorial explains the TileDB C API. It also contains many examples, whose code can be found at our [TileDB GitHub repo](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/tree/master/examples/src). Throughout the tutorial, we assume you have properly built the examples, whose binaries are located in directory examples/bin/release/ (or examples/bin/debug/ if you built them in debug mode) of your locally cloned TileDB repo. The [TileDB GitHub Wiki](https://web.archive.org/web/20171130001625/https://github.com/TileDB-Inc/TileDB/wiki) contains instructions for building TileDB, and also for linking the TileDB C library to your own future code. In case you wish to skip the C API descriptions, you can navigate directly to the [examples](#examples).
+ * [Constants](#constants)
+ * [Configuration](#configuration)
+ * [Context](#context)
+ * [Creating Workspaces and Groups](#workspace_group)
+ * [Creating an Array](#array_create)
+ * [Primitive Array Operations](#array_primitive)
+ * [Writing to an Array](#array_write)
+ * [Reading from an Array](#array_read)
+ * [Array Iterator](#array_iterator)
+ * [Creating Metadata](#metadata_create)
+ * [Primitive Metadata Operations](#metadata_primitive)
+ * [Writing Metadata](#metadata_write)
+ * [Reading Metadata](#metadata_read)
+ * [Metadata Iterator](#metadata_iterator)
+ * [Directory Management](#capi_directory_management)
+ * [Asynchronous I/O](#aio)
+ * [Examples](#examples)
+
+This tutorial explains the TileDB C API. It also contains many examples, whose code can be found at our [TileDB GitHub repo](https://github.com/OmicsDataAutomation/TileDB/tree/master/examples/src). Throughout the tutorial, we assume you have properly built the examples, whose binaries are located in directory examples/bin/release/ (or examples/bin/debug/ if you built them in debug mode) of your locally cloned TileDB repo. The [TileDB GitHub Wiki](https://github.com/OmicsDataAutomation/TileDB/wiki) contains instructions for building TileDB, and also for linking the TileDB C library to your own future code. In case you wish to skip the C API descriptions, you can navigate directly to the [examples](#examples).
 
 Constants
 ---------
