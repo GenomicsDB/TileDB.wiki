@@ -46,9 +46,8 @@ Arrays in TileDB can be **dense**, where every cell contains an attribute tuple,
 [Figure 1](#figure_1) shows two example arrays, one dense one sparse. Both arrays have two dimensions, **rows** and **columns**. Both dimensions have domain \\(\[1,4\]\\) (in general, the arrays do not need to have square shape, and domains may be real-valued). The arrays have two attributes, **a1** of type int32 and **a2** of type variable char. Every cell is identified by its coordinates, i.e., a pair of rows, columns. In our examples throughout this tutorial, empty cells are shown in white, and non-empty cells in gray. Hence, in the dense array, every cell has an attribute tuple, e.g., cell \\((4,4)\\) contains \\(\\langle 15, \\textrm{pppp} \\rangle\\), whereas several cells in the sparse array are empty, e.g., cell \\((4,1)\\).
 
 <a name="figure_1"></a>
-[[https://github.com/OmicsDataAutomation/TileDB/wiki/images/Figure_1.png|alt=Figure_1]]
 
-![](images/Figure_1.png) **Figure 1:** The logical array view
+[[/images/Figure_1.png|ALT TEXT]]
 
 **Note:** Although TileDB does not support (variable) char dimension domains (i.e., string coordinates), it does support arbitrary **metadata** that can be attached to the dimension domains that can act as **axes labels**. See the [Metadata](#metadata) section for more details on how TileDB supports arbitrary metadata. In the future, TileDB will seamlessly integrate char dimension types so that the user can directly query on string coordinates.
 
@@ -60,7 +59,9 @@ A desirable property is that cells that are accessed together should be **co-loc
 
 TileDB offers various ways to define the global cell order for an array, enabling the user to tailor the array storage to his or her application for maximum performance. For dense arrays, the global cell order is specified in three steps. First, the user decomposes the dimensional array domain into **space tiles** by specifying a **tile extent** per dimension (e.g., \\(2\\times 2\\) tiles). This effectively creates equi-sized hyper-rectangles (i.e., each containing the same number of cells) that cover the entire logical space. Second, the user determines the cell order within each space tile, which can be either **row-major** or **column-major**. Third, the user determines a tile order, which is also either **row-major** or **column-major**. [Figure 2](#figure_2) shows the global cell orders resulting from different choices in these three steps (the space tiles are depicted in blue).
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_2.png) **Figure 2:** Global cell order in dense arrays
+<a name="figure_2"></a>
+
+[[/images/Figure_2.png|ALT TEXT]]
 
 The notion of a global cell order also applies to sparse arrays. However, creating sparse tiles is somewhat more complex because simply using tiles of fixed logical size could lead to many empty tiles. Even if we suppressed storage of empty tiles, skew in many sparse datasets would create tiles of highly varied capacity, leading to ineffective compression, bookkeeping overheads, and some very small tiles where seek times represent a large fraction of access cost. Therefore, to address the case of sparse tiles, we introduce the notion of **data tiles**.
 
@@ -70,7 +71,9 @@ A **data tile** is a group of **non-empty** cells. It is the atomic unit of comp
 
 For the sparse case, TileDB instead allows the user to specify a data tile **capacity**, and creates the data tiles such that they all have the same number of non-empty cells, equal to the capacity. To implement this, assuming that the fixed capacity is denoted by \\(c\\), TileDB simply traverses the cells in the global cell order imposed by the space tiles and creates one data tile for every \\(c\\) non-empty cells. A data tile of a sparse array is represented in the logical space by the tightest hyper-rectangle that encompasses the non-empty cells it groups, called the **minimum bounding rectangle** (**MBR**). [Figure 3](#figure_3) illustrates various data tiles resulting from different global cell orders, assuming that the tile capacity is 2. The space tiles are depicted in blue color and the (MBR of the) data tiles in black. Note that data tiles in the sparse case may overlap, but each non-empty cell corresponds to exactly one data tile.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_3.png) **Figure 3:** Data tiles in sparse arrays
+<a name="figure_3"></a>
+
+[[/images/Figure_3.png|ALT TEXT]]
 
 ### Compression
 
@@ -82,7 +85,9 @@ A fragment is a **timestamped snapshot of a batch of array updates**, i.e., a co
 
 [Figure 4](#figure_4) shows an example of an array with three fragments; the first two are dense and the third is sparse. Observe that the second fragment is dense within a hyper-rectangular subarray, whereas any cell outside this subarray is empty. The figure also illustrates the collective logical view of the array; the cells of the most recent fragments **overwrite** those of the older ones.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_4.png) **Figure 4:** Fragment examples
+<a name="figure_4"></a>
+
+[[/images/Figure_4.png|ALT TEXT]]
 
 The fragments are the key concept that enables TileDB to perform rapid writes. If the number of fragments is reasonable, then their presence does not significantly affect the read performance. In the event that numerous fragments are created and the read performance becomes unsatisfactory, TileDB employs an efficient **consolidation** mechanism that coalesces fragments into a single one. Consolidation can happen in parallel in the background, while reads and writes continue to access the array. The concept of fragments and their benefits are explained later in this tutorial.
 
@@ -96,8 +101,9 @@ Note that the array metadata constitute internal information managed solely by T
 
 TileDB is a storage manager that exposes an API to users. The system architecture is described in [Figure 5](#figure_5). The basic array operations are init, write, read, consolidate and finalize. Note that, depending on the API, these operations may be named slightly differently (e.g., in the TileDB C API, init is called tiledb\_array\_init). The storage manager keeps in-memory state for the **open arrays**, i.e., arrays that have been initialized and not yet finalized. This state keeps the bookkeeping metadata for each fragment of every open array in memory; this is shared between multiple threads that access the same array at the same time. Locks are used to mediate access to the state (covered in detail in [Parallel Programming](#parallel)). Each thread has its own array object, which encapsulates a **read state** and one fragment object with its own read **write state**.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_5.png) **Figure 5:** The TileDB system architecture
+<a name="figure_5"></a>
 
+[[/images/Figure_5.png|ALT TEXT]]
 <a name="physical_organization"></a>
 
 Physical Organization
@@ -107,7 +113,9 @@ An array in TileDB is physically stored as a **directory** in the underlying fil
 
 [Figure 6](#figure_6) shows the physical organization of the dense array of [Figure 1](#figure_1), assuming that it follows the global cell order illustrated in the middle array of [Figure 2](#figure_2). The cell values along the fixed-sized attribute a1 are stored in a file called a1.tdb, always following the specified global cell order. Attribute a2 is variable-sized and, thus, TileDB uses two files to physically store its values. Specifically, file a2_var.tdb stores the variable-sized cell values (again serialized along the global cell order), whereas a2.tdb stores the **starting offsets** of each variable-sized cell value in file a2_var.tdb. This enables TileDB to efficiently locate the actual cell value in file a2_var.tdb during read requests. For instance, cell \\((2,3)\\) appears 7th in the global cell order. Therefore, TileDB can efficiently look-up the 7th offset in file a2.tdb (since the offsets are fixed-sized), which points to the beginning of the cell value \\(\\textrm{ggg}\\) in a2_var.tdb.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_6.png) **Figure 6:** Physical organization of dense fragments
+<a name="figure_6"></a>
+
+[[/images/Figure_6.png|ALT TEXT]]
 
 Using this organization, TileDB does not need to maintain any special bookkeeping information. It only needs to record the subarray in which the dense fragment is constrained, plus some extra information in the case of compression (explained below).
 
@@ -117,8 +125,9 @@ Observe that, in the file organization of the array depicted in [Figure 6](#figu
 
 [Figure 7](#figure_7) illustrates the physical organization of the sparse array of [Figure 1](#figure_1), assuming that it follows the global cell order of the middle array of [Figure 3](#figure_3). The attribute files of sparse arrays are organized in the same manner as those of dense, except that they contain only **non-empty cells**. That is, the cell values follow the global cell order in the attribute files, and there is an extra file for variable-sized attributes storing the starting offsets of the variable-sized cell values. Unlike dense arrays where the offset of each cell value can be directly computed, the same is not possible in sparse arrays, since the exact distribution of the non-empty cells is unknown. In order to locate the non-empty cells, TileDB stores an additional file with the explicit **coordinates** of the non-empty cells (__coords.tdb in the figure), which are once again serialized based on the global cell order. Note that the coordinates follow the order of the dimensions, as specified in the array schema upon array creation.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_7.png) **Figure 7:** Physical organization of sparse fragments
+<a name="figure_7"></a>
 
+[[/images/Figure_7.png|ALT TEXT]]
 In order to achieve efficient reads, TileDB stores two types of bookkeeping information about the data tiles of a sparse array. Recall that a data tile is a group of non-empty cells of fixed capacity, associated with an MBR. TileDB stores the MBRs of the data tiles in the bookkeeping metadata, which facilitate the search for non-empty cells during a read request. In addition, it stores **bounding coordinates**, which are the first and last cell of the data tile along in the global cell order. These are important for reads as well.
 
 A final remark on physical storage concerns **compression**. As mentioned earlier, TileDB compresses each attribute data tile separately, based on the compression type specified in the array schema for each attribute. In other words, for every attribute file, TileDB compresses the data corresponding to each tile separately prior to writing them into the file. Note that different tiles may be compressed into blocks of different size, even for fixed-sized attributes (since the compression ratio depends on the actual data contained in each tile). TileDB maintains bookkeeping information in order to be able to properly locate and decompress each tile upon a read request, such as the start offsets of each tile in each file, as well as the original size of each tile for the variable-sized tiles. This is illustrated in [Figure 8](#figure_8) for an arbitrary file called file.tdb. Note that, typically, the bookkeeping information is many orders of magnitude smaller than the entire array size, and highly compressible.
