@@ -3,8 +3,7 @@
 
 ### Table of Contents
 
-<a name="tiledb-mechanics"/>
-####  TileDB Mechanics
+*   TileDB Mechanics
     
     * [Overview](#overview)
     * [Physical Organization](#physical_organization)
@@ -17,8 +16,7 @@
     * [Advanced I/O](#advanced_io)
     * [Compression Methods](#compression_methods)
 
-<a name="tiledb-c-api"/>
-####  TileDB C API
+*  TileDB C API
     
     * [Constants](#constants)
     * [Configuration](#configuration)
@@ -36,12 +34,8 @@
     * [Metadata Iterator](#metadata_iterator)
     * [Directory Management](#capi_directory_management)
     * [Asynchronous I/O](#aio)
-
-<a name="tiledb-examples"/> 
-#### TileDB Examples
     * [Examples](#examples)
     
-
 TileDB Mechanics 101
 ====================
 
