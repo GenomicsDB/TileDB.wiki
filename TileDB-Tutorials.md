@@ -339,7 +339,9 @@ TileDB provides various I/O methods, such as POSIX read/write, memory map (mmap)
 
 Moreover, TileDB provides API for **asynchronous I/O**. In asynchronous I/O, the TileDB read or write operation returns control to the caller function immediately after its invocation, and performs the I/O in the background. The caller function may either pass a callback function to the asynchronous I/O, or check a flag set by the asynchronous I/O operation that indicates whether the process is in progress, completed, or caused an error. [Figure 25](#figure_25) shows the difference between a synchronous and an asynchronous I/O operation.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_25.png) **Figure 25:** Synchronous vs. Asynchronous I/O
+<a name="figure_25"></a>
+
+[[/images/Figure_25.png|ALT TEXT]]
 
 Asynchronous I/O is particularly useful in CPU-bound applications. Specifically, it can be used to fetch data from the disk in the background, while the program is executing in parallel a CPU-intensive operation. This can effectively eliminate the I/O cost from the total program time.
 
