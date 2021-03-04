@@ -289,7 +289,9 @@ We explain the usage of the TileDB metadata with the example of [Figure 23](#fig
 
 Reading metadata is also similar to reading arrays. The user may specify any subset of attributes she wishes to retrieve upon metadata initialization. Instead of specifying a subarray though, the user here searches based on a key. [Figure 24](#figure_24) demonstrates an example, which continues that of [Figure 23](#figure_23). We assume that the user wishes to retrieve attributes a1 and a2 for key k2. As with the case of arrays, the user is the one managing her own buffers, which she provides to the read API. Buffer key holds the key string to be searched. The figure shows the buffer contents before and after the read call.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_24.png) **Figure 24:** Reading metadata
+<a name="figure_24"></a>
+
+[[/images/Figure_24.png|ALT TEXT]]
 
 Note that the user is responsible for storing the actual keys as an extra attribute called TILEDB_KEY, by properly defining it in the attributes argument (or using NULL, which automatically includes it as an extra attribute at the end of the complete attribute list), and providing the corresponding buffers in the write API. This is similar to the coordinates attribute in the case of arrays, but note that the keys attribute is variable-sized. In addition, note that the same principle is followed for buffer overflow to the case of arrays. Finally, TileDB provides the feature of deletions, iterators and consolidation, in an identical manner to arrays.
 
