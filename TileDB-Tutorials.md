@@ -135,6 +135,7 @@ Observe that, in the file organization of the array depicted in [Figure 6](#figu
 <a name="figure_7"></a>
 
 [[/images/Figure_7.png|ALT TEXT]]
+
 In order to achieve efficient reads, TileDB stores two types of bookkeeping information about the data tiles of a sparse array. Recall that a data tile is a group of non-empty cells of fixed capacity, associated with an MBR. TileDB stores the MBRs of the data tiles in the bookkeeping metadata, which facilitate the search for non-empty cells during a read request. In addition, it stores **bounding coordinates**, which are the first and last cell of the data tile along in the global cell order. These are important for reads as well.
 
 A final remark on physical storage concerns **compression**. As mentioned earlier, TileDB compresses each attribute data tile separately, based on the compression type specified in the array schema for each attribute. In other words, for every attribute file, TileDB compresses the data corresponding to each tile separately prior to writing them into the file. Note that different tiles may be compressed into blocks of different size, even for fixed-sized attributes (since the compression ratio depends on the actual data contained in each tile). TileDB maintains bookkeeping information in order to be able to properly locate and decompress each tile upon a read request, such as the start offsets of each tile in each file, as well as the original size of each tile for the variable-sized tiles. This is illustrated in [Figure 8](#figure_8) for an arbitrary file called file.tdb. Note that, typically, the bookkeeping information is many orders of magnitude smaller than the entire array size, and highly compressible.
@@ -152,7 +153,7 @@ The write operation loads and updates data in TileDB arrays. Each **write sessio
 
 Upon array initialization, the user specifies the subarray region in which the dense fragment is constrained (it can be the entire domain). Then, the user populates one buffer per fixed-sized array attribute, and two buffers per variable-sized attribute, storing the cell values respecting the **global cell order**. This means the user must be aware of the tiling, as well as the tile and cell order specified upon the array creation. The buffer memory is managed solely by the user. The write function simply **appends** the values from the buffers into the corresponding attribute files, writing them sequentially, and without requiring any additional internal buffering (i.e., it writes directly from the user buffers to the files). Note that the user may call write repeatedly with different buffer contents, in the event that memory is insufficient to hold all the data at once. Each write invocation results in a series of sequential writes to the same fragment, one write per attribute file.
 
-[Figure 9](#figure_9) shows how the user can popular the dense array of the example of [Figure 4](#figure_4). The user provides two items to the write API: buffers, a vector of binary buffers storing the array data, and buffer_sizes, a vector with the corresponding sizes (in bytes) of the buffers in buffers. [Figure 9](#figure_9) demonstrates the contents of these two items in the case the user populates the array with a single write command, assuming that the user has initialized the array with attributes a1 and a2 (in this order). The first buffer corresponds to a1 and contains the attribute values in the **same order** as that of the global cell order. The second and third buffers correspond to a2; for any variable-sized attribute, the first of its corresponding buffers should always store the offsets of the cell values stored in the second buffer, as shown in the figure. Finally, buffer_sizes simply stores the sizes of the three buffers in bytes (in the figure we assume that an offset, which in TileDB is stored as size_t, consumes 4 bytes). Note that buffers should always correspond to the attributes used upon the initialization of the array prior to the write operation, respecting also their specified order.
+[Figure 9](#figure_9) shows how the user can populate the dense array of the example of [Figure 4](#figure_4). The user provides two items to the write API: buffers, a vector of binary buffers storing the array data, and buffer_sizes, a vector with the corresponding sizes (in bytes) of the buffers in buffers. [Figure 9](#figure_9) demonstrates the contents of these two items in the case the user populates the array with a single write command, assuming that the user has initialized the array with attributes a1 and a2 (in this order). The first buffer corresponds to a1 and contains the attribute values in the **same order** as that of the global cell order. The second and third buffers correspond to a2; for any variable-sized attribute, the first of its corresponding buffers should always store the offsets of the cell values stored in the second buffer, as shown in the figure. Finally, buffer_sizes simply stores the sizes of the three buffers in bytes (in the figure we assume that an offset, which in TileDB is stored as size_t, consumes 4 bytes). Note that buffers should always correspond to the attributes used upon the initialization of the array prior to the write operation, respecting also their specified order.
 
 ![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_9.png) **Figure 9:** Writing to dense fragments
 
@@ -243,11 +244,15 @@ Similar to sorted writes, TileDB supports also **sorted reads**, which are effic
 
 [Figure 19](#figure_19) demonstrates how reads are performed in sparse arrays. The figure shows the logical view of the array used in the examples of [Figure 15](#figure_15) and [Figure 16](#figure_16). Once again, from the user's perspective, it does not make a difference if the array is consolidated or not. The query subarray is depicted as a blue rectangle. The idea is very similar to the dense case. The only difference is that the user may specify the coordinates as an extra attribute called TILEDB_COORDS if she wishes to retrieved the coordinates as well (but this is optional). The resulting buffers after the read are shown in the lower part of the figure. Observe that TileDB returns only the values of the **non-empty cells** inside the subarray. Moreover, assuming that the array was initialized in TILEDB\_ARRAY\_READ mode, the values are sorted in the **global cell order**.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_19.png) **Figure 19:** Reading from a sparse array
+<a name="figure_19"></a>
+
+[[/images/Figure_19.png|ALT TEXT]]
 
 Similar to the case of dense arrays, the user can read from a sparse array in TILEDB\_ARRAY\_READ\_SORTED\_ROW or TILEDB\_ARRAY\_READ\_SORTED\_COL mode, in order to get the cell values into her buffers in sorted row- or column-major order within the specified subarray query. This is illustrated in [Figure 20](#figure_20), which is the same example as [Figure 19](#figure_19), but now the cell values are returned sorted in row-major order within subarray \[3,4\], \[2,4\].
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_20.png) **Figure 20:** Reading from a sparse array in sorted (row-major) order
+<a name="figure_20"></a>
+
+[[/images/Figure_20.png|ALT TEXT]]
 
 ### Handling Buffer Overflow
 
@@ -255,7 +260,10 @@ TileDB enables easy and flexible memory management at the user's side during rea
 
 TileDB handles buffer overflow in the same manner for both dense and sparse arrays. We explain it with an example using [Figure 21](#figure_21), which focuses on the sparse array of [Figure 20](#figure_20) (the approach is similar for dense arrays). The figure shows that the subarray query is answered with two read operations. Observe in the first read that, although the buffers have enough space to hold all values for attributes a1 and a2, the coordinates buffer can hold only 4 coordinates at a time. Therefore, the first read retrieves all attributes values, but only the first 4 coordinates. The second read retrieves the last 4 coordinates. Moreover, it does not retrieve any value for the other two attributes, since TileDB knows that these have been already retrieved.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_21.png) **Figure 21:** Handling buffer overflow
+<a name="figure_21"></a>
+
+[[/images/Figure_21.png|ALT TEXT]]
+
 
 ### Iterators
 
@@ -274,7 +282,10 @@ TileDB enables the user to **hierarchically organize** her arrays, very similar 
 
 We explain further with an example. Suppose that the user wishes to create a workspace called my_workspace. Moreover, suppose she wishes to create two groups in the workspace, called dense_arrays and sparse_arrays. Finally suppose that she wishes to create array my\_array\_A in the first group, and my\_array\_B in the second. [Figure 22](#figure_22) depicts the hierarchical file organization for this example. Special files \_\_tiledb\_workspace.tdb and \_\_tiledb\_group.tdb indicate that the parent folder is a TileDB workspace or group, respectively.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_22.png) **Figure 22:** Workspaces and groups
+<a name="figure_22"></a>
+
+[[/images/Figure_22.png|ALT TEXT]]
+
 
 <a name="metadata"></a>
 
@@ -285,7 +296,10 @@ TileDB enables the user to associate any workspace, group, or array with **metad
 
 We explain the usage of the TileDB metadata with the example of [Figure 23](#figure_23). We assume that the user has specified in the metadata schema that the value tuple consists of two attributes, a1 and a2, similar to the array cases we describe above (i.e., the types of the attributes are int32 and variable char, respectively). The metadata write API expects from the user buffers and buffer_sizes for the value attributes, as with the case of arrays. The difference here is that the API also expects an extra buffer called keys, along with its size in bytes, namely keys_size. The keys buffer holds the key strings of the metadata. The figure depicts the logical view of the metadata that the user wishes to create. Specifically, there are three key-value pairs, namely (k1, (1, a)), (k2, (2, bb)) and (k3, (3, ccc)). The user places the key strings in the keys buffer as shown in the figure. Observe that the user must also include the **null character** (\\0) after each key. The value tuples are placed in buffers, as with the case of arrays.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_23.png) **Figure 23:** Writing metadata
+<a name="figure_23"></a>
+
+[[/images/Figure_23.png|ALT TEXT]]
+
 
 Reading metadata is also similar to reading arrays. The user may specify any subset of attributes she wishes to retrieve upon metadata initialization. Instead of specifying a subarray though, the user here searches based on a key. [Figure 24](#figure_24) demonstrates an example, which continues that of [Figure 23](#figure_23). We assume that the user wishes to retrieve attributes a1 and a2 for key k2. As with the case of arrays, the user is the one managing her own buffers, which she provides to the read API. Buffer key holds the key string to be searched. The figure shows the buffer contents before and after the read call.
 
