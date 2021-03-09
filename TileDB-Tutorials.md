@@ -2316,33 +2316,11 @@ This example demonstrates how to read a complete dense array. Observe that the c
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
-$ ./tiledb_array_update_dense_1  
-$ ./tiledb_array_update_dense_2  
+[[/images/Example_21_1.png|ALT TEXT]]  
 
 **Program execution:**  
 
-$ ./tiledb_array_read_dense_1  
- a1         a2     (a3.first, a3.second)  
------------------------------------------  
-  0          a            (  0.1,  0.2)  
-  1         bb            (  1.1,  1.2)  
-  2        ccc            (  2.1,  2.2)  
-  3       dddd            (  3.1,  3.2)  
-  4          e            (  4.1,  4.2)  
-  5         ff            (  5.1,  5.2)  
-  6        ggg            (  6.1,  6.2)  
-  7       hhhh            (  7.1,  7.2)  
-208          u            (208.1,208.2)  
-  9         jj            (  9.1,  9.2)  
- 10        kkk            ( 10.1, 10.2)  
-211       wwww            (211.1,211.2)  
-212          x            (212.1,212.2)  
-213         yy            (213.1,213.2)  
-114        OOO            (114.1,114.2)  
-115       PPPP            (115.1,115.2)
+[[/images/Example_21_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2357,25 +2335,11 @@ This example demonstrates how to read a subarray from a dense array. Moreover it
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
-$ ./tiledb_array_update_dense_1  
-$ ./tiledb_array_update_dense_2  
+[[/images/Example_22_1.png|ALT TEXT]] 
 
 **Program execution:**  
 
-$ ./tiledb_array_read_dense_2  
- a1  
-----  
-Reading cells...  
-  9  
-211  
-212  
-Reading cells...  
-213  
-114  
-115  
+[[/images/Example_22_2.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2390,17 +2354,11 @@ This example demonstrates how to read from a dense array, resetting the selected
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
-$ ./tiledb_array_update_dense_1  
-$ ./tiledb_array_update_dense_2  
+[[/images/Example_23_1.png|ALT TEXT]]  
 
 **Program execution:**  
 
-$ ./tiledb_array_read_dense_3  
-a1 for (3,2):   9  
-s2 for (4,3): OOO
+[[/images/Example_23_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2415,25 +2373,11 @@ This example demonstrates how to read a subarray from a dense array, retrieving 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
-$ ./tiledb_array_update_dense_1  
-$ ./tiledb_array_update_dense_2  
+[[/images/Example_24_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_read_dense_sorted  
- a1  
-----  
-Reading cells...  
-  9  
-212  
-213  
-Reading cells...  
-211  
-114  
-115  
+[[/images/Example_24_2.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2446,23 +2390,11 @@ This example demonstrates how to read a subarray from a dense array that contain
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_update_dense_1  
+[[/images/Example_25_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_read_dense_2  
- a1  
-----  
-Reading cells...  
-  9  
-Empty cell  
-Empty cell  
-Reading cells...  
-213  
-114  
-115  
+[[/images/Example_25_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2477,26 +2409,11 @@ This example demonstrates how to read a complete sparse array. Observe that the 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_array_update_sparse_1  
+[[/images/Example_26_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_read_sparse_1  
-coords    a1         a2     (a3.first, a3.second)  
-------------------------------------------------  
-(1, 1)     0          a            (  0.1,  0.2)  
-(1, 2)     1         bb            (  1.1,  1.2)  
-(1, 4)     2        ccc            (  2.1,  2.2)  
-(2, 3)     3       dddd            (  3.1,  3.2)  
-(3, 1)     4          e            (  4.1,  4.2)  
-(3, 2)   104          u            (104.1,104.2)  
-(4, 1)   105       vvvv            (105.1,105.2)  
-(4, 2)     5         ff            (  5.1,  5.2)  
-(3, 3)   106          w            (106.1,106.2)  
-(3, 4)   107        yyy            (107.1,107.2)  
+[[/images/Example_26_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2511,42 +2428,21 @@ This example demonstrates how to read from a sparse array, constraining the read
 **Preparation #1:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_array_update_sparse_1  
+[[/images/Example_27_1.png|ALT TEXT]] 
 
 **Program execution #1:**  
 
-$ ./tiledb_array_read_sparse_2  
- a1  
-----  
-Reading cells...  
-104  
-  5  
-Reading cells...  
-106  
-107  
+[[/images/Example_27_2.png|ALT TEXT]] 
 
 **Preparation #2:**  
 Now delete my_workspace in your current working directory and ~/.tiledb, and run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates that include deletions:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_array_update_sparse_2  
+[[/images/Example_27_3.png|ALT TEXT]]  
 
 **Program execution #2:**  
 (Observe that the a1 value of deleted cell (3,3) is not printed now)
 
-$ ./tiledb_array_read_sparse_2  
- a1  
-----  
-Reading cells...  
-  5  
-Reading cells...  
-106  
-107  
+[[/images/Example_27_4.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2561,22 +2457,11 @@ This example demonstrates how to read from a sparse array, constraining the read
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_array_update_sparse_1  
+[[/images/Example_28_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_read_sparse_2  
- a1  
-----  
-Reading cells...  
-104  
-106  
-Reading cells...  
-107  
-  5  
+[[/images/Example_28_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2589,23 +2474,11 @@ This example demonstrates how to use an iterator for a dense array. Observe that
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
-$ ./tiledb_array_update_dense_1  
-$ ./tiledb_array_update_dense_2  
+[[/images/Example_29_1.png|ALT TEXT]]  
 
 **Program execution:**  
 
-$ ./tiledb_array_iterator_dense  
- a1  
-----  
-  9  
-211  
-212  
-213  
-114  
-115  
+[[/images/Example_29_2.png|ALT TEXT]]  
 
 [Back to Example Summary](#examples)
 
@@ -2620,19 +2493,11 @@ This example demonstrates how to use an iterator for a sparse array. Observe tha
 **Preparation #1:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_array_update_sparse_2  
+[[/images/Example_30_1.png|ALT TEXT]]  
 
 **Program execution:**  
 
-$ ./tiledb_array_iterator_sparse  
- a1  
-----  
-  5  
-106  
-107  
+[[/images/Example_30_2.png|ALT TEXT]]  
 
 [Back to Example Summary](#examples)
 
@@ -2647,14 +2512,11 @@ This example demonstrates how to read from a dense array in parallel with pthrea
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_parallel_write_dense_1
+[[/images/Example_31_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_read_dense_1  
-Number of a1 values greater than 10: 5
+[[/images/Example_31_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
