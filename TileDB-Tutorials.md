@@ -238,15 +238,19 @@ The main challenge of reads is the fact that there may be **multiple fragments**
 
 ### Reading from Dense Arrays
 
-[Figure 17](#figure_17) depicts the logical view of the array from [Figure 14](#figure_14) or [Figure 16](#figure_16), i.e., it may contain three fragments or a single consolidated one; from the user's perspective when reading data, it makes no difference if the array is consolidated or not. Upon array initialization, suppose the user specifies as her query the subarray \\(\[3,4\], \[2,4\]\\), which is depicted as a blue rectangle in the figure. Also suppose that she specifies all attribute values to be retrieved for this subarray. The user invokes a (single) read operation passing an array buffers of three empty buffers, with sizes 100 bytes each specified in buffer_sizes. It is the responsibility of the user to allocate memory for these buffers, which must be at least as big as specified in buffer_sizes. TileDB retrieves the relevant data and places them into the user's buffers as shown in the figure (after read). Observe that (by default) the cell values are written in the **global cell order** of the array schema (this leads to the best read performance). In addition, the offsets of buffers\[1\] for attribute a2 are always relative to the variable-sized cell values in buffers\[2\]. Finally, TileDB alters the sizes in buffer_sizes to reflect the size of the useful data written in the corresponding buffers.
+[Figure 17](#figure_17) depicts the logical view of the array from [Figure 14](#figure_14) or [Figure 16](#figure_16), i.e., it may contain three fragments or a single consolidated one; from the user's perspective when reading data, it makes no difference if the array is consolidated or not. Upon array initialization, suppose the user specifies as her query the subarray ([3,4], [2,4]), which is depicted as a blue rectangle in the figure. Also suppose that they specify all attribute values to be retrieved for this subarray. The user invokes a (single) read operation passing an array buffers of three empty buffers, with sizes 100 bytes each specified in buffer_sizes. It is the responsibility of the user to allocate memory for these buffers, which must be at least as big as specified in buffer_sizes. TileDB retrieves the relevant data and places them into the user's buffers as shown in the figure (after read). Observe that (by default) the cell values are written in the **global cell order** of the array schema (this leads to the best read performance). In addition, the offsets of buffers[1] for attribute a2 are always relative to the variable-sized cell values in buffers[2]. Finally, TileDB alters the sizes in buffer_sizes to reflect the size of the useful data written in the corresponding buffers.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_17.png) **Figure 17:** Reading from a dense array
+<a name="figure_17"></a>
 
-Note that, if the array has only a subset of its domain populated (with the remainder being empty), TileDB returns TILEDB\_EMPTY\_* values for the empty cells intersecting the subarray query.
+[[/images/Figure_17.png|ALT TEXT]]
 
-Similar to sorted writes, TileDB supports also **sorted reads**, which are efficiently implemented via a linear time re-arrangement algorithm and interleaved asynchronous I/O and CPU processing. Observe that, returning the cell values in the array global cell order requires the user to know the space tiling (and the cell/tile orders) in order to make sense of them. This mode was called TILEDB\_ARRAY\_READ. TileDB provides two additional read modes, namely TILEDB\_ARRAY\_READ\_SORTED\_ROW and TILEDB\_ARRAY\_READ\_SORTED\_COL. These modes return the cell values sorted in row- or column-major order **with repsect to the user subarray**. [Figure 18](#figure_18) shows the same example as [Figure 17](#figure_17), but now observe that the cells are returned in row-major order within subarray \[3,4\], \[2,4\].
+Note that, if the array has only a subset of its domain populated (with the remainder being empty), TileDB returns TILEDB_EMPTY_* values for the empty cells intersecting the subarray query.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_18.png) **Figure 18:** Reading from a dense array in sorted row-major order
+Similar to sorted writes, TileDB supports also **sorted reads**, which are efficiently implemented via a linear time re-arrangement algorithm and interleaved asynchronous I/O and CPU processing. Observe that, returning the cell values in the array global cell order requires the user to know the space tiling (and the cell/tile orders) in order to make sense of them. This mode was TILEDB_ARRAY_READ. TileDB provides two additional read modes, namely TILEDB_ARRAY_READ_SORTED_ROW and TILEDB_ARRAY_READ_SORTED_COL. These modes return the cell values sorted in row- or column-major order **with repsect to the user subarray**. [Figure 18](#figure_18) shows the same example as [Figure 17](#figure_17), but now observe that the cells are returned in row-major order within subarray [3,4], [2,4].
+
+<a name="figure_18"></a>
+
+[[/images/Figure_18.png|ALT TEXT]]
 
 ### Reading from Sparse Arrays
 
@@ -256,7 +260,7 @@ Similar to sorted writes, TileDB supports also **sorted reads**, which are effic
 
 [[/images/Figure_19.png|ALT TEXT]]
 
-Similar to the case of dense arrays, the user can read from a sparse array in TILEDB\_ARRAY\_READ\_SORTED\_ROW or TILEDB\_ARRAY\_READ\_SORTED\_COL mode, in order to get the cell values into her buffers in sorted row- or column-major order within the specified subarray query. This is illustrated in [Figure 20](#figure_20), which is the same example as [Figure 19](#figure_19), but now the cell values are returned sorted in row-major order within subarray \[3,4\], \[2,4\].
+Similar to the case of dense arrays, the user can read from a sparse array in TILEDB_ARRAY_READ_SORTED_ROW or TILEDB_ARRAY_READ_SORTED_COL mode, in order to get the cell values into their buffers in sorted row- or column-major order within the specified subarray query. This is illustrated in [Figure 20](#figure_20), which is the same example as [Figure 19](#figure_19), but now the cell values are returned sorted in row-major order within subarray [3,4], [2,4].
 
 <a name="figure_20"></a>
 
@@ -331,7 +335,7 @@ Finally, TileDB enables the user to list the various existing TileDB objects. Th
 Parallel Programming
 --------------------
 
-A single TileDB array can be read or written by multiple threads (with either [pthreads](https://web.archive.org/web/20171130001625/https://computing.llnl.gov/tutorials/pthreads/) or [OpenMP](https://web.archive.org/web/20171130001625/http://openmp.org/)) or processes (e.g., with [MPI](https://web.archive.org/web/20171130001625/https://en.wikipedia.org/wiki/Message_Passing_Interface)). TileDB allows both concurrent reads and writes (i.e., it supports **mulitple-writer/multiple-reader** access patterns), providing **thread-/process-safety** and **atomic** reads and writes. In addition, it enables consolidation to be performed in the background without obstructing concurrent reads and writes. Fragments enable all of these features as writes happen to independent fragments, and partial fragments are not visible to readers.
+A single TileDB array can be read or written by multiple threads (with either [pthreads](https://computing.llnl.gov/tutorials/pthreads/) or [OpenMP](http://openmp.org/)) or processes (e.g., with [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface)). TileDB allows both concurrent reads and writes (i.e., it supports **mulitple-writer/multiple-reader** access patterns), providing **thread-/process-safety** and **atomic** reads and writes. In addition, it enables consolidation to be performed in the background without obstructing concurrent reads and writes. Fragments enable all of these features as writes happen to independent fragments, and partial fragments are not visible to readers.
 
 Concurrent writes are achieved by having each thread or process create a separate fragment. No internal state is shared and, thus, no locking is necessary at all. Note that each thread/process creates a fragment with a **unique** name, using its id and the current timestamp. Therefore, there are no conflicts even at the file system level.
 
@@ -356,7 +360,7 @@ For the case of **multi-threaded** programs, TileDB offers thread-safety and, th
 Advanced I/O
 ------------
 
-TileDB provides various I/O methods, such as POSIX read/write, memory map (mmap), and [MPI-IO](https://web.archive.org/web/20171130001625/http://beige.ucs.indiana.edu/I590/node86.html). TileDB by default uses POSIX write for writes and mmap for reads. We have experimentally observed the following, which may help the user choose the most appropriate I/O method for a given application:
+TileDB provides various I/O methods, such as POSIX read/write, memory map (mmap), and [MPI-IO](http://beige.ucs.indiana.edu/I590/node86.html). TileDB by default uses POSIX write for writes and mmap for reads. We have experimentally observed the following, which may help the user choose the most appropriate I/O method for a given application:
 
 * mmap is better than POSIX read when there are multiple small random reads on a hard disk (HDD). On the other hand, if a solid state drive (SSD) is used, read is a better choice for random small reads. If there are large sequential reads involved (on either HDD or SSD), these two methods perform the same.
 * MPI-IO is beneficial when a parallel file system (e.g., [Lustre](https://web.archive.org/web/20171130001625/http://lustre.org/)) is used to store an array, and there are multiple processes reading from the same array files. In this case, MPI-IO attempts to optimize the accesses from the multiple processes, in a way that the locality (and hence performance) of the I/O is maximized.
