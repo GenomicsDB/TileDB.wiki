@@ -611,12 +611,13 @@ Compression levels (set to default, usually set in the array schema)
 Configuration
 -------------
 
+<font size="-1">
 <b>typedef struct</b> <a name="array_schema">TileDB_Config</a> {                                       <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>const char*</b> home_;                                                             <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;MPI_Comm* mpi_comm_;                                                                  <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> read_method_;                                                              <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> write_method_;                                                             <br>
-                        } TileDB_Config;
+                        } TileDB_Config;</font>
 
 **Members**
 
