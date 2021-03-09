@@ -140,7 +140,7 @@ In order to achieve efficient reads, TileDB stores two types of bookkeeping info
 
 A final remark on physical storage concerns **compression**. As mentioned earlier, TileDB compresses each attribute data tile separately, based on the compression type specified in the array schema for each attribute. In other words, for every attribute file, TileDB compresses the data corresponding to each tile separately prior to writing them into the file. Note that different tiles may be compressed into blocks of different size, even for fixed-sized attributes (since the compression ratio depends on the actual data contained in each tile). TileDB maintains bookkeeping information in order to be able to properly locate and decompress each tile upon a read request, such as the start offsets of each tile in each file, as well as the original size of each tile for the variable-sized tiles. This is illustrated in [Figure 8](#figure_8) for an arbitrary file called file.tdb. Note that, typically, the bookkeeping information is many orders of magnitude smaller than the entire array size, and highly compressible.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_8.png) **Figure 8:** Physical organization in case of compression
+[[/images/Figure_8.png|ALT TEXT]]
 
 <a name="writing"></a>
 
@@ -217,13 +217,13 @@ TileDB supports efficient updates for both dense and sparse arrays. An array is 
 
 [Figure 15](#figure_15) shows how sparse arrays can be updated. The top part depicts the initial load, which is identical to that of [Figure 13](#figure_13). The figure also illustrates an update via a new write operation with **unsorted** cells. This creates a new fragment, which is tiled independently following the array schema. There are two insertions for cells ((3,2)) and ((4,1)), and two overwrites for cells ((3,3)) and ((3,4)). The lower part of the figure shows the final logical view of the sparse array, as well as the final file organization. There are two fragments, each having a separate sub directory under the array directory.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_15.png) **Figure 15:** Updating a sparse array
+[[/images/Figure_15.png|ALT TEXT]]
 
 ### Consolidation
 
 If an excessive number of update operations occurs, numerous fragments are created, which may naturally impact the performance of future reads. TileDB offers a consolidation feature, which merges all fragments into a single one. In other words, consolidation creates a new fragment sub directory under the array directory containing all the most up-to-date cell values, deleting the old fragment sub directories. [Figure 16](#figure_16) depicts the dense array of [Figure 14](#figure_14) and the sparse array of [Figure 15](#figure_15) after their consolidation. Each array now consists of a single fragment. Moreover, observe in [Figure 16](#figure_16) that the cells of the sparse array are properly re-tiled based on the tile and cell order (both row-major) and the data tile capacity that is equal to 2.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_16.png) **Figure 16:** Consolidating arrays
+[[/images/Figure_16.png|ALT TEXT]]
 
 **Note:** Consolidating many small fragments with a few large ones can be costly, since the total consolidation time is dominated by reading and writing the large fragments. Informally, this suggests consolidation should be applied on fragments of approximately equal size. Moreover, read performance degrades when many data tiles of different fragments overlap in the logical space (this will become apparent in section [Reading from an Array](#reading)). Thus, it is important to consolidate those fragments before others. To address these issues, TileDB will soon enable the user to run consolidation on a specific subset of fragments. An additional benefit of **selective consolidation** applies specifically for the case where all the fragments have approximately the same size. In particular, the user can implement a **hierarchical** consolidation mechanism similar to that employed in [LSM-Trees](https://en.wikipedia.org/wiki/Log-structured_merge-tree).
 
