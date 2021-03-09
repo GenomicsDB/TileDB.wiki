@@ -611,28 +611,29 @@ Compression levels (set to default, usually set in the array schema)
 Configuration
 -------------
 
-<font size="-1">
 <b>typedef struct</b> <a name="array_schema">TileDB_Config</a> {                                       <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>const char*</b> home_;                                                             <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;MPI_Comm* mpi_comm_;                                                                  <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> read_method_;                                                              <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> write_method_;                                                             <br>
-                        } TileDB_Config;</font>
+                        } TileDB_Config;
 
 **Members**
 
-home_ `The TileDB home directory. If it is set to "" (empty string) or NULL, then the default home directory will be used, which is ~/.tiledb/.`
+home_ `The TileDB home directory.`
+\tIf it is set to "" (empty string) or NULL, then the default home directory will be used, which is ~/.tiledb/.
 
-mpi_comm_ `The MPI communicator. Use NULL, it no MPI is used.`
+mpi_comm_ `The MPI communicator.`
+\tUse NULL, it no MPI is used.`
 
-read_method_ `The method for reading data from a file. It can be one of the following:`
+read_method_ `The method for reading data from a file.` It can be one of the following:
 ```
 * TILEDB_IO_MMAP (use of memory map)
 * TILEDB_IO_READ (standard OS read)
 * TILEDB_IO_MPI (use of MPI-IO)
 ```
 
-write_method_ `The method for writing data to a file. It can be one of the following:`
+write_method_ `The method for writing data to a file.` It can be one of the following:
 ```
 * TILEDB_IO_WRITE (standard OS write)
 * TILEDB_IO_MPI (use of MPI-IO)
