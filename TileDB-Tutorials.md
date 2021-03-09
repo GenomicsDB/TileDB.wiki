@@ -628,8 +628,8 @@ mpi_comm_ `The MPI communicator.`
 
 read_method_ `The method for reading data from a file.` It can be one of the following:
 
-<b>TILEDB_IO_MMAP<\b> (use of memory map) <br>
-<b>TILEDB_IO_READM\b> (standard OS read) <br>
+<b>TILEDB_IO_MMAP</b> (use of memory map) <br>
+<b>TILEDB_IO_READ/b> (standard OS read) <br>
 <b>TILEDB_IO_MPI</b> (use of MPI-IO)
 
 
