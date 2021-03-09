@@ -2865,7 +2865,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_50"></a>
 
-### Example #50: Reading from an Array Asynchronously
+## Example #50: Reading from an Array Asynchronously
 
 [tiledb_array_aio_read_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_aio_read_dense.cc)
 
@@ -2886,7 +2886,7 @@ Note that the message "AIO request completed" may be interleaved with the subarr
 
 <a name="example_51"></a>
 
-### Example #51: Catching Errors
+## Example #51: Catching Errors
 
 [tiledb_catching_errors.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_catching_errors.cc)
 
