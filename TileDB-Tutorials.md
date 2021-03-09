@@ -612,12 +612,12 @@ Configuration
 -------------
 
 <code>
-<b>typedef struct</b> TileDB_Config {  
-    **const char*** home_;  
-    MPI_Comm* mpi_comm_;  
-    **int** read_method_;  
-    **int** write_method_;  
-} TileDB_Config;
+<b>typedef struct</b> <a name="array_schema">TileDB_Config</a> {                                       <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<b>const char*</b> home_;                                                             <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;MPI_Comm* mpi_comm_;                                                                  <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> read_method_;                                                              <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> write_method_;                                                             <br>
+                        } TileDB_Config;
 </code>
 
 **Members**
