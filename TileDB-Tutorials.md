@@ -650,20 +650,19 @@ The TileDB context encapsulates the various TileDB modules (which are implemente
 ```
 
 ```cpp
-TILEDB_EXPORT int tiledb_ctx_init(  
-    TileDB_CTX** tiledb_ctx,  
+/** 
+ * Initializes the TileDB context.  
+ *
+ * @param tiledb_ctx The TileDB context to be initialized.
+ * @param tiledb_config TileDB configuration parameters. If it is NULL, 
+ *     TileDB will use its default configuration parameters.
+ * @return TILEDB_OK for success and TILEDB_ERR for error.
+ */
+TILEDB_EXPORT int tiledb_ctx_init(
+    TileDB_CTX** tiledb_ctx,
     const TileDB_Config* tiledb_config);
 ```
 
-Initializes a TileDB context. This function should always be called before invoking any other TileDB C API function.
-
-**Parameters**
-
-tiledb_ctx `The TileDB context to be initialized.`
-
-tiledb_config `The TileDB configuration parameters. If it is NULL, then TileDB will use its default configuration parameters.`
-
-**Returns** `TILEDB_OK on success, and TILEDB_ERR on error.`
 
 TILEDB_EXPORT <b>int</b> tiledb_ctx_finalize(  
     TileDB_CTX* tiledb_ctx);
