@@ -106,7 +106,7 @@ Note that the array metadata constitute internal information managed solely by T
 
 ### System Architecture
 
-TileDB is a storage manager that exposes an API to users. The system architecture is described in [Figure 5](#figure_5). The basic array operations are  `init`, `write`, `read`, `consolidate` and `finalize`. Note that, depending on the API, these operations may be named slightly differently (e.g., in the TileDB C API, init is called tiledb\_array\_init). The storage manager keeps in-memory state for the **open arrays**, i.e., arrays that have been initialized and not yet finalized. This state keeps the bookkeeping metadata for each fragment of every open array in memory; this is shared between multiple threads that access the same array at the same time. Locks are used to mediate access to the state (covered in detail in [Parallel Programming](#parallel)). Each thread has its own array object, which encapsulates a **read state** and one fragment object with its own read **write state**.
+TileDB is a storage manager that exposes an API to users. The system architecture is described in [Figure 5](#figure_5). The basic array operations are  `init`, `write`, `read`, `consolidate` and `finalize`. Note that, depending on the API, these operations may be named slightly differently (e.g., in the TileDB C API, init is called tiledb_array_init). The storage manager keeps in-memory state for the **open arrays**, i.e., arrays that have been initialized and not yet finalized. This state keeps the bookkeeping metadata for each fragment of every open array in memory; this is shared between multiple threads that access the same array at the same time. Locks are used to mediate access to the state (covered in detail in [Parallel Programming](#parallel)). Each thread has its own array object, which encapsulates a **read state** and one fragment object with its own read **write state**.
 
 <a name="figure_5"></a>
 
@@ -126,9 +126,9 @@ An array in TileDB is physically stored as a **directory** in the underlying fil
 
 Using this organization, TileDB does not need to maintain any special bookkeeping information. It only needs to record the subarray in which the dense fragment is constrained, plus some extra information in the case of compression (explained below).
 
-An example of a fragment name is \_\_00332a0b8c6426153\_1458759561320, where 00332a0b8c64 is the uuid (represented as a 12-character hexadecimal string), 26153 is the thread id that created the fragment, and 1458759561320 is the timestamp of the creation in milliseconds.
+An example of a fragment name is __00332a0b8c6426153_1458759561320, where 00332a0b8c64 is the uuid (represented as a 12-character hexadecimal string), 26153 is the thread id that created the fragment, and 1458759561320 is the timestamp of the creation in milliseconds.
 
-Observe that, in the file organization of the array depicted in [Figure 6](#figure_6), there are also four more files. File \_\_array\_schema.tdb contains information about the array definition (this file is typically very small). File \_\_consolidation\_lock.tdb is used to achieve process-safety in fragment consolidation (consolidation is covered in section [Writing to an Array](#writing), whereas process-safety is explained in section [Parallel Programming](#parallel)). File \_\_book\_keeping.tdb.gz contains the necessary bookkeeping information about a specific fragment (this is also a small, gzip-compressed file). Finally, \_\_tiledb\_fragment.tdb is an empty file indicating that the enclosing folder corresponds to a TileDB fragment.
+Observe that, in the file organization of the array depicted in [Figure 6](#figure_6), there are also four more files. File __array_schema.tdb contains information about the array definition (this file is typically very small). File __consolidation_lock.tdb is used to achieve process-safety in fragment consolidation (consolidation is covered in section [Writing to an Array](#writing), whereas process-safety is explained in section [Parallel Programming](#parallel)). File __book_keeping.tdb.gz contains the necessary bookkeeping information about a specific fragment (this is also a small, gzip-compressed file). Finally, __tiledb_fragment.tdb is an empty file indicating that the enclosing folder corresponds to a TileDB fragment.
 
 [Figure 7](#figure_7) illustrates the physical organization of the sparse array of [Figure 1](#figure_1), assuming that it follows the global cell order of the middle array of [Figure 3](#figure_3). The attribute files of sparse arrays are organized in the same manner as those of dense, except that they contain only **non-empty cells**. That is, the cell values follow the global cell order in the attribute files, and there is an extra file for variable-sized attributes storing the starting offsets of the variable-sized cell values. Unlike dense arrays where the offset of each cell value can be directly computed, the same is not possible in sparse arrays, since the exact distribution of the non-empty cells is unknown. In order to locate the non-empty cells, TileDB stores an additional file with the explicit **coordinates** of the non-empty cells (__coords.tdb in the figure), which are once again serialized based on the global cell order. Note that the coordinates follow the order of the dimensions, as specified in the array schema upon array creation.
 
@@ -215,7 +215,7 @@ TileDB supports efficient updates for both dense and sparse arrays. An array is 
 
 ### Updating Sparse Arrays
 
-[Figure 15](#figure_15) shows how sparse arrays can be updated. The top part depicts the initial load, which is identical to that of [Figure 13](#figure_13). The figure also illustrates an update via a new write operation with **unsorted** cells. This creates a new fragment, which is tiled independently following the array schema. There are two insertions for cells \\((3,2)\\) and \\((4,1)\\), and two overwrites for cells \\((3,3)\\) and \\((3,4)\\). The lower part of the figure shows the final logical view of the sparse array, as well as the final file organization. There are two fragments, each having a separate sub directory under the array directory.
+[Figure 15](#figure_15) shows how sparse arrays can be updated. The top part depicts the initial load, which is identical to that of [Figure 13](#figure_13). The figure also illustrates an update via a new write operation with **unsorted** cells. This creates a new fragment, which is tiled independently following the array schema. There are two insertions for cells ((3,2)) and ((4,1)), and two overwrites for cells ((3,3)) and ((3,4)). The lower part of the figure shows the final logical view of the sparse array, as well as the final file organization. There are two fragments, each having a separate sub directory under the array directory.
 
 ![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_15.png) **Figure 15:** Updating a sparse array
 
@@ -229,7 +229,7 @@ If an excessive number of update operations occurs, numerous fragments are creat
 
 ### Deletions
 
-TileDB currently handles **deletions** (meaningful mostly for sparse arrays), as **insertions** of TILEDB\_EMTPY\_* values on all attributes of the cell to be deleted. It is the responsibility of the user to check for empty values upon reading (see the [Reading from an Array](#reading) section for more details).
+TileDB currently handles **deletions** (meaningful mostly for sparse arrays), as **insertions** of TILEDB_EMTPY_* values on all attributes of the cell to be deleted. It is the responsibility of the user to check for empty values upon reading (see the [Reading from an Array](#reading) section for more details).
 
 **Note:** In the future, TileDB will offer an option to the user to omit the deleted values in a subarray read, or purge them completely in consolidation. This may come at some performance cost, but it will lead to easier subarray reads and effective storage space reclaimation in consolidation.
 
@@ -262,7 +262,7 @@ Similar to sorted writes, TileDB supports also **sorted reads**, which are effic
 
 ### Reading from Sparse Arrays
 
-[Figure 19](#figure_19) demonstrates how reads are performed in sparse arrays. The figure shows the logical view of the array used in the examples of [Figure 15](#figure_15) and [Figure 16](#figure_16). Once again, from the user's perspective, it does not make a difference if the array is consolidated or not. The query subarray is depicted as a blue rectangle. The idea is very similar to the dense case. The only difference is that the user may specify the coordinates as an extra attribute called TILEDB_COORDS if she wishes to retrieved the coordinates as well (but this is optional). The resulting buffers after the read are shown in the lower part of the figure. Observe that TileDB returns only the values of the **non-empty cells** inside the subarray. Moreover, assuming that the array was initialized in TILEDB\_ARRAY\_READ mode, the values are sorted in the **global cell order**.
+[Figure 19](#figure_19) demonstrates how reads are performed in sparse arrays. The figure shows the logical view of the array used in the examples of [Figure 15](#figure_15) and [Figure 16](#figure_16). Once again, from the user's perspective, it does not make a difference if the array is consolidated or not. The query subarray is depicted as a blue rectangle. The idea is very similar to the dense case. The only difference is that the user may specify the coordinates as an extra attribute called TILEDB_COORDS if she wishes to retrieved the coordinates as well (but this is optional). The resulting buffers after the read are shown in the lower part of the figure. Observe that TileDB returns only the values of the **non-empty cells** inside the subarray. Moreover, assuming that the array was initialized in TILEDB_ARRAY_READ mode, the values are sorted in the **global cell order**.
 
 <a name="figure_19"></a>
 
@@ -300,7 +300,7 @@ Workspaces and Groups
 
 TileDB enables the user to **hierarchically organize** her arrays, very similar to the way she organizes her directories in the file system. This is done by creating **workspaces** and **groups**. A workspace is a directory that contains any number of groups and arrays, whereas a group is also a directory that contains any number of other groups and arrays. The difference between workspaces and groups is that a workspace is catalogued, so that TileDB can keep track of which directories are TileDB-related in the file system, whereas a group is not (see [Directory Management](#directory_management) for more details). Note that a workspace cannot be contained in any other TileDB-related directory (workspace, group, or array).
 
-We explain further with an example. Suppose that the user wishes to create a workspace called my_workspace. Moreover, suppose she wishes to create two groups in the workspace, called dense_arrays and sparse_arrays. Finally suppose that she wishes to create array my\_array\_A in the first group, and my\_array\_B in the second. [Figure 22](#figure_22) depicts the hierarchical file organization for this example. Special files \_\_tiledb\_workspace.tdb and \_\_tiledb\_group.tdb indicate that the parent folder is a TileDB workspace or group, respectively.
+We explain further with an example. Suppose that the user wishes to create a workspace called my_workspace. Moreover, suppose she wishes to create two groups in the workspace, called dense_arrays and sparse_arrays. Finally suppose that she wishes to create array my_array_A in the first group, and my_array_B in the second. [Figure 22](#figure_22) depicts the hierarchical file organization for this example. Special files __tiledb_workspace.tdb and __tiledb_group.tdb indicate that the parent folder is a TileDB workspace or group, respectively.
 
 <a name="figure_22"></a>
 
@@ -312,9 +312,9 @@ We explain further with an example. Suppose that the user wishes to create a wor
 Metadata
 --------
 
-TileDB enables the user to associate any workspace, group, or array with **metadata**. To do so, the user can create a TileDB metadata object inside a workspace, group or array directory, respectively. A TileDB metadata object essentially stores **key-value** pairs, where the key is a string, and the value is any complex tuple. The user specifies the characteristics of the metadata (e.g., the number and types of elements in the value tuple) by populating a **metadata schema**, similar to the array schema for arrays. In fact, internally, TileDB implements the metadata as a **4-dimensional array**, where the key is converted into a 16-byte [MD5](https://web.archive.org/web/20171130001625/https://en.wikipedia.org/wiki/MD5) hash, which is used to represent a 4-dimensional set of integer coordinates. Then the actual key along with the value tuple are implemented as the array attributes. Therefore, the TileDB API for metadata resembles that of arrays.
+TileDB enables the user to associate any workspace, group, or array with **metadata**. To do so, the user can create a TileDB metadata object inside a workspace, group or array directory, respectively. A TileDB metadata object essentially stores **key-value** pairs, where the key is a string, and the value is any complex tuple. The user specifies the characteristics of the metadata (e.g., the number and types of elements in the value tuple) by populating a **metadata schema**, similar to the array schema for arrays. In fact, internally, TileDB implements the metadata as a **4-dimensional array**, where the key is converted into a 16-byte [MD5](https://en.wikipedia.org/wiki/MD5) hash, which is used to represent a 4-dimensional set of integer coordinates. Then the actual key along with the value tuple are implemented as the array attributes. Therefore, the TileDB API for metadata resembles that of arrays.
 
-We explain the usage of the TileDB metadata with the example of [Figure 23](#figure_23). We assume that the user has specified in the metadata schema that the value tuple consists of two attributes, a1 and a2, similar to the array cases we describe above (i.e., the types of the attributes are int32 and variable char, respectively). The metadata write API expects from the user buffers and buffer_sizes for the value attributes, as with the case of arrays. The difference here is that the API also expects an extra buffer called keys, along with its size in bytes, namely keys_size. The keys buffer holds the key strings of the metadata. The figure depicts the logical view of the metadata that the user wishes to create. Specifically, there are three key-value pairs, namely (k1, (1, a)), (k2, (2, bb)) and (k3, (3, ccc)). The user places the key strings in the keys buffer as shown in the figure. Observe that the user must also include the **null character** (\\0) after each key. The value tuples are placed in buffers, as with the case of arrays.
+We explain the usage of the TileDB metadata with the example of [Figure 23](#figure_23). We assume that the user has specified in the metadata schema that the value tuple consists of two attributes, a1 and a2, similar to the array cases we describe above (i.e., the types of the attributes are int32 and variable char, respectively). The metadata write API expects from the user buffers and buffer_sizes for the value attributes, as with the case of arrays. The difference here is that the API also expects an extra buffer called keys, along with its size in bytes, namely keys_size. The keys buffer holds the key strings of the metadata. The figure depicts the logical view of the metadata that the user wishes to create. Specifically, there are three key-value pairs, namely (k1, (1, a)), (k2, (2, bb)) and (k3, (3, ccc)). The user places the key strings in the keys buffer as shown in the figure. Observe that the user must also include the **null character** (\0) after each key. The value tuples are placed in buffers, as with the case of arrays.
 
 <a name="figure_23"></a>
 
@@ -371,7 +371,7 @@ Advanced I/O
 TileDB provides various I/O methods, such as POSIX read/write, memory map (mmap), and [MPI-IO](http://beige.ucs.indiana.edu/I590/node86.html). TileDB by default uses POSIX write for writes and mmap for reads. We have experimentally observed the following, which may help the user choose the most appropriate I/O method for a given application:
 
 * mmap is better than POSIX read when there are multiple small random reads on a hard disk (HDD). On the other hand, if a solid state drive (SSD) is used, read is a better choice for random small reads. If there are large sequential reads involved (on either HDD or SSD), these two methods perform the same.
-* MPI-IO is beneficial when a parallel file system (e.g., [Lustre](https://web.archive.org/web/20171130001625/http://lustre.org/)) is used to store an array, and there are multiple processes reading from the same array files. In this case, MPI-IO attempts to optimize the accesses from the multiple processes, in a way that the locality (and hence performance) of the I/O is maximized.
+* MPI-IO is beneficial when a parallel file system (e.g., [Lustre](http://lustre.org/)) is used to store an array, and there are multiple processes reading from the same array files. In this case, MPI-IO attempts to optimize the accesses from the multiple processes, in a way that the locality (and hence performance) of the I/O is maximized.
 
 Moreover, TileDB provides API for **asynchronous I/O**. In asynchronous I/O, the TileDB read or write operation returns control to the caller function immediately after its invocation, and performs the I/O in the background. The caller function may either pass a callback function to the asynchronous I/O, or check a flag set by the asynchronous I/O operation that indicates whether the process is in progress, completed, or caused an error. [Figure 25](#figure_25) shows the difference between a synchronous and an asynchronous I/O operation.
 
@@ -390,28 +390,27 @@ Recall that TileDB provides attribute-based compression, and compresses each til
 
 | **Method** | **C API Constant** |
 | --- | --- |
-| No compression | TILEDB\_NO\_COMPRESSION |
-| GZIP with [Zlib](https://web.archive.org/web/20171130001625/http://www.zlib.net/) | TILEDB_GZIP |
-| [Zstandard](https://web.archive.org/web/20171130001625/http://facebook.github.io/zstd/) | TILEDB_ZSTD |
-| [LZ4](https://web.archive.org/web/20171130001625/https://github.com/lz4/lz4) | TILEDB_LZ4 |
-| [BloscLZ](https://web.archive.org/web/20171130001625/http://www.blosc.org/) (default Blosc) | TILEDB_BLOSC |
-| [Blosc + LZ4](https://web.archive.org/web/20171130001625/http://www.blosc.org/) | TILEDB\_BLOSC\_LZ4 |
-| [Blosc + LZ4HC](https://web.archive.org/web/20171130001625/http://www.blosc.org/) | TILEDB\_BLOSC\_LZ4HC |
-| [Blosc + Snappy](https://web.archive.org/web/20171130001625/http://www.blosc.org/) | TILEDB\_BLOSC\_SNAPPY |
-| [Blosc + Zlib](https://web.archive.org/web/20171130001625/http://www.blosc.org/) | TILEDB\_BLOSC\_ZLIB |
-| [Blosc + Zstandard](https://web.archive.org/web/20171130001625/http://www.blosc.org/) | TILEDB\_BLOSC\_ZSTD |
-| [RLE](https://web.archive.org/web/20171130001625/https://en.wikipedia.org/wiki/Run-length_encoding) | TILEDB_RLE |
-| [bzip2](https://web.archive.org/web/20171130001625/http://www.bzip.org/) | TILEDB_BZIP2 |
+| No compression | TILEDB_NO_COMPRESSION |
+| GZIP with [Zlib](http://www.zlib.net/) | TILEDB_GZIP |
+| [Zstandard](http://facebook.github.io/zstd/) | TILEDB_ZSTD |
+| [LZ4](https://github.com/lz4/lz4) | TILEDB_LZ4 |
+| [BloscLZ](http://www.blosc.org/) (default Blosc) | TILEDB_BLOSC |
+| [Blosc + LZ4](http://www.blosc.org/) | TILEDB_BLOSC_LZ4 |
+| [Blosc + LZ4HC](http://www.blosc.org/) | TILEDB_BLOSC_LZ4HC |
+| [Blosc + Snappy](http://www.blosc.org/) | TILEDB_BLOSC_SNAPPY |
+| [Blosc + Zlib](http://www.blosc.org/) | TILEDB_BLOSC_ZLIB |
+| [Blosc + Zstandard](http://www.blosc.org/) | TILEDB_BLOSC_ZSTD |
+| [RLE](https://en.wikipedia.org/wiki/Run-length_encoding) | TILEDB_RLE |
 
 Note that Blosc comes with multiple compressors; BloscLZ is the default one, but it works also in combination with LZ4, LZ4HC, Snappy, Zlib, and Zstandard.
 
 For GZIP, Zstandard, and Blosc, TileDB allows the user to optionally define the compression level upon compilation time (if no level is provided, TileDB uses the default level of the corresponding libarary). See the [TileDB GitHub Wiki](https://github.com/OmicsDataAutomation/TileDB/wiki) for more information on setting various flags at compilation time.
 
-Recall that TileDB writes the coordinates of all dimensions in a single file, treating them as tuples \\(c\_1, c\_2, \\ldots, c_d\\), where \\(d\\) is the number of dimensions. To make compression more effective, prior to compressing a coordinate tile, TileDB splits the coordinate values into \\(d\\) vectors, such that the coordinates of each dimension are stored consecutively in a single vector. This is because the coordinates are always written sorted in row- or column-major and, thus, it is highly likely that the coordinates of one dimension are highly repetitive, considerably facilitating the compressor.
+Recall that TileDB writes the coordinates of all dimensions in a single file, treating them as tuples (c_1, c_2, ldots, c_d), where (d) is the number of dimensions. To make compression more effective, prior to compressing a coordinate tile, TileDB splits the coordinate values into (d) vectors, such that the coordinates of each dimension are stored consecutively in a single vector. This is because the coordinates are always written sorted in row- or column-major and, thus, it is highly likely that the coordinates of one dimension are highly repetitive, considerably facilitating the compressor.
 
-TileDB offers its own RLE implementation. For **attributes**, the algorithm is quite straightforward. For instance, let \[1,1,3,3,3,3,3,3,3,4\] be the values of an array on some attribute. TileDB compresses these values into \[(1,2), (3,7), (4,1)\], where the first value of each pair is the attribute value being compressed, and the second value is the number of times it appears contiguously in the array. Decompression in this case is also very simple. Note that TileDB stores the second values (i.e., the lengths of each run) as 2-byte values. Note also that, in the case of fixed-sized attributes with multiple values per cell, TileDB makes sure that it considers all the values of the cell as a single value to be compressed. For instance, if some attribute admits two integers per cell and the attribute values are \[(1,2), (1,2), (1,2)\], then TileDB compresses this to ((1,2),3), i.e., cell value (1,2) appears three times. Finally, for the variable-sized attributes, TileDB considers only a single value per cell when compressing. For instance, for a string attribute with cell values \[aaa, ab, cd\], TileDB will compress to \[(a,4), (b,1), (c,1), (d,1)\], i.e., as if the attribute was char of fixed size 1 value per cell.
+TileDB offers its own RLE implementation. For **attributes**, the algorithm is quite straightforward. For instance, let [1,1,3,3,3,3,3,3,3,4] be the values of an array on some attribute. TileDB compresses these values into [(1,2), (3,7), (4,1)], where the first value of each pair is the attribute value being compressed, and the second value is the number of times it appears contiguously in the array. Decompression in this case is also very simple. Note that TileDB stores the second values (i.e., the lengths of each run) as 2-byte values. Note also that, in the case of fixed-sized attributes with multiple values per cell, TileDB makes sure that it considers all the values of the cell as a single value to be compressed. For instance, if some attribute admits two integers per cell and the attribute values are [(1,2), (1,2), (1,2)], then TileDB compresses this to ((1,2),3), i.e., cell value (1,2) appears three times. Finally, for the variable-sized attributes, TileDB considers only a single value per cell when compressing. For instance, for a string attribute with cell values [aaa, ab, cd], TileDB will compress to [(a,4), (b,1), (c,1), (d,1)], i.e., as if the attribute was char of fixed size 1 value per cell.
 
-The case of compressing the **coordinates** with RLE is more interesting. We make two observations, both of which depend on the cell order: (i) Some dimension coordinates are repetitive, (ii) some are less so. Consider for example a 2-dimensional array with row-major cell order, and coordinates \[(1,1), (1,3), (1,4), (2,2), (2,4), (2,5)\]. Naively applying RLE here leads essentially to inflating the storage size rather than deflating it. Observing that the coordinates of the first dimension, when considered alone, do indeed feature repetition in contiguous coordinates, whereas those of the second do not, we **split** the coordinates based on the dimension first. In other words, we produce two cooordinate vectors, \[1,1,1,2,2,2\] for the first dimension, and \[1,3,4,2,4,5\] for the second. Now observe that the first vector is nicely compressible with RLE to \[(1,3), (2,3)\], whereas the second not at all. TileDB in this case compresses only the first dimension vector, leaving the second one intact. In the general case of a d-dimensional array with row-major cell order, TileDB splits and compresses with RLE the **first (d-1)** coordinate vectors, leaving the d-th intact. For the case of column-major order. TileDB compresses the **last (d-1)** coordinate vectors, leaving the first one intact.
+The case of compressing the **coordinates** with RLE is more interesting. We make two observations, both of which depend on the cell order: (i) Some dimension coordinates are repetitive, (ii) some are less so. Consider for example a 2-dimensional array with row-major cell order, and coordinates [(1,1), (1,3), (1,4), (2,2), (2,4), (2,5)]. Naively applying RLE here leads essentially to inflating the storage size rather than deflating it. Observing that the coordinates of the first dimension, when considered alone, do indeed feature repetition in contiguous coordinates, whereas those of the second do not, we **split** the coordinates based on the dimension first. In other words, we produce two cooordinate vectors, [1,1,1,2,2,2] for the first dimension, and [1,3,4,2,4,5] for the second. Now observe that the first vector is nicely compressible with RLE to [(1,3), (2,3)], whereas the second not at all. TileDB in this case compresses only the first dimension vector, leaving the second one intact. In the general case of a d-dimensional array with row-major cell order, TileDB splits and compresses with RLE the **first (d-1)** coordinate vectors, leaving the d-th intact. For the case of column-major order. TileDB compresses the **last (d-1)** coordinate vectors, leaving the first one intact.
 
 Note that the compression method must be selected based on the application, as well as the nature of the data for each attribute. With support for a wide variety of compressions, TileDB provides flexibility and enables the user to explore and choose the most appropriate one for her use case. Moreover, note that TileDB allows the user to set the compression level (for the compression methods that admit one, e.g., GZIP, Blosc, and Zstandard). Please see the [TileDB GitHub Wiki](https://github.com/OmicsDataAutomation/TileDB/wiki/Building-TileDB#build-flags) for more details on setting the compression level upon compilation time.
 
@@ -458,7 +457,7 @@ Array modes.
 ```
 #define TILEDB_ARRAY_READ                0  
 #define TILEDB_ARRAY_READ_SORTED_COL     1  
-#define TILEDB_ARRAY_READ_SORTED\_ROW     2  
+#define TILEDB_ARRAY_READ_SORTED_ROW     2  
 #define TILEDB_ARRAY_WRITE               3  
 #define TILEDB_ARRAY_WRITE_SORTED_COL    4  
 #define TILEDB_ARRAY_WRITE_SORTED_ROW    5  
@@ -502,12 +501,12 @@ Asynchronous I/O (AIO) codes.
 
 The maximum length for the names of TileDB objects.
 ```
-#define TILEDB\_NAME\_MAX_LEN    4096
+#define TILEDB_NAME_MAX_LEN    4096
 ```
 
 Size of the buffer used during consolidation ~10MB.
 ```
-#define TILEDB\_CONSOLIDATION\_BUFFER_SIZE    10000000
+#define TILEDB_CONSOLIDATION_BUFFER_SIZE    10000000
 ```
 
 Special empty cell values.
@@ -548,8 +547,8 @@ Data types.
 
 Tile or cell orders.
 ```
-#define TILEDB\_ROW\_MAJOR       0  
-#define TILEDB\_COL\_MAJOR       1
+#define TILEDB_ROW_MAJOR       0  
+#define TILEDB_COL_MAJOR       1
 ```
 
 Compression types.
@@ -581,7 +580,7 @@ Special TileDB file name suffices.
 
 Chunk size in GZIP compression.
 ```
-#define TILEDB\_GZIP\_CHUNK_SIZE    131072
+#define TILEDB_GZIP_CHUNK_SIZE    131072
 ```
 
 Special TileDB file names.
@@ -614,9 +613,9 @@ Configuration
 
 **typedef struct** TileDB_Config {  
     **const char*** home_;  
-    MPI\_Comm* mpi\_comm_;  
-    **int** read\_method\_;  
-    **int** write\_method\_;  
+    MPI_Comm* mpi_comm_;  
+    **int** read_method_;  
+    **int** write_method_;  
 } TileDB_Config;
 
 **Members**
@@ -625,37 +624,37 @@ home_
 
 The TileDB home directory. If it is set to "" (empty string) or NULL, then the default home directory will be used, which is ~/.tiledb/.
 
-mpi\_comm\_
+mpi_comm_
 
 The MPI communicator. Use NULL, it no MPI is used.
 
-read\_method\_
+read_method_
 
 The method for reading data from a file. It can be one of the following:
 
-* TILEDB\_IO\_MMAP (use of memory map)
-* TILEDB\_IO\_READ (standard OS read)
-* TILEDB\_IO\_MPI (use of MPI-IO)
+* TILEDB_IO_MMAP (use of memory map)
+* TILEDB_IO_READ (standard OS read)
+* TILEDB_IO_MPI (use of MPI-IO)
 
-write\_method\_
+write_method_
 
 The method for writing data to a file. It can be one of the following:
 
-* TILEDB\_IO\_WRITE (standard OS write)
-* TILEDB\_IO\_MPI (use of MPI-IO)
+* TILEDB_IO_WRITE (standard OS write)
+* TILEDB_IO_MPI (use of MPI-IO)
 
 <a name="context"></a>
 
 Context
 -------
 
-**typedef struct** TileDB\_CTX TileDB\_CTX;
+**typedef struct** TileDB_CTX TileDB_CTX;
 
-The TileDB context encapsulates the various TileDB modules (which are implemented in C++), and constitutes the state maintained throughout the subsequent TileDB C API calls. The user must initialize a TileDB context prior to using any other TileDB C API (via tiledb\_ctx\_init), and always finalize it when done using the API (via tiledb\_ctx\_finalize).
+The TileDB context encapsulates the various TileDB modules (which are implemented in C++), and constitutes the state maintained throughout the subsequent TileDB C API calls. The user must initialize a TileDB context prior to using any other TileDB C API (via tiledb_ctx_init), and always finalize it when done using the API (via tiledb_ctx_finalize).
 
-TILEDB_EXPORT **int** tiledb\_ctx\_init(  
-    TileDB\_CTX** tiledb\_ctx,  
-    **const** TileDB\_Config* tiledb\_config);
+TILEDB_EXPORT **int** tiledb_ctx_init(  
+    TileDB_CTX** tiledb_ctx,  
+    **const** TileDB_Config* tiledb_config);
 
 Initializes a TileDB context. This function should always be called before invoking any other TileDB C API function.
 
@@ -673,8 +672,8 @@ The TileDB configuration parameters. If it is NULL, then TileDB will use its def
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_ctx\_finalize(  
-    TileDB\_CTX* tiledb\_ctx);
+TILEDB_EXPORT **int** tiledb_ctx_finalize(  
+    TileDB_CTX* tiledb_ctx);
 
 Finalizes the TileDB context, cleaning the maintained state and freeing the memory allocated for pointer tiledb_ctx. This function should always be called when done using the TileDB C API.
 
@@ -693,8 +692,8 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Creating Workspaces and Groups
 ------------------------------
 
-TILEDB_EXPORT **int** tiledb\_workspace\_create(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_workspace_create(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** workspace);
 
 Creates a new TileDB workspace.
@@ -713,8 +712,8 @@ The directory of the workspace to be created in the file system. This directory 
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_group\_create(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_group_create(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** group);
 
 Creates a new TileDB group.
@@ -739,25 +738,25 @@ Creating an Array
 -----------------
 
 **typedef struct** TileDB_ArraySchema {  
-    **char*** array\_name\_;  
+    **char*** array_name_;  
     **char**** attributes_;  
-    **int** attribute\_num\_;  
+    **int** attribute_num_;  
     **int64_t** capacity_;  
-    **int** cell\_order\_;  
-    **int*** cell\_val\_num_;  
+    **int** cell_order_;  
+    **int*** cell_val_num_;  
     **int*** compression_;  
     **int** dense_;  
     **char**** dimensions_;  
-    **int** dim\_num\_;  
+    **int** dim_num_;  
     **void*** domain_;  
-    **void*** tile\_extents\_;  
-    **int** tile\_order\_;  
+    **void*** tile_extents_;  
+    **int** tile_order_;  
     **int*** types_;  
 } TileDB_ArraySchema;
 
 **Members**
 
-array\_name\_
+array_name_
 
 The array name. It is a directory, whose parent must be a TileDB workspace, or group.
 
@@ -765,7 +764,7 @@ attributes_
 
 The attribute names.
 
-attribute\_num\_
+attribute_num_
 
 The number of attributes.
 
@@ -773,35 +772,35 @@ capacity_
 
 The tile capacity for the case of sparse fragments. If it is smaller than or equal to 0, TileDB will use its default value.
 
-cell\_order\_
+cell_order_
 
 The cell order. It can be one of the following:
 
-* TILEDB\_ROW\_MAJOR
-* TILEDB\_COL\_MAJOR
+* TILEDB_ROW_MAJOR
+* TILEDB_COL_MAJOR
 
-cell\_val\_num_
+cell_val_num_
 
-Specifies the number of values per attribute for a cell. If it is NULL, then each attribute has a single value per cell. If for some attribute the number of values is variable (e.g., in the case of strings), then TILEDB\_VAR\_NUM must be used.
+Specifies the number of values per attribute for a cell. If it is NULL, then each attribute has a single value per cell. If for some attribute the number of values is variable (e.g., in the case of strings), then TILEDB_VAR_NUM must be used.
 
 compression_
 
 The compression type for each attribute (plus one extra at the end for the coordinates). It can be one of the following:
 
-* TILEDB\_NO\_COMPRESSION
+* TILEDB_NO_COMPRESSION
 * TILEDB_GZIP
 * TILEDB_ZSTD
 * TILEDB_LZ4
 * TILEDB_BLOSC
-* TILEDB\_BLOSC\_LZ4
-* TILEDB\_BLOSC\_LZ4HC
-* TILEDB\_BLOSC\_LZ4_SNAPPY
-* TILEDB\_BLOSC\_ZLIB
-* TILEDB\_BLOSC\_ZSTD
+* TILEDB_BLOSC_LZ4
+* TILEDB_BLOSC_LZ4HC
+* TILEDB_BLOSC_LZ4_SNAPPY
+* TILEDB_BLOSC_ZLIB
+* TILEDB_BLOSC_ZSTD
 * TILEDB_RLE
 * TILEDB_BZIP2
 
-If it is NULL, then the default TILEDB\_NO\_COMPRESSION is used for all attributes.
+If it is NULL, then the default TILEDB_NO_COMPRESSION is used for all attributes.
 
 dense_
 
@@ -811,24 +810,24 @@ dimensions_
 
 The dimension names.
 
-dim\_num\_
+dim_num_
 
 The number of dimensions.
 
 domain_
 
-The array domain. It should contain one \[low, high\] pair per dimension. The type of the values stored in the buffer should match the coordinates type.
+The array domain. It should contain one [low, high] pair per dimension. The type of the values stored in the buffer should match the coordinates type.
 
-tile\_extents\_
+tile_extents_
 
 The tile extents. There should be one value per dimension. The type of the values stored in the buffer should match the coordinates type. It can be NULL only for sparse arrays.
 
-tile\_order\_
+tile_order_
 
 The tile order. It can be one of the following:
 
-* TILEDB\_ROW\_MAJOR
-* TILEDB\_COL\_MAJOR
+* TILEDB_ROW_MAJOR
+* TILEDB_COL_MAJOR
 
 types_
 
@@ -847,14 +846,14 @@ The coordinates type can be one of the following:
 * TILEDB_FLOAT32
 * TILEDB_FLOAT64
 
-TILEDB_EXPORT **int** tiledb\_array\_set_schema(  
-    TileDB\_ArraySchema* tiledb\_array_schema,  
+TILEDB_EXPORT **int** tiledb_array_set_schema(  
+    TileDB_ArraySchema* tiledb_array_schema,  
     **const char*** array_name,  
     **const char**** attributes,  
     **int** attribute_num,  
     **int64_t** capacity,  
     **int** cell_order,  
-    **const int*** cell\_val\_num,  
+    **const int*** cell_val_num,  
     **const int*** compression,  
     **int** dense,  
     **const char**** dimensions,  
@@ -862,7 +861,7 @@ TILEDB_EXPORT **int** tiledb\_array\_set_schema(
     **const void*** domain,  
     **size_t** domain_len,  
     **const void*** tile_extents,  
-    **size_t** tile\_extents\_len,  
+    **size_t** tile_extents_len,  
     **int** tile_order,  
     **const int*** types);
 
@@ -870,7 +869,7 @@ Populates a TileDB array schema object (see [TileDB_ArraySchema](#array_schema))
 
 **Parameters**
 
-tiledb\_array\_schema
+tiledb_array_schema
 
 The array schema to be populated.
 
@@ -894,7 +893,7 @@ cell_order
 
 The cell order.
 
-cell\_val\_num
+cell_val_num
 
 Specifies the number of values per attribute for a cell.
 
@@ -926,7 +925,7 @@ tile_extents
 
 The tile extents.
 
-tile\_extents\_len
+tile_extents_len
 
 The length of tile extents in bytes.
 
@@ -942,9 +941,9 @@ The attribute types, plus one extra in the end for the coordinates.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_create(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
-    **const** TileDB\_ArraySchema* tiledb\_array_schema);
+TILEDB_EXPORT **int** tiledb_array_create(  
+    **const** TileDB_CTX* tiledb_ctx,  
+    **const** TileDB_ArraySchema* tiledb_array_schema);
 
 Creates a new TileDB array.
 
@@ -954,7 +953,7 @@ tiledb_ctx
 
 The TileDB context.
 
-tiledb\_array\_schema
+tiledb_array_schema
 
 The TileDB array schema.
 
@@ -962,14 +961,14 @@ The TileDB array schema.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_free_schema(  
-    TileDB\_ArraySchema* tiledb\_array_schema);
+TILEDB_EXPORT **int** tiledb_array_free_schema(  
+    TileDB_ArraySchema* tiledb_array_schema);
 
 Frees the input array schema, properly deallocating memory space.
 
 **Parameters**
 
-tiledb\_array\_schema
+tiledb_array_schema
 
 The array schema to be freed.
 
@@ -982,13 +981,13 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Primitive Array Operations
 --------------------------
 
-**typedef struct** TileDB\_Array TileDB\_Array;
+**typedef struct** TileDB_Array TileDB_Array;
 
 A TileDB array object.
 
-TILEDB_EXPORT **int** tiledb\_array\_init(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
-    TileDB\_Array** tiledb\_array,  
+TILEDB_EXPORT **int** tiledb_array_init(  
+    **const** TileDB_CTX* tiledb_ctx,  
+    TileDB_Array** tiledb_array,  
     **const char*** array,  
     **int** mode,  
     **const void*** subarray,  
@@ -1015,17 +1014,17 @@ mode
 
 The mode of the array. It must be one of the following:
 
-* TILEDB\_ARRAY\_READ
-* TILEDB\_ARRAY\_READ\_SORTED\_COL
-* TILEDB\_ARRAY\_READ\_SORTED\_ROW
-* TILEDB\_ARRAY\_WRITE
-* TILEDB\_ARRAY\_WRITE\_SORTED\_COL
-* TILEDB\_ARRAY\_WRITE\_SORTED\_ROW
-* TILEDB\_ARRAY\_WRITE_UNSORTED
+* TILEDB_ARRAY_READ
+* TILEDB_ARRAY_READ_SORTED_COL
+* TILEDB_ARRAY_READ_SORTED_ROW
+* TILEDB_ARRAY_WRITE
+* TILEDB_ARRAY_WRITE_SORTED_COL
+* TILEDB_ARRAY_WRITE_SORTED_ROW
+* TILEDB_ARRAY_WRITE_UNSORTED
 
 subarray
 
-The subarray in which the array read/write will be constrained on. It should be a sequence of \[low, high\] pairs (one pair per dimension), whose type should be the same as that of the coordinates. If it is NULL, then the subarray is set to the entire array domain. For the case of writes, this is meaningful only for dense arrays, and specifically dense writes.
+The subarray in which the array read/write will be constrained on. It should be a sequence of [low, high] pairs (one pair per dimension), whose type should be the same as that of the coordinates. If it is NULL, then the subarray is set to the entire array domain. For the case of writes, this is meaningful only for dense arrays, and specifically dense writes.
 
 attributes
 
@@ -1039,8 +1038,8 @@ The number of the input attributes. If attributes is NULL, then this should be s
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_finalize(  
-    TileDB\_Array* tiledb\_array);
+TILEDB_EXPORT **int** tiledb_array_finalize(  
+    TileDB_Array* tiledb_array);
 
 Finalizes a TileDB array object, properly freeing its memory space.
 
@@ -1054,10 +1053,10 @@ The TileDB array object to be finalized.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_load_schema(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_array_load_schema(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** array,  
-    TileDB\_ArraySchema* tiledb\_array_schema);
+    TileDB_ArraySchema* tiledb_array_schema);
 
 Retrieves the schema of an array from disk.
 
@@ -1071,7 +1070,7 @@ array
 
 The directory of the array whose schema will be retrieved.
 
-tiledb\_array\_schema
+tiledb_array_schema
 
 The array schema to be retrieved.
 
@@ -1079,9 +1078,9 @@ The array schema to be retrieved.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_get_schema(  
-    **const** TileDB\_Array* tiledb\_array,  
-    TileDB\_ArraySchema* tiledb\_array_schema);
+TILEDB_EXPORT **int** tiledb_array_get_schema(  
+    **const** TileDB_Array* tiledb_array,  
+    TileDB_ArraySchema* tiledb_array_schema);
 
 Retrieves the schema of an already initialized TileDB array.
 
@@ -1091,7 +1090,7 @@ tiledb_array
 
 The TileDB array object (must be already initialized).
 
-tiledb\_array\_schema
+tiledb_array_schema
 
 The array schema to be retrieved.
 
@@ -1104,26 +1103,26 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Writing to an Array
 -------------------
 
-TILEDB_EXPORT **int** tiledb\_array\_write(  
-    **const** TileDB\_Array* tiledb\_array,  
+TILEDB_EXPORT **int** tiledb_array_write(  
+    **const** TileDB_Array* tiledb_array,  
     **const void**** buffers,  
     **const size_t*** buffer_sizes);
 
 Performs a write operation to an array. The array must be initialized in one of the following modes, each of which has a different behaviour:
 
-* TILEDB\_ARRAY\_WRITE:  
+* TILEDB_ARRAY_WRITE:  
     In this mode, the cell values are provided in the buffers respecting the cell order on the disk (specified in the array schema). It is practically an **append** operation, where the cell values are simply written at the end of their corresponding attribute files. This mode leads to the best performance. The user may invoke this function an arbitrary number of times, and the writes will occur in the same fragment. Moreover, the input buffers need not be synchronized, i.e., some buffers may have more cells than others when the function is invoked.  
       
     
-* TILEDB\_ARRAY\_WRITE\_SORTED\_COL:  
+* TILEDB_ARRAY_WRITE_SORTED_COL:  
     In this mode, the cell values are provided in the buffers in column-major order with respect to the subarray used upon initialization. TileDB will properly re-organize the cells so that they follow the array cell order for storage on the disk.  
       
     
-* TILEDB\_ARRAY\_WRITE\_SORTED\_ROW:  
+* TILEDB_ARRAY_WRITE_SORTED_ROW:  
     In this mode, the cell values are provided in the buffers in row-major order with respect to the subarray used upon initialization. TileDB will properly re-organize the cells so that they follow the array cell order for storage on the disk.  
       
     
-* TILEDB\_ARRAY\_WRITE_UNSORTED:  
+* TILEDB_ARRAY_WRITE_UNSORTED:  
     This mode is applicable to sparse arrays, or when writing sparse updates to a dense array. One of the buffers holds the coordinates. The cells in this mode are given in an arbitrary, unsorted order (i.e., without respecting how the cells must be stored on the disk according to the array schema definition). Each invocation of this function internally sorts the cells and writes them to the disk in the proper order. In addition, each invocation creates a **new** fragment. Finally, the buffers in each invocation must be synchronized, i.e., they must have the same number of cells across all attributes.
 
 **Parameters**
@@ -1134,7 +1133,7 @@ The TileDB array object (must be already initialized).
 
 buffers
 
-An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb\_array\_init](#tiledb_array_init) or [tiledb\_array\_reset_attributes](#tiledb_array_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
+An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb_array_init](#tiledb_array_init) or [tiledb_array_reset_attributes](#tiledb_array_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
 
 buffer_sizes
 
@@ -1144,8 +1143,8 @@ The sizes (in bytes) of buffers (there should be a one-to-one correspondence).
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_sync(  
-    TileDB\_Array* tiledb\_array);
+TILEDB_EXPORT **int** tiledb_array_sync(  
+    TileDB_Array* tiledb_array);
 
 Synchronizes the currently written files in the input array.
 
@@ -1159,8 +1158,8 @@ The array to be synced.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_sync_attribute(  
-    TileDB\_Array* tiledb\_array,  
+TILEDB_EXPORT **int** tiledb_array_sync_attribute(  
+    TileDB_Array* tiledb_array,  
     const char* attribute);
 
 Synchronizes the currently written files associated with the input attribute in the input array.
@@ -1179,8 +1178,8 @@ The name of the attribute to be synced.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_consolidate(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_array_consolidate(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const** char* array);
 
 Consolidates the fragments of an array into a single fragment.
@@ -1204,22 +1203,22 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Reading from an Array
 ---------------------
 
-TILEDB_EXPORT **int** tiledb\_array\_read(  
-    **const** TileDB\_Array* tiledb\_array,  
+TILEDB_EXPORT **int** tiledb_array_read(  
+    **const** TileDB_Array* tiledb_array,  
     **void**** buffers,  
     **size_t*** buffer_sizes);
 
 Performs a read operation to an array. The array must be initialized in one of the following modes, each of which has a different behaviour:
 
-* TILEDB\_ARRAY\_READ:  
+* TILEDB_ARRAY_READ:  
     In this mode, the cell values are stored in the buffers respecting the cell order on the disk (specified in the array schema). This mode leads to the best performance.  
       
     
-* TILEDB\_ARRAY\_READ\_SORTED\_COL:  
+* TILEDB_ARRAY_READ_SORTED_COL:  
     In this mode, the cell values are stored in the buffers in column-major order with respect to the subarray used upon initialization.  
       
     
-* TILEDB\_ARRAY\_READ\_SORTED\_ROW:  
+* TILEDB_ARRAY_READ_SORTED_ROW:  
     In this mode, the cell values are stored in the buffers in row-major order with respect to the subarray used upon initialization.  
       
     
@@ -1232,18 +1231,18 @@ The TileDB array object.
 
 buffers
 
-An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb\_array\_init](#tiledb_array_init) or [tiledb\_array\_reset_attributes](#tiledb_array_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
+An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb_array_init](#tiledb_array_init) or [tiledb_array_reset_attributes](#tiledb_array_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
 
 buffer_sizes
 
-The sizes (in bytes) allocated by the user for buffers (there should be a one-to-one correspondence). The function will attempt to write as many results as can fit in the buffers, and potentially alter the buffer size to indicate the size of the **useful** data written in the corresponding buffer. If a buffer cannot hold all results, the function will still succeed, writing as much data as it can and turning on an overflow flag that can be checked with function [tiledb\_array\_overflow](#tiledb_array_overflow). The next invocation will resume from the point the previous one stopped, without inflicting a considerable performance penalty due to overflow.
+The sizes (in bytes) allocated by the user for buffers (there should be a one-to-one correspondence). The function will attempt to write as many results as can fit in the buffers, and potentially alter the buffer size to indicate the size of the **useful** data written in the corresponding buffer. If a buffer cannot hold all results, the function will still succeed, writing as much data as it can and turning on an overflow flag that can be checked with function [tiledb_array_overflow](#tiledb_array_overflow). The next invocation will resume from the point the previous one stopped, without inflicting a considerable performance penalty due to overflow.
 
 **Returns**
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_overflow(  
-    **const** TileDB\_Array* tiledb\_array,  
+TILEDB_EXPORT **int** tiledb_array_overflow(  
+    **const** TileDB_Array* tiledb_array,  
     **int** attribute_id);
 
 Checks if a read operation for a particular attribute resulted in buffer overflow.
@@ -1256,14 +1255,14 @@ The TileDB array object.
 
 attribute_id
 
-The id of the attribute for which the overflow is checked. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb\_array\_init](#tiledb_array_init) or [tiledb\_array\_reset_attributes](#tiledb_array_reset_attributes) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the array schema upon the array creation. Note that, in that case, the extra coordinates attribute corresponds to the last extra attribute, i.e., its id is attribute_num.
+The id of the attribute for which the overflow is checked. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb_array_init](#tiledb_array_init) or [tiledb_array_reset_attributes](#tiledb_array_reset_attributes) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the array schema upon the array creation. Note that, in that case, the extra coordinates attribute corresponds to the last extra attribute, i.e., its id is attribute_num.
 
 **Returns**
 
 TILEDB_ERR for error, 1 for overflow, and 0 otherwise.
 
-TILEDB_EXPORT **int** tiledb\_array\_reset_attributes(  
-    **const** TileDB\_Array* tiledb\_array,  
+TILEDB_EXPORT **int** tiledb_array_reset_attributes(  
+    **const** TileDB_Array* tiledb_array,  
     **const char**** attributes,  
     **int** attribute_num);
 
@@ -1287,8 +1286,8 @@ The number of attributes. If attributes is NULL, then this should be 0.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_reset_subarray(  
-    **const** TileDB\_Array* tiledb\_array,  
+TILEDB_EXPORT **int** tiledb_array_reset_subarray(  
+    **const** TileDB_Array* tiledb_array,  
     **const void*** subarray);
 
 Resets the subarray used upon initialization of the array. This is useful when the array is used for reading, and the user wishes to change the query subarray without having to re-initialize the array.
@@ -1301,7 +1300,7 @@ The TileDB array object.
 
 subarray
 
-The new subarray. It should be a sequence of \[low, high\] pairs (one pair per dimension), whose type should be the same as that of the coordinates. If it is NULL, then the subarray is set to the entire array domain. For the case of writes, this is meaningful only for dense arrays, and specifically dense writes.
+The new subarray. It should be a sequence of [low, high] pairs (one pair per dimension), whose type should be the same as that of the coordinates. If it is NULL, then the subarray is set to the entire array domain. For the case of writes, this is meaningful only for dense arrays, and specifically dense writes.
 
 **Returns**
 
@@ -1312,13 +1311,13 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Array Iterator
 --------------
 
-**typedef struct** TileDB\_ArrayIterator TileDB\_ArrayIterator;
+**typedef struct** TileDB_ArrayIterator TileDB_ArrayIterator;
 
 A TileDB array iterator object.
 
-TILEDB_EXPORT **int** tiledb\_array\_iterator_init(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
-    TileDB\_ArrayIterator** tiledb\_array_it,  
+TILEDB_EXPORT **int** tiledb_array_iterator_init(  
+    **const** TileDB_CTX* tiledb_ctx,  
+    TileDB_ArrayIterator** tiledb_array_it,  
     **const char*** array,  
     **const void*** subarray,  
     **const char**** attributes,  
@@ -1334,7 +1333,7 @@ tiledb_ctx
 
 The TileDB context.
 
-tiledb\_array\_it
+tiledb_array_it
 
 The TileDB array iterator object to be initialized. The function will allocate memory space for the iterator.
 
@@ -1344,7 +1343,7 @@ The directory of the array the iterator is initialized for.
 
 subarray
 
-The subarray in which the array iterator will be constrained on. It should be a sequence of \[low, high\] pairs (one pair per dimension), whose type should be the same as that of the coordinates. If it is NULL, then the subarray is set to the entire array domain.
+The subarray in which the array iterator will be constrained on. It should be a sequence of [low, high] pairs (one pair per dimension), whose type should be the same as that of the coordinates. If it is NULL, then the subarray is set to the entire array domain.
 
 attributes
 
@@ -1356,7 +1355,7 @@ The number of the input attributes. If attributes is NULL, then this should be s
 
 buffers
 
-This is an array of buffers similar to [tiledb\_array\_read](#tiledb_array_read). It is the user that allocates and provides the buffers that the iterator will use for internal buffering of the read cells. The iterator will read from the disk the relevant cells in batches, by fitting as many cell values as possible in the user buffers. This gives the user the flexibility to control the prefetching for optimizing performance depending on the application.
+This is an array of buffers similar to [tiledb_array_read](#tiledb_array_read). It is the user that allocates and provides the buffers that the iterator will use for internal buffering of the read cells. The iterator will read from the disk the relevant cells in batches, by fitting as many cell values as possible in the user buffers. This gives the user the flexibility to control the prefetching for optimizing performance depending on the application.
 
 buffer_sizes
 
@@ -1366,8 +1365,8 @@ The corresponding size (in bytes) of the allocated memory space for buffers. The
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_iterator\_get\_value(  
-    **const** TileDB\_ArrayIterator* tiledb\_array_it,  
+TILEDB_EXPORT **int** tiledb_array_iterator_get_value(  
+    **const** TileDB_ArrayIterator* tiledb_array_it,  
     **int** attribute_id,  
     **const void**** value,  
     **size_t*** value_size);
@@ -1376,13 +1375,13 @@ Retrieves the current cell value for a particular attribute.
 
 **Parameters**
 
-tiledb\_array\_it
+tiledb_array_it
 
 The TileDB array iterator object.
 
 attribute_id
 
-The id of the attribute for which the cell value is retrieved. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb\_array\_iterator_init](#tiledb_array_iterator_init) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the array schema upon the array creation. Note that, in that case, the extra coordinates attribute corresponds to the last extra attribute, i.e., its id is attribute_num.
+The id of the attribute for which the cell value is retrieved. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb_array_iterator_init](#tiledb_array_iterator_init) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the array schema upon the array creation. Note that, in that case, the extra coordinates attribute corresponds to the last extra attribute, i.e., its id is attribute_num.
 
 value
 
@@ -1396,14 +1395,14 @@ The size (in bytes) of the retrieved value. Useful mainly for the case of variab
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_iterator_next(  
-    **const** TileDB\_ArrayIterator* tiledb\_array_it);
+TILEDB_EXPORT **int** tiledb_array_iterator_next(  
+    **const** TileDB_ArrayIterator* tiledb_array_it);
 
 Advances the iterator by one cell.
 
 **Parameters**
 
-tiledb\_array\_it
+tiledb_array_it
 
 The TileDB array iterator object.
 
@@ -1411,14 +1410,14 @@ The TileDB array iterator object.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_iterator_end(  
-    **const** TileDB\_ArrayIterator* tiledb\_array_it);
+TILEDB_EXPORT **int** tiledb_array_iterator_end(  
+    **const** TileDB_ArrayIterator* tiledb_array_it);
 
 Checks if the iterator has reached its end.
 
 **Parameters**
 
-tiledb\_array\_it
+tiledb_array_it
 
 The TileDB array iterator object.
 
@@ -1426,14 +1425,14 @@ The TileDB array iterator object.
 
 TILEDB_ERR on error, 1 for having reached the end, and 0 otherwise.
 
-TILEDB_EXPORT **int** tiledb\_array\_iterator_finalize(  
-    TileDB\_ArrayIterator* tiledb\_array_it);
+TILEDB_EXPORT **int** tiledb_array_iterator_finalize(  
+    TileDB_ArrayIterator* tiledb_array_it);
 
 Finalizes the array iterator, properly freeing the allocated memory space.
 
 **Parameters**
 
-tiledb\_array\_it
+tiledb_array_it
 
 The TileDB array iterator object.
 
@@ -1447,18 +1446,18 @@ Creating Metadata
 -----------------
 
 **typedef struct** TileDB_MetadataSchema {  
-    **char*** metadata\_name\_;  
+    **char*** metadata_name_;  
     **char**** attributes_;  
-    **int** attribute\_num\_;  
+    **int** attribute_num_;  
     **int64_t** capacity_;  
-    **int*** cell\_val\_num_;  
+    **int*** cell_val_num_;  
     **int*** compression_;  
     **int*** types_;  
 } TileDB_MetadataSchema;
 
 **Members**
 
-metadata\_name\_
+metadata_name_
 
 The metadata name. It is a directory, whose parent must be a TileDB workspace, group, or array.
 
@@ -1466,7 +1465,7 @@ attributes_
 
 The attribute names.
 
-attribute\_num\_
+attribute_num_
 
 The number of attributes.
 
@@ -1474,28 +1473,28 @@ capacity_
 
 The tile capacity. If it is smaller than or equal to 0, TileDB will use its default value.
 
-cell\_val\_num_
+cell_val_num_
 
-Specifies the number of values per attribute for a cell. If it is NULL, then each attribute has a single value per cell. If for some attribute the number of values is variable (e.g., in the case of strings), then TILEDB\_VAR\_NUM must be used.
+Specifies the number of values per attribute for a cell. If it is NULL, then each attribute has a single value per cell. If for some attribute the number of values is variable (e.g., in the case of strings), then TILEDB_VAR_NUM must be used.
 
 compression_
 
 The compression type for each attribute (plus one extra at the end for the key). It can be one of the following:
 
-* TILEDB\_NO\_COMPRESSION
+* TILEDB_NO_COMPRESSION
 * TILEDB_GZIP
 * TILEDB_ZSTD
 * TILEDB_LZ4
 * TILEDB_BLOSC
-* TILEDB\_BLOSC\_LZ4
-* TILEDB\_BLOSC\_LZ4HC
-* TILEDB\_BLOSC\_LZ4_SNAPPY
-* TILEDB\_BLOSC\_ZLIB
-* TILEDB\_BLOSC\_ZSTD
+* TILEDB_BLOSC_LZ4
+* TILEDB_BLOSC_LZ4HC
+* TILEDB_BLOSC_LZ4_SNAPPY
+* TILEDB_BLOSC_ZLIB
+* TILEDB_BLOSC_ZSTD
 * TILEDB_RLE
 * TILEDB_BZIP2
 
-If it is NULL, then the default TILEDB\_NO\_COMPRESSION is used for all attributes.
+If it is NULL, then the default TILEDB_NO_COMPRESSION is used for all attributes.
 
 types_
 
@@ -1507,13 +1506,13 @@ The attribute types. The attribute type can be one of the following:
 * TILEDB_FLOAT64
 * TILEDB_CHAR
 
-TILEDB_EXPORT **int** tiledb\_metadata\_set_schema(  
-    TileDB\_MetadataSchema* tiledb\_metadata_schema,  
+TILEDB_EXPORT **int** tiledb_metadata_set_schema(  
+    TileDB_MetadataSchema* tiledb_metadata_schema,  
     **const char*** metadata_name,  
     **const char**** attributes,  
     **int** attribute_num,  
     **int64_t** capacity,  
-    **const int*** cell\_val\_num,  
+    **const int*** cell_val_num,  
     **const int*** compression,  
     **const int*** types);
 
@@ -1521,7 +1520,7 @@ Populates a TileDB metadata schema object (see [TileDB_MetadataSchema](#metadata
 
 **Parameters**
 
-tiledb\_metadata\_schema
+tiledb_metadata_schema
 
 The metadata schema to be populated.
 
@@ -1541,7 +1540,7 @@ capacity
 
 The tile capacity.
 
-cell\_val\_num
+cell_val_num
 
 Specifies the number of values per attribute for a cell.
 
@@ -1557,9 +1556,9 @@ The attribute types.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_create(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
-    **const** TileDB\_MetadataSchema* tiledb\_metadata_schema);
+TILEDB_EXPORT **int** tiledb_metadata_create(  
+    **const** TileDB_CTX* tiledb_ctx,  
+    **const** TileDB_MetadataSchema* tiledb_metadata_schema);
 
 Creates a new TileDB metadata object.
 
@@ -1569,7 +1568,7 @@ tiledb_ctx
 
 The TileDB context.
 
-tiledb\_metadata\_schema
+tiledb_metadata_schema
 
 The TileDB metadata schema.
 
@@ -1577,14 +1576,14 @@ The TileDB metadata schema.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_free_schema(  
-    TileDB\_MetadataSchema* tiledb\_metadata_schema);
+TILEDB_EXPORT **int** tiledb_metadata_free_schema(  
+    TileDB_MetadataSchema* tiledb_metadata_schema);
 
 Frees the input metadata schema, properly deallocating memory space.
 
 **Parameters**
 
-tiledb\_metadata\_schema
+tiledb_metadata_schema
 
 The metadata schema to be freed.
 
@@ -1597,13 +1596,13 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Primitive Metadata Operations
 -----------------------------
 
-**typedef struct** TileDB\_Metadata TileDB\_Metadata;
+**typedef struct** TileDB_Metadata TileDB_Metadata;
 
 A TileDB metadata object.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_init(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
-    TileDB\_Metadata** tiledb\_metadata,  
+TILEDB_EXPORT **int** tiledb_metadata_init(  
+    **const** TileDB_CTX* tiledb_ctx,  
+    TileDB_Metadata** tiledb_metadata,  
     **const char*** metadata,  
     **int** mode,  
     **const char**** attributes,  
@@ -1629,8 +1628,8 @@ mode
 
 The mode of the metadata. It must be one of the following:
 
-* TILEDB\_METADATA\_WRITE
-* TILEDB\_METADATA\_READ
+* TILEDB_METADATA_WRITE
+* TILEDB_METADATA_READ
 
 attributes
 
@@ -1644,8 +1643,8 @@ The number of the input attributes. If attributes is NULL, then this should be s
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_finalize(  
-    TileDB\_Metadata* tiledb\_metadata);
+TILEDB_EXPORT **int** tiledb_metadata_finalize(  
+    TileDB_Metadata* tiledb_metadata);
 
 Finalizes a TileDB metadata object, properly freeing its memory space.
 
@@ -1659,10 +1658,10 @@ The TileDB metadata object to be finalized.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_load_schema(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_metadata_load_schema(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** metadata,  
-    TileDB\_MetadataSchema* tiledb\_metadata_schema);
+    TileDB_MetadataSchema* tiledb_metadata_schema);
 
 Retrieves the schema of a metadata object from disk.
 
@@ -1676,7 +1675,7 @@ metadata
 
 The directory of the metadata whose schema will be retrieved.
 
-tiledb\_metadata\_schema
+tiledb_metadata_schema
 
 The metadata schema to be retrieved.
 
@@ -1684,9 +1683,9 @@ The metadata schema to be retrieved.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_get_schema(  
-    **const** TileDB\_Metadata* tiledb\_metadata,  
-    TileDB\_MetadataSchema* tiledb\_metadata_schema);
+TILEDB_EXPORT **int** tiledb_metadata_get_schema(  
+    **const** TileDB_Metadata* tiledb_metadata,  
+    TileDB_MetadataSchema* tiledb_metadata_schema);
 
 Retrieves the schema of an already initialized TileDB metadata object.
 
@@ -1696,7 +1695,7 @@ tiledb_metadata
 
 The TileDB metadata object (must be already initialized).
 
-tiledb\_metadata\_schema
+tiledb_metadata_schema
 
 The metadata schema to be retrieved.
 
@@ -1709,14 +1708,14 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Writing Metadata
 ----------------
 
-TILEDB_EXPORT **int** tiledb\_metadata\_write(  
-    **const** TileDB\_Metadata* tiledb\_metadata,  
+TILEDB_EXPORT **int** tiledb_metadata_write(  
+    **const** TileDB_Metadata* tiledb_metadata,  
     **const char*** keys,  
     **size_t** keys_size,  
     **const void**** buffers,  
     **const size_t*** buffer_sizes);
 
-Performs a write operation to a metadata object. The metadata must be initialized with mode TILEDB\_METADATA\_WRITE. This function behaves very similarly to [tiledb\_array\_write](#tiledb_array_write) when the array is initialized with mode TILEDB\_ARRAY\_WRITE_UNSORTED.
+Performs a write operation to a metadata object. The metadata must be initialized with mode TILEDB_METADATA_WRITE. This function behaves very similarly to [tiledb_array_write](#tiledb_array_write) when the array is initialized with mode TILEDB_ARRAY_WRITE_UNSORTED.
 
 **Parameters**
 
@@ -1734,7 +1733,7 @@ The size (in bytes) of the keys buffer.
 
 buffers
 
-An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb\_metadata\_init](#tiledb_metadata_init) or [tiledb\_metadata\_reset_attributes](#tiledb_metadata_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
+An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb_metadata_init](#tiledb_metadata_init) or [tiledb_metadata_reset_attributes](#tiledb_metadata_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
 
 buffer_sizes
 
@@ -1744,8 +1743,8 @@ The sizes (in bytes) of buffers (there should be a one-to-one correspondence).
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_consolidate(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_metadata_consolidate(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const** char* metadata);
 
 Consolidates the fragments of a metadata object into a single fragment.
@@ -1769,13 +1768,13 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Reading Metadata
 ----------------
 
-TILEDB_EXPORT **int** tiledb\_metadata\_read(  
-    **const** TileDB\_Metadata* tiledb\_metadata,  
+TILEDB_EXPORT **int** tiledb_metadata_read(  
+    **const** TileDB_Metadata* tiledb_metadata,  
     **const char*** key,  
     **void**** buffers,  
     **size_t*** buffer_sizes);
 
-Performs a read operation on a metadata object, which must be initialized with mode TILEDB\_METADATA\_READ. This function behaves very similarly to [tiledb\_array\_read](#tiledb_array_read). However, here the read is performed always on a single key.
+Performs a read operation on a metadata object, which must be initialized with mode TILEDB_METADATA_READ. This function behaves very similarly to [tiledb_array_read](#tiledb_array_read). However, here the read is performed always on a single key.
 
 **Parameters**
 
@@ -1789,18 +1788,18 @@ The query key, which must be a string.
 
 buffers
 
-An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb\_metadata\_init](#tiledb_metadata_init) or [tiledb\_metadata\_reset_attributes](#tiledb_metadata_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
+An array of buffers, one for each attribute. These must be provided in the same order as the attribute order specified in [tiledb_metadata_init](#tiledb_metadata_init) or [tiledb_metadata_reset_attributes](#tiledb_metadata_reset_attributes). The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** buffers must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
 
 buffer_sizes
 
-The sizes (in bytes) allocated by the user for buffers (there should be a one-to-one correspondence). The function will attempt to write the value corresponding to the key, and potentially alter the respective size of buffer_sizes to indicate the **useful** data written. If a buffer cannot hold the result, the function will still succeed, turning on an overflow flag that can be checked with function [tiledb\_metadata\_overflow](#tiledb_metadata_overflow).
+The sizes (in bytes) allocated by the user for buffers (there should be a one-to-one correspondence). The function will attempt to write the value corresponding to the key, and potentially alter the respective size of buffer_sizes to indicate the **useful** data written. If a buffer cannot hold the result, the function will still succeed, turning on an overflow flag that can be checked with function [tiledb_metadata_overflow](#tiledb_metadata_overflow).
 
 **Returns**
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_overflow(  
-    **const** TileDB\_Metadata* tiledb\_metadata,  
+TILEDB_EXPORT **int** tiledb_metadata_overflow(  
+    **const** TileDB_Metadata* tiledb_metadata,  
     **int** attribute_id);
 
 Checks if a read operation for a particular attribute resulted in buffer overflow.
@@ -1813,14 +1812,14 @@ The TileDB metadata object.
 
 attribute_id
 
-The id of the attribute for which the overflow is checked. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb\_metadata\_init](#tiledb_metadata_init) or [tiledb\_metadata\_reset_attributes](#tiledb_metadata_reset_attributes) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the metadata schema upon the metadata creation.
+The id of the attribute for which the overflow is checked. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb_metadata_init](#tiledb_metadata_init) or [tiledb_metadata_reset_attributes](#tiledb_metadata_reset_attributes) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the metadata schema upon the metadata creation.
 
 **Returns**
 
 TILEDB_ERR for error, 1 for overflow, and 0 otherwise.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_reset_attributes(  
-    **const** TileDB\_Metadata* tiledb\_metadata,  
+TILEDB_EXPORT **int** tiledb_metadata_reset_attributes(  
+    **const** TileDB_Metadata* tiledb_metadata,  
     **const char**** attributes,  
     **int** attribute_num);
 
@@ -1849,13 +1848,13 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Metadata Iterator
 -----------------
 
-**typedef struct** TileDB\_MetadataIterator TileDB\_MetadataIterator;
+**typedef struct** TileDB_MetadataIterator TileDB_MetadataIterator;
 
 A TileDB metadata iterator object.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_iterator_init(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
-    TileDB\_MetadataIterator** tiledb\_metadata_it,  
+TILEDB_EXPORT **int** tiledb_metadata_iterator_init(  
+    **const** TileDB_CTX* tiledb_ctx,  
+    TileDB_MetadataIterator** tiledb_metadata_it,  
     **const char*** metadata,  
     **const char**** attributes,  
     **int** attribute_num,  
@@ -1870,7 +1869,7 @@ tiledb_ctx
 
 The TileDB context.
 
-tiledb\_metadata\_it
+tiledb_metadata_it
 
 The TileDB metadata iterator object to be initialized. The function will allocate memory space for the iterator.
 
@@ -1888,7 +1887,7 @@ The number of the input attributes. If attributes is NULL, then this should be s
 
 buffers
 
-This is an array of buffers similar to [tiledb\_metadata\_read](#tiledb_metadata_read). It is the user that allocates and provides the buffers that the iterator will use for internal buffering of the read values. The iterator will read from the disk the relevant values in batches, by fitting as many values as possible in the user buffers. This gives the user the flexibility to control the prefetching for optimizing performance depending on the application.
+This is an array of buffers similar to [tiledb_metadata_read](#tiledb_metadata_read). It is the user that allocates and provides the buffers that the iterator will use for internal buffering of the read values. The iterator will read from the disk the relevant values in batches, by fitting as many values as possible in the user buffers. This gives the user the flexibility to control the prefetching for optimizing performance depending on the application.
 
 buffer_sizes
 
@@ -1898,8 +1897,8 @@ The corresponding size (in bytes) of the allocated memory space for buffers. The
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_iterator\_get\_value(  
-    **const** TileDB\_MetadataIterator* tiledb\_metadata_it,  
+TILEDB_EXPORT **int** tiledb_metadata_iterator_get_value(  
+    **const** TileDB_MetadataIterator* tiledb_metadata_it,  
     **int** attribute_id,  
     **const void**** value,  
     **size_t*** value_size);
@@ -1908,13 +1907,13 @@ Retrieves the current cell value for a particular attribute.
 
 **Parameters**
 
-tiledb\_metadata\_it
+tiledb_metadata_it
 
 The TileDB metadata iterator object.
 
 attribute_id
 
-The id of the attribute for which the cell value is retrieved. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb\_metadata\_iterator_init](#tiledb_metadata_iterator_init) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the metadata schema upon the metadata creation.
+The id of the attribute for which the cell value is retrieved. This id corresponds to the position of the attribute name placed in the attributes argument of [tiledb_metadata_iterator_init](#tiledb_metadata_iterator_init) (the positions start from 0). If attributes was NULL in the above functions, then the attribute id corresponds to the order in which the attributes were defined in the metadata schema upon the metadata creation.
 
 value
 
@@ -1928,14 +1927,14 @@ The size (in bytes) of the retrieved value. Useful mainly for the case of variab
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_iterator_next(  
-    **const** TileDB\_MetadataIterator* tiledb\_metadata_it);
+TILEDB_EXPORT **int** tiledb_metadata_iterator_next(  
+    **const** TileDB_MetadataIterator* tiledb_metadata_it);
 
 Advances the iterator by one cell.
 
 **Parameters**
 
-tiledb\_metadata\_it
+tiledb_metadata_it
 
 The TileDB metadata iterator object.
 
@@ -1943,14 +1942,14 @@ The TileDB metadata iterator object.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_iterator_end(  
-    **const** TileDB\_MetadataIterator* tiledb\_metadata_it);
+TILEDB_EXPORT **int** tiledb_metadata_iterator_end(  
+    **const** TileDB_MetadataIterator* tiledb_metadata_it);
 
 Checks if the iterator has reached its end.
 
 **Parameters**
 
-tiledb\_metadata\_it
+tiledb_metadata_it
 
 The TileDB metadata iterator object.
 
@@ -1958,14 +1957,14 @@ The TileDB metadata iterator object.
 
 TILEDB_ERR on error, 1 for having reached the end, and 0 otherwise.
 
-TILEDB_EXPORT **int** tiledb\_metadata\_iterator_finalize(  
-    TileDB\_MetadataIterator* tiledb\_metadata_it);
+TILEDB_EXPORT **int** tiledb_metadata_iterator_finalize(  
+    TileDB_MetadataIterator* tiledb_metadata_it);
 
 Finalizes the metadata iterator, properly freeing the allocated memory space.
 
 **Parameters**
 
-tiledb\_metadata\_it
+tiledb_metadata_it
 
 The TileDB metadata iterator object.
 
@@ -1979,7 +1978,7 @@ Directory Management
 --------------------
 
 TILEDB_EXPORT **int** tiledb_clear(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** dir);
 
 Clears a TileDB directory. The corresponding TileDB object (workspace, group, array, or metadata) will still exist after the execution of the function, but it will be empty (i.e., as if it was just created).
@@ -1999,7 +1998,7 @@ The TileDB directory to be cleared.
 TILEDB_OK on success, and TILEDB_ERR on error.
 
 TILEDB_EXPORT **int** tiledb_delete(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** dir);
 
 Deletes a TileDB directory (workspace, group, array, or metadata) entirely.
@@ -2019,7 +2018,7 @@ The TileDB directory to be deleted.
 TILEDB_OK on success, and TILEDB_ERR on error.
 
 TILEDB_EXPORT **int** tiledb_move(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** old_dir,  
     **const char*** new_dir);
 
@@ -2043,8 +2042,8 @@ The new TileDB directory.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_ls\_workspaces(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_ls_workspaces(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **char**** workspaces,  
     **int*** workspace_num);
 
@@ -2058,7 +2057,7 @@ The TileDB context.
 
 workspaces
 
-An array of strings that will store the listed workspaces. Note that this should be pre-allocated by the user. If the size of each string is smaller than the corresponding workspace path name, this will result in a buffer overrun. It is a good idea to allocate to each workspace string TILEDB\_NAME\_MAX_LEN characters.
+An array of strings that will store the listed workspaces. Note that this should be pre-allocated by the user. If the size of each string is smaller than the corresponding workspace path name, this will result in a buffer overrun. It is a good idea to allocate to each workspace string TILEDB_NAME_MAX_LEN characters.
 
 workspace_num
 
@@ -2068,8 +2067,8 @@ The number of allocated elements of workspaces. After the function execution, th
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_ls\_workspaces_c(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_ls_workspaces_c(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **int*** workspace_num);
 
 Counts the number of TileDB workspaces.
@@ -2089,7 +2088,7 @@ The number of TileDB workspaces to be returned.
 TILEDB_OK on success, and TILEDB_ERR on error.
 
 TILEDB_EXPORT **int** tiledb_ls(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+    **const** TileDB_CTX* tiledb_ctx,  
     **const char*** parent_dir,  
     **char**** dirs,  
     **int*** dir_types,  
@@ -2109,7 +2108,7 @@ The parent directory of the TileDB objects to be listed.
 
 dirs
 
-An array of strings that will store the listed TileDB objects. Note that the user is responsible for allocating the appropriate memory space for this array of strings. A good idea is to allocate for each string TILEDB\_NAME\_MAX_LEN characters.
+An array of strings that will store the listed TileDB objects. Note that the user is responsible for allocating the appropriate memory space for this array of strings. A good idea is to allocate for each string TILEDB_NAME_MAX_LEN characters.
 
 dir_types
 
@@ -2128,8 +2127,8 @@ The number of elements allocated by the user for dirs. After the function termin
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_ls\_c(  
-    **const** TileDB\_CTX* tiledb\_ctx,  
+TILEDB_EXPORT **int** tiledb_ls_c(  
+    **const** TileDB_CTX* tiledb_ctx,  
     **int*** dir_num);
 
 Counts the TileDB objects in a directory.
@@ -2157,58 +2156,58 @@ TILEDB_OK on success, and TILEDB_ERR on error.
 Asynchronous I/O
 ----------------
 
-**typedef struct** TileDB\_AIO\_Request {  
+**typedef struct** TileDB_AIO_Request {  
     **void**** buffers_;  
-    **size_t*** buffer\_sizes\_;  
-    **void** *(*completion\_handle\_) (**void***);  
-    **void*** completion\_data\_;  
+    **size_t*** buffer_sizes_;  
+    **void** *(*completion_handle_) (**void***);  
+    **void*** completion_data_;  
     **bool*** overflow_;  
     **int** status_;  
     **const void*** subarray_;  
-} TileDB\_AIO\_Request;
+} TileDB_AIO_Request;
 
 **Members**
 
 buffers_
 
-An array of buffers, one for each attribute. These must be provided in the same order as the attributes specified in tiledb\_array\_init or tiledb\_array\_reset_attributes. The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
+An array of buffers, one for each attribute. These must be provided in the same order as the attributes specified in tiledb_array_init or tiledb_array_reset_attributes. The case of variable-sized attributes is special. Instead of providing a single buffer for such an attribute, **two** must be provided: the second holds the variable-sized cell values, whereas the first holds the start offsets of each cell in the second buffer.
 
-buffer\_sizes\_
+buffer_sizes_
 
 The sizes (in bytes) allocated by the user for the buffers (there is a one-to-one correspondence). In the case of reads, the function will attempt to write as many results as can fit in the buffers, and potentially alter the buffer sizes to indicate the size of the **useful** data written in the corresponding buffers.
 
-completion\_handle\_
+completion_handle_
 
 Function to be called upon completion of the request.
 
-completion\_data\_
+completion_data_
 
 Data to be passed to the completion handle.
 
 overflow_
 
-Applicable only to read requests. Indicates whether a buffer has overflowed during a read request. If it is NULL, it will be ignored. Otherwise, it must be an array with as many elements as the number of attributes specified in tiledb\_array\_init or tiledb\_array\_reset_attributes.
+Applicable only to read requests. Indicates whether a buffer has overflowed during a read request. If it is NULL, it will be ignored. Otherwise, it must be an array with as many elements as the number of attributes specified in tiledb_array_init or tiledb_array_reset_attributes.
 
 status_
 
 The status of the AIO request. It can be one of the following:
 
-* TILEDB\_AIO\_COMPLETED  
+* TILEDB_AIO_COMPLETED  
     The request is completed.
-* TILEDB\_AIO\_INPROGRESS  
+* TILEDB_AIO_INPROGRESS  
     The request is still in progress.
-* TILEDB\_AIO\_OVERFLOW  
+* TILEDB_AIO_OVERFLOW  
     At least one of the input buffers overflowed (applicable only to AIO read requests).
-* TILEDB\_AIO\_ERR  
+* TILEDB_AIO_ERR  
     The request caused an error (and thus was canceled).
 
 subarray_
 
-The subarray in which the array read/write will be constrained on. It should be a sequence of \[low, high\] pairs (one pair per dimension), whose type should be the same as that of the coordinates. It it is NULL, then the subarray is set to the entire array domain. For the case of writes, this is meaningful only for dense arrays, and specifically dense writes.
+The subarray in which the array read/write will be constrained on. It should be a sequence of [low, high] pairs (one pair per dimension), whose type should be the same as that of the coordinates. It it is NULL, then the subarray is set to the entire array domain. For the case of writes, this is meaningful only for dense arrays, and specifically dense writes.
 
-TILEDB_EXPORT **int** tiledb\_array\_aio_write(  
-    **const** TileDB\_Array* tiledb\_array,  
-    TileDB\_AIO\_Request* tiledb\_aio\_request);
+TILEDB_EXPORT **int** tiledb_array_aio_write(  
+    **const** TileDB_Array* tiledb_array,  
+    TileDB_AIO_Request* tiledb_aio_request);
 
 Issues an asynchronous write request.
 
@@ -2218,7 +2217,7 @@ tiledb_array
 
 An initialized TileDB array.
 
-tiledb\_aio\_request
+tiledb_aio_request
 
 An asynchronous write request.
 
@@ -2226,9 +2225,9 @@ An asynchronous write request.
 
 TILEDB_OK on success, and TILEDB_ERR on error.
 
-TILEDB_EXPORT **int** tiledb\_array\_aio_read(  
-    **const** TileDB\_Array* tiledb\_array,  
-    TileDB\_AIO\_Request* tiledb\_aio\_request);
+TILEDB_EXPORT **int** tiledb_array_aio_read(  
+    **const** TileDB_Array* tiledb_array,  
+    TileDB_AIO_Request* tiledb_aio_request);
 
 Issues an asynchronous read request.
 
@@ -2238,7 +2237,7 @@ tiledb_array
 
 An initialized TileDB array.
 
-tiledb\_aio\_request
+tiledb_aio_request
 
 An asynchronous read request.
 
@@ -2313,7 +2312,7 @@ Below we provide a wide set of examples for using the TileDB C API. The examples
 
 ### Example #1: Creating Workspaces and Groups
 
-[tiledb\_workspace\_group_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_workspace_group_create.cc)
+[tiledb_workspace_group_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_workspace_group_create.cc)
 
 This shows how to create a workspace called my_workspace inside the current working directory, and two groups inside it, called dense_arrays and sparse_arrays.
 
@@ -2323,17 +2322,17 @@ Make sure that there is no directory called my_workspace in your current working
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb\_workspace\_group_create  
+$ ./tiledb_workspace_group_create  
 $ ls -1  
 my_workspace  
 $ ls -1 my_workspace/  
 dense_arrays  
 sparse_arrays  
-\_\_tiledb\_workspace.tdb  
-$ ls -1 my\_workspace/dense\_arrays/  
-\_\_tiledb\_group.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/  
-\_\_tiledb\_group.tdb  
+__tiledb_workspace.tdb  
+$ ls -1 my_workspace/dense_arrays/  
+__tiledb_group.tdb  
+$ ls -1 my_workspace/sparse_arrays/  
+__tiledb_group.tdb  
 $ ls -1 ~/.tiledb/  
 master_catalog
 
@@ -2343,27 +2342,27 @@ master_catalog
 
 ### Example #2: Creating a Dense Array
 
-[tiledb\_array\_create_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_dense.cc)
+[tiledb_array_create_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_dense.cc)
 
-This example shows how to create a dense array called my\_array\_A inside group my\_workspace/dense\_arrays. The array has similar schema to the dense array used in the examples of TileDB Mechanics 101. Specifically, it assumes the tile and cell orders depicted in [Figure 6](#figure_6). Moreover, it has an extra attribute a3, which is used to demonstrate how TileDB handles fixed-sized attributes admitting multiple values per cell (2 in this example for a3).
+This example shows how to create a dense array called my_array_A inside group my_workspace/dense_arrays. The array has similar schema to the dense array used in the examples of TileDB Mechanics 101. Specifically, it assumes the tile and cell orders depicted in [Figure 6](#figure_6). Moreover, it has an extra attribute a3, which is used to demonstrate how TileDB handles fixed-sized attributes admitting multiple values per cell (2 in this example for a3).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace and group:
 
-$ ./tiledb\_workspace\_group_create  
+$ ./tiledb_workspace_group_create  
 
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb\_array\_create_dense  
-$ ls -1 my\_workspace/dense\_arrays/  
-my\_array\_A  
-\_\_tiledb\_group.tdb  
-$ ls -1a my\_workspace/dense\_arrays/my\_array\_A/  
+$ ./tiledb_array_create_dense  
+$ ls -1 my_workspace/dense_arrays/  
+my_array_A  
+__tiledb_group.tdb  
+$ ls -1a my_workspace/dense_arrays/my_array_A/  
 .  
 ..  
-\_\_array\_schema.tdb  
-.\_\_consolidation\_lock.tdb
+__array_schema.tdb  
+.__consolidation_lock.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2371,28 +2370,28 @@ $ ls -1a my\_workspace/dense\_arrays/my\_array\_A/
 
 ### Example #3: Creating a Sparse Array
 
-[tiledb\_array\_create_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_sparse.cc)
+[tiledb_array_create_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_sparse.cc)
 
-This example shows how to create a sparse array called my\_array\_B inside group my\_workspace/sparse\_arrays. The array has similar schema to the sparse array used in the examples of TileDB Mechanics 101. Specifically, it assumes the tile and cell orders depicted in [Figure 7](#figure_7). Moreover, it has an extra attribute a3, which is used to demonstrate how TileDB handles fixed-sized attributes admitting multiple values per cell (2 in this example for a3).
+This example shows how to create a sparse array called my_array_B inside group my_workspace/sparse_arrays. The array has similar schema to the sparse array used in the examples of TileDB Mechanics 101. Specifically, it assumes the tile and cell orders depicted in [Figure 7](#figure_7). Moreover, it has an extra attribute a3, which is used to demonstrate how TileDB handles fixed-sized attributes admitting multiple values per cell (2 in this example for a3).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace and group:
 
-$ ./tiledb\_workspace\_group_create  
+$ ./tiledb_workspace_group_create  
 
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ls -1 my\_workspace/sparse\_arrays/  
-my\_array\_B  
-\_\_tiledb\_group.tdb  
-$ ls -1a my\_workspace/sparse\_arrays/my\_array\_B/  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ls -1 my_workspace/sparse_arrays/  
+my_array_B  
+__tiledb_group.tdb  
+$ ls -1a my_workspace/sparse_arrays/my_array_B/  
 .  
 ..  
-\_\_array\_schema.tdb  
-.\_\_consolidation\_lock.tdb
+__array_schema.tdb  
+.__consolidation_lock.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2400,24 +2399,24 @@ $ ls -1a my\_workspace/sparse\_arrays/my\_array\_B/
 
 ### Example #4: Primitive Array Operations
 
-[tiledb\_array\_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_primitive.cc)
+[tiledb_array_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_primitive.cc)
 
 This example demonstrates how to initialize/finalize an array. Moreover, it shows the two ways with which one can get the schema of an array, depending on whether the array is initialized or not.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and arrays:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_create_sparse
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_create_sparse
 
 **Program execution:**  
 
-$ ./tiledb\_array\_primitive  
-Array name: &lt;current working directory&gt;/my\_workspace/dense\_arrays/my\_array\_A  
+$ ./tiledb_array_primitive  
+Array name: &lt;current working directory&gt;/my_workspace/dense_arrays/my_array_A  
 Attributes: a1 a2 a3  
 The array is dense  
-Array name: &lt;current working directory&gt;/my\_workspace/sparse\_arrays/my\_array\_B  
+Array name: &lt;current working directory&gt;/my_workspace/sparse_arrays/my_array_B  
 Attributes: a1 a2 a3  
 The array is sparse
 
@@ -2427,29 +2426,29 @@ The array is sparse
 
 ### Example #5: Writing to a Dense Array (1/2)
 
-[tiledb\_array\_write\_dense\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_1.cc)
+[tiledb_array_write_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_1.cc)
 
 This example demonstrates how to write to a dense array.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense
 
 **Program execution:**  
 
-$ ./tiledb\_array\_write\_dense\_1  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6410996\_1459528436005  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/\_\_00332a0b8c6410996\_1459528436005/  
+$ ./tiledb_array_write_dense_1  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6410996_1459528436005  
+__array_schema.tdb  
+$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6410996_1459528436005/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
-\_\_tiledb\_fragment.tdb
+__book_keeping.tdb.gz  
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2457,29 +2456,29 @@ a3.tdb
 
 ### Example #6: Writing to a Dense Array (2/2)
 
-[tiledb\_array\_write\_dense\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_2.cc)
+[tiledb_array_write_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_2.cc)
 
 This example demonstrates how to write to a dense array, invoking the write function multiple times. This will have the same effect as [Example #5](#example_5). The only difference is that most likely a different thread will create the array fragment, and at a new timestamp. Therefore, the created fragment directory will have a different name this time.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense
 
 **Program execution:**  
 
-$ ./tiledb\_array\_write\_dense\_2  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6411153\_14595293314517  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/\_\_00332a0b8c6411153\_14595293314517/  
+$ ./tiledb_array_write_dense_2  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6411153_14595293314517  
+__array_schema.tdb  
+$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6411153_14595293314517/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
-\_\_tiledb\_fragment.tdb
+__book_keeping.tdb.gz  
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2487,29 +2486,29 @@ a3.tdb
 
 ### Example #7: Writing to a Dense Array in Sorted Mode
 
-[tiledb\_array\_write\_dense\_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_sorted.cc)
+[tiledb_array_write_dense_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_sorted.cc)
 
 This example demonstrates how to write to a subarray of a dense array, providing the cell values sorted in row-major order withing the specified subarray. This will have the same effect as [Example #11](#example_11).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense
 
 **Program execution:**  
 
-$ ./tiledb\_array\_write\_dense\_sorted  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6423452\_14595293456234  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/\_\_00332a0b8c6423452\_14595293456234/  
+$ ./tiledb_array_write_dense_sorted  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6423452_14595293456234  
+__array_schema.tdb  
+$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6423452_14595293456234/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
-\_\_tiledb\_fragment.tdb
+__book_keeping.tdb.gz  
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2517,30 +2516,30 @@ a3.tdb
 
 ### Example #8: Writing to a Sparse Array (1/4)
 
-[tiledb\_array\_write\_sparse\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_1.cc)
+[tiledb_array_write_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_1.cc)
 
 This example demonstrates how to write to a sparse array.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse
 
 **Program execution:**  
 
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6411312\_1459529878154  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6411312\_1459529878154/  
+$ ./tiledb_array_write_sparse_1  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6411312_1459529878154  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411312_1459529878154/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2548,30 +2547,30 @@ __coords.tdb
 
 ### Example #9: Writing to a Sparse Array (2/4)
 
-[tiledb\_array\_write\_sparse\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_2.cc)
+[tiledb_array_write_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_2.cc)
 
 This example demonstrates how to write to a sparse array with two sorted batch writes. This will have the same effect as [Example #8](#example_8). The only difference is that most likely a different thread will create the array fragment, and at a new timestamp. Therefore, the created fragment directory will have a different name this time.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse
 
 **Program execution:**  
 
-$ ./tiledb\_array\_write\_sparse\_2  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6411400\_1459530190347  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6411400\_1459530190347/  
+$ ./tiledb_array_write_sparse_2  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6411400_1459530190347  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411400_1459530190347/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2579,30 +2578,30 @@ __coords.tdb
 
 ### Example #10: Writing to a Sparse Array (3/4)
 
-[tiledb\_array\_write\_sparse\_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_3.cc)
+[tiledb_array_write_sparse_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_3.cc)
 
 This example demonstrates how to write unsorted cells to a sparse array. This will have the same effect as [Example #8](#example_8). The only difference is that most likely a different thread will create the array fragment, and at a new timestamp. Therefore, the created fragment directory will have a different name this time.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse
 
 **Program execution:**  
 
-$ ./tiledb\_array\_write\_sparse\_3  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6411471\_1459530441281  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6411471\_1459530441281/  
+$ ./tiledb_array_write_sparse_3  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6411471_1459530441281  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411471_1459530441281/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2610,39 +2609,39 @@ __coords.tdb
 
 ### Example #11: Writing to a Sparse Array (4/4)
 
-[tiledb\_array\_write\_sparse\_4.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_4.cc)
+[tiledb_array_write_sparse_4.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_4.cc)
 
 This example demonstrates how to write unsorted cells to a sparse array with two batch writes. This will **not** have the same effect as [Example #8](#example_8), since there are two separate fragments created. However, the logical view of this array remains the same.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse
 
 **Program execution:**  
 
-$ ./tiledb\_array\_write\_sparse\_4  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6411567\_1459530691665  
-\_\_00332a0b8c6411567\_1459530692267  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6411567\_1459530691665/  
+$ ./tiledb_array_write_sparse_4  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6411567_1459530691665  
+__00332a0b8c6411567_1459530692267  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411567_1459530691665/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_11567\_1459530692267/  
+__tiledb_fragment.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__11567_1459530692267/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2650,34 +2649,34 @@ __coords.tdb
 
 ### Example #12: Updating a Dense Array (1/2)
 
-[tiledb\_array\_update\_dense\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_1.cc)
+[tiledb_array_update_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_1.cc)
 
 This example demonstrates how to update a dense array, writing into a subarray of the entire array domain. Observe that updates are carried out as simple writes.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, as well as populate the array with the initial data:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6411688\_1459531350491  
-\_\_array\_schema.tdb
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6411688_1459531350491  
+__array_schema.tdb
 
 **Program execution:**  
 
-$ ./tiledb\_array\_udpate\_dense\_1  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6411688\_1459531350491  
-\_\_00332a0b8c6411792\_1459531648343  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/\_\_00332a0b8c6411792\_1459531648343/  
+$ ./tiledb_array_udpate_dense_1  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6411688_1459531350491  
+__00332a0b8c6411792_1459531648343  
+__array_schema.tdb  
+$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6411792_1459531648343/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
-\_\_tiledb\_fragment.tdb
+__book_keeping.tdb.gz  
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2685,34 +2684,34 @@ a3.tdb
 
 ### Example #13: Updating a Dense Array (2/2)
 
-[tiledb\_array\_update\_dense\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_2.cc)
+[tiledb_array_update_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_2.cc)
 
 This example demonstrates how to update a dense array, writing random sparse updates. Observe that the created fragment is sparse, i.e., it contains a coordinates file.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, as well as populate the array with the initial data:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6411903\_1459532136764  
-\_\_array\_schema.tdb
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6411903_1459532136764  
+__array_schema.tdb
 
 **Program execution:**  
 
-$ ./tiledb\_array\_udpate\_dense\_2  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6411903\_1459532136764  
-\_\_00332a0b8c6411905\_1459532141879  
-\_\_array\_schema.tdb $ ls -1 my\_workspace/dense\_arrays/my\_array\_A/\_\_00332a0b8c6411905\_1459532141879/  
+$ ./tiledb_array_udpate_dense_2  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6411903_1459532136764  
+__00332a0b8c6411905_1459532141879  
+__array_schema.tdb $ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6411905_1459532141879/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2720,35 +2719,35 @@ __coords.tdb
 
 ### Example #14: Updating a Sparse Array (1/2)
 
-[tiledb\_array\_update\_sparse\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_1.cc)
+[tiledb_array_update_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_1.cc)
 
 This example demonstrates how to update a sparse array. Observe that updates are carried out as simple writes.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, as well as populate the array with the initial data:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6412029\_1459532522554  
-\_\_array\_schema.tdb
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6412029_1459532522554  
+__array_schema.tdb
 
 **Program execution:**  
 
-$ ./tiledb\_array\_udpate\_sparse\_1  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6412029\_1459532522554  
-\_\_00332a0b8c6412042\_1459532572135  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6412042\_1459532572135/  
+$ ./tiledb_array_udpate_sparse_1  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6412029_1459532522554  
+__00332a0b8c6412042_1459532572135  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412042_1459532572135/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2756,35 +2755,35 @@ __coords.tdb
 
 ### Example #15: Updating a Sparse Array (2/2)
 
-[tiledb\_array\_update\_sparse\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_2.cc)
+[tiledb_array_update_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_2.cc)
 
 This example demonstrates how to update a sparse array, including how to handle deletions. Observe that updates (even deletions) are carried out as simple writes.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, as well as populate the array with the initial data:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6412116\_1459532816870  
-\_\_array\_schema.tdb
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6412116_1459532816870  
+__array_schema.tdb
 
 **Program execution:**  
 
-$ ./tiledb\_array\_udpate\_sparse\_2  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6412116\_1459532816870  
-\_\_00332a0b8c6412118\_1459532820457  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6412118\_1459532820457/  
+$ ./tiledb_array_udpate_sparse_2  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6412116_1459532816870  
+__00332a0b8c6412118_1459532820457  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412118_1459532820457/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb
+__tiledb_fragment.tdb
 
 [Back to Example Summary](#examples)
 
@@ -2792,25 +2791,25 @@ __coords.tdb
 
 ### Example #16: Writing to a Dense Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_write\_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_1.cc)
+[tiledb_array_parallel_write_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_1.cc)
 
 This example demonstrates how to write to a dense array in parallel with pthreads. It spawns four threads, each of which creates a separate fragment. Observe that the fragments are created at the same time instant (second number in the fragment names), but each fragment name carries a different thread id (first number in the fragment names). The logical view of this array is the same as that of [Example #5](#example_5).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_write\_dense_1  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c64123145302839296\_1461001950621  
-\_\_00332a0b8c64123145303375872\_1461001950621  
-\_\_00332a0b8c64123145303912448\_1461001950621  
-\_\_00332a0b8c64123145304449024\_1461001950621  
-\_\_array\_schema.tdb  
+$ ./tiledb_array_parallel_write_dense_1  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c64123145302839296_1461001950621  
+__00332a0b8c64123145303375872_1461001950621  
+__00332a0b8c64123145303912448_1461001950621  
+__00332a0b8c64123145304449024_1461001950621  
+__array_schema.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -2818,25 +2817,25 @@ $ ls -1 my\_workspace/dense\_arrays/my\_array\_A/
 
 ### Example #17: Writing to a Dense Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_write\_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_2.cc)
+[tiledb_array_parallel_write_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_2.cc)
 
 This example is equivalent to that of [Example #16](#example_16). The only difference is that it utilizes OpenMP instead of pthreads.
 
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_write\_dense_2  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c64123145302839296\_1461002301018  
-\_\_00332a0b8c64123145303375872\_1461002301018  
-\_\_00332a0b8c64123145303912448\_1461002301018  
-\_\_00332a0b8c64140735269994496\_1461002301018  
-\_\_array\_schema.tdb  
+$ ./tiledb_array_parallel_write_dense_2  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c64123145302839296_1461002301018  
+__00332a0b8c64123145303375872_1461002301018  
+__00332a0b8c64123145303912448_1461002301018  
+__00332a0b8c64140735269994496_1461002301018  
+__array_schema.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -2844,23 +2843,23 @@ $ ls -1 my\_workspace/dense\_arrays/my\_array\_A/
 
 ### Example #18: Writing to a Sparse Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_write\_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_1.cc)
+[tiledb_array_parallel_write_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_1.cc)
 
 This example demonstrates how to write to a sparse array in parallel with pthreads. It spawns two threads, each of which creates a separate fragment. Observe that the fragments are created at the same time instant (second number in the fragment names), but each fragment name carries a different thread id (first number in the fragment names). The logical view of this array is the same as that of [Example #8](#example_8).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_write\_sparse_1  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c64123145302839296\_1461002562848  
-\_\_00332a0b8c64123145303375872\_1461002562848  
-\_\_array\_schema.tdb  
+$ ./tiledb_array_parallel_write_sparse_1  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c64123145302839296_1461002562848  
+__00332a0b8c64123145303375872_1461002562848  
+__array_schema.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -2868,23 +2867,23 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/
 
 ### Example #19: Writing to a Sparse Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_write\_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_2.cc)
+[tiledb_array_parallel_write_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_2.cc)
 
 This example is equivalent to that of [Example #18](#example_18). The only difference is that it utilizes OpenMP instead of pthreads.
 
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_write\_sparse_2  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c64123145302839296\_1461002689531  
-\_\_00332a0b8c64140735269994496\_1461002689531  
-\_\_array\_schema.tdb  
+$ ./tiledb_array_parallel_write_sparse_2  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c64123145302839296_1461002689531  
+__00332a0b8c64140735269994496_1461002689531  
+__array_schema.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -2892,54 +2891,54 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/
 
 ### Example #20: Consolidating Arrays
 
-[tiledb\_array\_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_consolidate.cc)
+[tiledb_array_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_consolidate.cc)
 
 This example demonstrates how to consolidate arrays. After array consolidation, there will exist a single fragment in the array. Observe also that, for the dense array, its single fragment is always dense (there is no coordinates file).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups/arrays, populate the arrays with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_array\_update\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_2  
-$ ./tiledb\_array\_update\_sparse\_1  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6412275\_1459533265194  
-\_\_00332a0b8c6412279\_1459533285458  
-\_\_00332a0b8c6412281\_1459533286868  
-\_\_array\_schema.tdb $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6412227\_1459533273342  
-\_\_00332a0b8c6412284\_1459533292973  
-\_\_array\_schema.tdb
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_dense_1  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_array_update_dense_1  
+$ ./tiledb_array_update_dense_2  
+$ ./tiledb_array_update_sparse_1  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6412275_1459533265194  
+__00332a0b8c6412279_1459533285458  
+__00332a0b8c6412281_1459533286868  
+__array_schema.tdb $ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6412227_1459533273342  
+__00332a0b8c6412284_1459533292973  
+__array_schema.tdb
 
 **Program execution:**  
 
-$ ./tiledb\_array\_consolidate  
-$ ls -1 my\_workspace/dense\_arrays/my\_array\_A/  
-\_\_00332a0b8c6412326\_1459533471118  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6412326\_1459533471118/  
+$ ./tiledb_array_consolidate  
+$ ls -1 my_workspace/dense_arrays/my_array_A/  
+__00332a0b8c6412326_1459533471118  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412326_1459533471118/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
-\_\_tiledb\_fragment.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6412326\_1459533472132  
-\_\_array\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/\_\_00332a0b8c6412326\_1459533472132/  
+__book_keeping.tdb.gz  
+__tiledb_fragment.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6412326_1459533472132  
+__array_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412326_1459533472132/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
 a3.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
-\_\_tiledb\_fragment.tdb  
+__tiledb_fragment.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -2947,24 +2946,24 @@ __coords.tdb
 
 ### Example #21: Reading from a Dense Array (1/3)
 
-[tiledb\_array\_read\_dense\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_1.cc)
+[tiledb_array_read_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_1.cc)
 
 This example demonstrates how to read a complete dense array. Observe that the contents of the array (printed in the global cell order) are the same as those depicted in the collective logical view of [Figure 14](#figure_14) in the TileDB Mechanics 101.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_2  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
+$ ./tiledb_array_update_dense_1  
+$ ./tiledb_array_update_dense_2  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_read\_dense\_1  
+$ ./tiledb_array_read_dense_1  
  a1         a2     (a3.first, a3.second)  
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-  
+-----------------------------------------  
   0          a            (  0.1,  0.2)  
   1         bb            (  1.1,  1.2)  
   2        ccc            (  2.1,  2.2)  
@@ -2988,24 +2987,24 @@ $ ./tiledb\_array\_read\_dense\_1
 
 ### Example #22: Reading from a Dense Array (2/3)
 
-[tiledb\_array\_read\_dense\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_2.cc)
+[tiledb_array_read_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_2.cc)
 
 This example demonstrates how to read a subarray from a dense array. Moreover it shows how to subset over the attributes, and how to handle overflow. Observe that the result is the same as that depicted in [Figure 17](#figure_17) in the TileDB Mechanics 101.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_2  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
+$ ./tiledb_array_update_dense_1  
+$ ./tiledb_array_update_dense_2  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_read\_dense\_2  
+$ ./tiledb_array_read_dense_2  
  a1  
-\-\-\-\-  
+----  
 Reading cells...  
   9  
 211  
@@ -3021,22 +3020,22 @@ Reading cells...
 
 ### Example #23: Reading from a Dense Array (3/3)
 
-[tiledb\_array\_read\_dense\_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_3.cc)
+[tiledb_array_read_dense_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_3.cc)
 
 This example demonstrates how to read from a dense array, resetting the selected attributes and subarray.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_2  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
+$ ./tiledb_array_update_dense_1  
+$ ./tiledb_array_update_dense_2  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_read\_dense\_3  
+$ ./tiledb_array_read_dense_3  
 a1 for (3,2):   9  
 s2 for (4,3): OOO
 
@@ -3046,24 +3045,24 @@ s2 for (4,3): OOO
 
 ### Example #24: Reading from a Dense Array in Sorted Mode
 
-[tiledb\_array\_read\_dense\_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_sorted.cc)
+[tiledb_array_read_dense_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_sorted.cc)
 
 This example demonstrates how to read a subarray from a dense array, retrieving the cells in row-major order within the specified subarray. This example is essentially identical to [Example #22](#example_22) with the difference that the order of the returned cells now changes. Observe that the result is the same as that depicted in [Figure 18](#figure_18) in the TileDB Mechanics 101.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_2  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
+$ ./tiledb_array_update_dense_1  
+$ ./tiledb_array_update_dense_2  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_read\_dense\_sorted  
+$ ./tiledb_array_read_dense_sorted  
  a1  
-\-\-\-\-  
+----  
 Reading cells...  
   9  
 212  
@@ -3084,15 +3083,15 @@ This example demonstrates how to read a subarray from a dense array that contain
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_update\_dense\_1  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_update_dense_1  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_read\_dense\_2  
+$ ./tiledb_array_read_dense_2  
  a1  
-\-\-\-\-  
+----  
 Reading cells...  
   9  
 Empty cell  
@@ -3108,23 +3107,23 @@ Reading cells...
 
 ### Example #26: Reading from a Sparse Array (1/2)
 
-[tiledb\_array\_read\_sparse\_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_1.cc)
+[tiledb_array_read_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_1.cc)
 
 This example demonstrates how to read a complete sparse array. Observe that the contents of the array (printed in the global cell order) are the same as those depicted in the collective logical view of [Figure 15](#figure_15) in the TileDB Mechanics 101.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_array\_update\_sparse\_1  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_array_update_sparse_1  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_read\_sparse\_1  
+$ ./tiledb_array_read_sparse_1  
 coords    a1         a2     (a3.first, a3.second)  
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-  
+------------------------------------------------  
 (1, 1)     0          a            (  0.1,  0.2)  
 (1, 2)     1         bb            (  1.1,  1.2)  
 (1, 4)     2        ccc            (  2.1,  2.2)  
@@ -3142,23 +3141,23 @@ coords    a1         a2     (a3.first, a3.second)
 
 ### Example #27: Reading from a Sparse Array (2/2)
 
-[tiledb\_array\_read\_sparse\_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_2.cc)
+[tiledb_array_read_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_2.cc)
 
 This example demonstrates how to read from a sparse array, constraining the read to a specific subarray and subset of attributes. Moreover, it shows how to handle deletions and detect buffer overflow. Observe that the result of the first execution (printed in the global cell order) is the same as that depicted in [Figure 19](#figure_19) in the TileDB Mechanics 101.
 
 **Preparation #1:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_array\_update\_sparse\_1  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_array_update_sparse_1  
 
 **Program execution #1:**  
 
-$ ./tiledb\_array\_read\_sparse\_2  
+$ ./tiledb_array_read_sparse_2  
  a1  
-\-\-\-\-  
+----  
 Reading cells...  
 104  
   5  
@@ -3169,17 +3168,17 @@ Reading cells...
 **Preparation #2:**  
 Now delete my_workspace in your current working directory and ~/.tiledb, and run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates that include deletions:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_array\_update\_sparse\_2  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_array_update_sparse_2  
 
 **Program execution #2:**  
 (Observe that the a1 value of deleted cell (3,3) is not printed now)
 
-$ ./tiledb\_array\_read\_sparse\_2  
+$ ./tiledb_array_read_sparse_2  
  a1  
-\-\-\-\-  
+----  
 Reading cells...  
   5  
 Reading cells...  
@@ -3192,23 +3191,23 @@ Reading cells...
 
 ### Example #28: Reading from a Sparse Array in Sorted Mode
 
-[tiledb\_array\_read\_sparse\_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_sorted.cc)
+[tiledb_array_read_sparse_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_sorted.cc)
 
 This example demonstrates how to read from a sparse array, constraining the read to a specific subarray and subset of attributes and returning the cells in row-major order within the specified subarray. This example is identical to the first part of [Example #27](#example_27), but now the order of the results changes. Observe that the result is the same as that depicted in [Figure 20](#figure_20) in the TileDB Mechanics 101.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_array\_update\_sparse\_1  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_array_update_sparse_1  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_read\_sparse\_2  
+$ ./tiledb_array_read_sparse_2  
  a1  
-\-\-\-\-  
+----  
 Reading cells...  
 104  
 106  
@@ -3220,24 +3219,24 @@ Reading cells...
 
 ### Example #29: Using a Dense Array Iterator
 
-[tiledb\_array\_iterator_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_dense.cc)
+[tiledb_array_iterator_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_dense.cc)
 
 This example demonstrates how to use an iterator for a dense array. Observe that the result is the same as that of [Example 22](#example_22).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_1  
-$ ./tiledb\_array\_update\_dense\_2  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
+$ ./tiledb_array_update_dense_1  
+$ ./tiledb_array_update_dense_2  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_iterator_dense  
+$ ./tiledb_array_iterator_dense  
  a1  
-\-\-\-\-  
+----  
   9  
 211  
 212  
@@ -3251,23 +3250,23 @@ $ ./tiledb\_array\_iterator_dense
 
 ### Example #30: Using a Sparse Array Iterator
 
-[tiledb\_array\_iterator_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_sparse.cc)
+[tiledb_array_iterator_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_sparse.cc)
 
 This example demonstrates how to use an iterator for a sparse array. Observe that the result is the same as that of the second program execution in [Example 27](#example_27).
 
 **Preparation #1:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, populate the array with the initial data, and perform some updates:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_array\_update\_sparse\_2  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_array_update_sparse_2  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_iterator_sparse  
+$ ./tiledb_array_iterator_sparse  
  a1  
-\-\-\-\-  
+----  
   5  
 106  
 107  
@@ -3278,20 +3277,20 @@ $ ./tiledb\_array\_iterator_sparse
 
 ### Example #31: Reading from a Dense Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_read\_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_1.cc)
+[tiledb_array_parallel_read_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_1.cc)
 
 This example demonstrates how to read from a dense array in parallel with pthreads. It spawns four threads, each of which reads a separate part of the array. The program outputs the number of values on attribute a1 that are larger than 10.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_parallel\_write\_dense_1
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_parallel_write_dense_1
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_read\_dense_1  
+$ ./tiledb_array_parallel_read_dense_1  
 Number of a1 values greater than 10: 5
 
 [Back to Example Summary](#examples)
@@ -3300,20 +3299,20 @@ Number of a1 values greater than 10: 5
 
 ### Example #32: Reading from a Dense Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_read\_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_2.cc)
+[tiledb_array_parallel_read_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_2.cc)
 
 This example is equivalent to that of [Example #31](#example_31). The only difference is that it utilizes OpenMP instead of pthreads.
 
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_parallel\_write\_dense_1
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_parallel_write_dense_1
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_read\_dense_2  
+$ ./tiledb_array_parallel_read_dense_2  
 Number of a1 values greater than 10: 5
 
 [Back to Example Summary](#examples)
@@ -3322,20 +3321,20 @@ Number of a1 values greater than 10: 5
 
 ### Example #33: Reading from a Sparse Array in Parallel (1/2)
 
-[tiledb\_array\_parallel\_read\_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_1.cc)
+[tiledb_array_parallel_read_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_1.cc)
 
 This example demonstrates how to read from a sparse array in parallel with pthreads. It spawns two threads, each of which reads a separate part of the array. The program outputs the number of values on attribute a1 that are larger than 5.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_parallel\_write\_sparse_1
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_parallel_write_sparse_1
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_read\_sparse_1  
+$ ./tiledb_array_parallel_read_sparse_1  
 Number of a1 values greater than 5: 2
 
 [Back to Example Summary](#examples)
@@ -3344,20 +3343,20 @@ Number of a1 values greater than 5: 2
 
 ### Example #34: Reading from a Sparse Array in Parallel (2/2)
 
-[tiledb\_array\_parallel\_read\_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_2.cc)
+[tiledb_array_parallel_read_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_2.cc)
 
 This example is equivalent to that of [Example #33](#example_33). The only difference is that it utilizes OpenMP instead of pthreads.
 
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_parallel\_write\_sparse_1
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_parallel_write_sparse_1
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_read\_sparse_2  
+$ ./tiledb_array_parallel_read_sparse_2  
 Number of a1 values greater than 5: 2
 
 [Back to Example Summary](#examples)
@@ -3366,22 +3365,22 @@ Number of a1 values greater than 5: 2
 
 ### Example #35: Consolidating a Dense Array in Parallel
 
-[tiledb\_array\_parallel\_consolidate\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_dense.cc)
+[tiledb_array_parallel_consolidate_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_dense.cc)
 
 This example demonstrates how to consolidate a dense array, while performing 4 concurrent reads. This program uses pthreads, but it is straightforward to modify it to use OpenMP instead.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_parallel\_write\_dense_1  
-$ ./tiledb\_array\_parallel\_udpate\_dense_1  
-$ ./tiledb\_array\_parallel\_udpate\_dense_2
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_parallel_write_dense_1  
+$ ./tiledb_array_parallel_udpate_dense_1  
+$ ./tiledb_array_parallel_udpate_dense_2
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_consolidate\_dense  
+$ ./tiledb_array_parallel_consolidate_dense  
 Started consolidation  
 Started reading  
 Finished reading  
@@ -3400,21 +3399,21 @@ Number of a1 values greater than 10: 6
 
 ### Example #36: Consolidating a Sparse Array in Parallel
 
-[tiledb\_array\_parallel\_consolidate\_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_sparse.cc)
+[tiledb_array_parallel_consolidate_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_sparse.cc)
 
 This example demonstrates how to consolidate a sparse array, while performing 2 concurrent reads. This program uses pthreads, but it is straightforward to modify it to use OpenMP instead.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_parallel\_write\_sparse_1  
-$ ./tiledb\_array\_parallel\_update\_sparse_1
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_parallel_write_sparse_1  
+$ ./tiledb_array_parallel_update_sparse_1
 
 **Program execution:**  
 
-$ ./tiledb\_array\_parallel\_consolidate\_sparse  
+$ ./tiledb_array_parallel_consolidate_sparse  
 Started consolidation  
 Started reading  
 Started reading  
@@ -3429,27 +3428,27 @@ Number of a1 values greater than 5: 4
 
 ### Example #37: Creating Metadata
 
-[tiledb\_metadata\_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_create.cc)
+[tiledb_metadata_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_create.cc)
 
-This example shows how to create metadata associated with sparse array my\_workspace/sparse\_arrays/my\_array\_B.
+This example shows how to create metadata associated with sparse array my_workspace/sparse_arrays/my_array_B.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, as well as populate the sparse array (optional):
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
 
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb\_metadata\_create  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/  
-\_\_00332a0b8c6415132\_1459540694438  
-\_\_array\_schema.tdb  
+$ ./tiledb_metadata_create  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/  
+__00332a0b8c6415132_1459540694438  
+__array_schema.tdb  
 meta  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/  
-\_\_metadata\_schema.tdb
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
+__metadata_schema.tdb
 
 [Back to Example Summary](#examples)
 
@@ -3457,24 +3456,24 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/
 
 ### Example #38: Primitive Metadata Operations
 
-[tiledb\_metadata\_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_primitive.cc)
+[tiledb_metadata_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_primitive.cc)
 
 This example shows how to initialize/finalize a metadata object. Moreover, it shows the two ways one can get the schema of a metadata object, depending on whether the metadata object is initialized or not.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_metadata\_create  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_metadata_create  
 
 **Program execution:**  
 
-$ ./tiledb\_metadata\_primitive  
-Metadata name: &lt;current working directory&gt;/my\_workspace/sparse\_arrays/my\_array\_B/meta  
+$ ./tiledb_metadata_primitive  
+Metadata name: &lt;current working directory&gt;/my_workspace/sparse_arrays/my_array_B/meta  
 Attributes: a1 a2  
-Metadata name: &lt;current working directory&gt;/my\_workspace/sparse\_arrays/my\_array\_B/meta  
+Metadata name: &lt;current working directory&gt;/my_workspace/sparse_arrays/my_array_B/meta  
 Attributes: a1 a2
 
 [Back to Example Summary](#examples)
@@ -3483,33 +3482,33 @@ Attributes: a1 a2
 
 ### Example #39: Writing Metadata
 
-[tiledb\_metadata\_write.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_write.cc)
+[tiledb_metadata_write.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_write.cc)
 
 This example shows how to write metadata. This creates the metadata shown in [Figure 23](#figure_23) in the TileDB Mechanics 101.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_metadata\_create  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_metadata_create  
 
 **Program execution:**  
 
-$ ./tiledb\_metadata\_write  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/  
-\_\_00332a0b8c6415823\_1459543947894  
-\_\_metadata\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/\_\_00332a0b8c6415823\_1459543947894/  
+$ ./tiledb_metadata_write  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
+__00332a0b8c6415823_1459543947894  
+__metadata_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/__00332a0b8c6415823_1459543947894/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
 __key.tdb  
-\_\_key\_var.tdb  
-\_\_tiledb\_fragment.tdb  
+__key_var.tdb  
+__tiledb_fragment.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -3517,38 +3516,38 @@ __key.tdb
 
 ### Example #40: Updating Metadata
 
-[tiledb\_metadata\_update.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_update.cc)
+[tiledb_metadata_update.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_update.cc)
 
 This example shows how to modify or delete a metadata item.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_metadata\_create  
-$ ./tiledb\_metadata\_write  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/  
-\_\_00332a0b8c6415823\_1459544114567  
-\_\_metadata\_schema.tdb  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_metadata_create  
+$ ./tiledb_metadata_write  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
+__00332a0b8c6415823_1459544114567  
+__metadata_schema.tdb  
 
 **Program execution:**  
 
-$ ./tiledb\_metadata\_update  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/  
-\_\_00332a0b8c6415823\_1459544114567  
-\_\_00332a0b8c6415823\_1459545084921  
-\_\_metadata\_schema.tdb  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/\_\_00332a0b8c6415823\_1459545084921/  
+$ ./tiledb_metadata_update  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
+__00332a0b8c6415823_1459544114567  
+__00332a0b8c6415823_1459545084921  
+__metadata_schema.tdb  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/__00332a0b8c6415823_1459545084921/  
 a1.tdb  
 a2.tdb  
 a2_var.tdb  
-\_\_book\_keeping.tdb.gz  
+__book_keeping.tdb.gz  
 __coords.tdb  
 __key.tdb  
-\_\_key\_var.tdb  
-\_\_tiledb\_fragment.tdb  
+__key_var.tdb  
+__tiledb_fragment.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -3556,30 +3555,30 @@ __key.tdb
 
 ### Example #41: Consolidating Metadata
 
-[tiledb\_metadata\_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_consolidate.cc)
+[tiledb_metadata_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_consolidate.cc)
 
 This example shows how to consolidate metadata.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data and perform some updates.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_metadata\_create  
-$ ./tiledb\_metadata\_write  
-$ ./tiledb\_metadata\_update  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/  
-\_\_00332a0b8c6415823\_1459544114567  
-\_\_00332a0b8c6415823\_1459545084921  
-\_\_metadata\_schema.tdb  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_metadata_create  
+$ ./tiledb_metadata_write  
+$ ./tiledb_metadata_update  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
+__00332a0b8c6415823_1459544114567  
+__00332a0b8c6415823_1459545084921  
+__metadata_schema.tdb  
 
 **Program execution:**  
 
-$ ./tiledb\_metadata\_consolidate  
-$ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/  
-\_\_00332a0b8c6417194\_1459545573721  
-\_\_metadata\_schema.tdb  
+$ ./tiledb_metadata_consolidate  
+$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
+__00332a0b8c6417194_1459545573721  
+__metadata_schema.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -3587,35 +3586,35 @@ $ ls -1 my\_workspace/sparse\_arrays/my\_array\_B/meta/
 
 ### Example #42: Reading Metadata
 
-[tiledb\_metadata\_read.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_read.cc)
+[tiledb_metadata_read.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_read.cc)
 
 This example shows how to read metadata, demonstrating how to detect buffer overflow. Observe also that after the metadata update, the metadata item with key k2 is deleted.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_metadata\_create  
-$ ./tiledb\_metadata\_write  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_metadata_create  
+$ ./tiledb_metadata_write  
 
 **Program execution:**  
 
-$ ./tiledb\_metadata\_read k1  
+$ ./tiledb_metadata_read k1  
 k1: a1=1, a2=a  
-$ ./tiledb\_metadata\_read k2  
+$ ./tiledb_metadata_read k2  
 k2: a1=2, a2=bb  
-$ ./tiledb\_metadata\_read k3  
+$ ./tiledb_metadata_read k3  
 Reading values on attribute 'a2' for key 'k3' resulted in a buffer overflow!  
-$ ./tiledb\_metadata\_read k4  
+$ ./tiledb_metadata_read k4  
 Key 'k4' does not exist in the metadata!  
 $  
-$ ./tiledb\_metadata\_update  
+$ ./tiledb_metadata_update  
 $  
-$ ./tiledb\_metadata\_read k1  
+$ ./tiledb_metadata_read k1  
 k1: a1=100, a2=A  
-$ ./tiledb\_metadata\_read k2  
+$ ./tiledb_metadata_read k2  
 Key 'k2' has been deleted!  
 
 [Back to Example Summary](#examples)
@@ -3624,22 +3623,22 @@ Key 'k2' has been deleted!
 
 ### Example #43: Using a Metadata Iterator
 
-[tiledb\_metadata\_iterator.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_iterator.cc)
+[tiledb_metadata_iterator.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_iterator.cc)
 
 This example shows how to use a metadata iterator. Observe in the results of the program execution that the metadata items are stored in a random order (determined by an MD5 hash on the key).
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_metadata\_create  
-$ ./tiledb\_metadata\_write  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_metadata_create  
+$ ./tiledb_metadata_write  
 
 **Program execution:**  
 
-$ ./tiledb\_metadata\_iterator  
+$ ./tiledb_metadata_iterator  
 k3  
 k1  
 k2  
@@ -3650,31 +3649,31 @@ k2
 
 ### Example #44: Clearing, Deleting and Moving TileDB objects
 
-[tiledb\_clear\_delete_move.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_clear_delete_move.cc)
+[tiledb_clear_delete_move.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_clear_delete_move.cc)
 
-This example shows how to clear, delete and move TileDB objects. Specifically, it clears array my\_workspace/sparse\_arrays/my\_array\_B, deletes group my\_workspace/dense\_arrays/ and renames workspace my_workspace to my\_workspace\_2.
+This example shows how to clear, delete and move TileDB objects. Specifically, it clears array my_workspace/sparse_arrays/my_array_B, deletes group my_workspace/dense_arrays/ and renames workspace my_workspace to my_workspace_2.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups/arrays/metadata, as well as populate the arrays and metadata with some initial data.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_array\_write\_dense\_1  
-$ ./tiledb\_array\_write\_sparse\_1  
-$ ./tiledb\_metadata\_create  
-$ ./tiledb\_metadata\_write  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_array_write_dense_1  
+$ ./tiledb_array_write_sparse_1  
+$ ./tiledb_metadata_create  
+$ ./tiledb_metadata_write  
 
 **Program execution:**  
 
-$ ./tiledb\_clear\_delete_move  
+$ ./tiledb_clear_delete_move  
 $ ls -1 my_workspace  
 ls: cannot access my_workspace: No such file or directory  
-$ ls -1 my\_workspace\_2  
+$ ls -1 my_workspace_2  
 sparse_arrays  
-\_\_tiledb\_workspace.tdb  
-$ ls -1 my\_workspace\_2/sparse\_arrays/my\_array_B  
-\_\_array\_schema.tdb  
+__tiledb_workspace.tdb  
+$ ls -1 my_workspace_2/sparse_arrays/my_array_B  
+__array_schema.tdb  
 
 [Back to Example Summary](#examples)
 
@@ -3682,18 +3681,18 @@ $ ls -1 my\_workspace\_2/sparse\_arrays/my\_array_B
 
 ### Example #45: Listing the TileDB Workspaces
 
-[tiledb\_ls\_workspaces.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_ls_workspaces.cc)
+[tiledb_ls_workspaces.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_ls_workspaces.cc)
 
 This example shows how to list the TileDB workspaces.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace and groups.
 
-$ ./tiledb\_workspace\_group_create  
+$ ./tiledb_workspace_group_create  
 
 **Program execution:**  
 
-$ ./tiledb\_ls\_workspaces  
+$ ./tiledb_ls_workspaces  
 &lt;full path of current working directory&gt;/my_workspace
 
 [Back to Example Summary](#examples)
@@ -3709,21 +3708,21 @@ This example shows how to explore the contents of a TileDB directory.
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups/arrays/metadata.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_create_sparse  
-$ ./tiledb\_metadata\_create  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_create_sparse  
+$ ./tiledb_metadata_create  
 
 **Program execution:**  
 
-$ ./tiledb\_ls my\_workspace  
+$ ./tiledb_ls my_workspace  
 sparse_arrays GROUP  
 dense_arrays GROUP  
-$ ./tiledb\_ls my\_workspace/dense_arrays  
-my\_array\_A ARRAY  
-$ ./tiledb\_ls my\_workspace/sparse_arrays  
-my\_array\_B ARRAY  
-$ ./tiledb\_ls my\_workspace/sparse\_arrays/my\_array_B  
+$ ./tiledb_ls my_workspace/dense_arrays  
+my_array_A ARRAY  
+$ ./tiledb_ls my_workspace/sparse_arrays  
+my_array_B ARRAY  
+$ ./tiledb_ls my_workspace/sparse_arrays/my_array_B  
 meta METADATA  
 
 [Back to Example Summary](#examples)
@@ -3752,20 +3751,20 @@ master_catalog
 
 ### Example #48: Reading an Array in Parallel with MPI and MPI-IO
 
-[tiledb\_array\_parallel\_read\_mpi\_io\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_mpi_io_dense.cc)
+[tiledb_array_parallel_read_mpi_io_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_mpi_io_dense.cc)
 
 This example shows how to read an array in parallel with MPI, activating also the MPI-IO read mode. The program focuses on a dense array, but the case of sparse arrays is very similar. Moreover, the MPI-IO read mode is optional - the user can alternative use mmap or standard OS read (i.e., MPI-IO is not obligatory when using MPI for parallelism). The example spawns 4 processes, each reading a separate tile and reporting the number of a1 values that are greater than 10.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to prepare a dense array.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_write\_dense\_1  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_write_dense_1  
 
 **Program execution:**  
 
-$ mpiexec -n 4 ./tiledb\_array\_parallel\_read\_mpi\_io\_dense  
+$ mpiexec -n 4 ./tiledb_array_parallel_read_mpi_io_dense  
 Process 0: Number of a1 values greater than 10: 0  
 Process 2: Number of a1 values greater than 10: 1  
 Process 1: Number of a1 values greater than 10: 0  
@@ -3777,19 +3776,19 @@ Process 3: Number of a1 values greater than 10: 4
 
 ### Example #49: Writing to an Array Asynchronously
 
-[tiledb\_array\_aio\_write\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_aio_write_dense.cc)
+[tiledb_array_aio_write_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_aio_write_dense.cc)
 
 This example shows how to write to an array asynchronously. The effect of this example is the same as [Example #5](#example_5). The difference is that the write command returns immediately control to the main function, and performs the write operation in the background. As soon as the write completes, it sets a flag and invokes a user defined function. Note that this example focuses on a dense array, but the case of sparse arrays is similar.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to prepare a dense array.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
 
 **Program execution:**  
 
-$ ./tiledb\_array\_aio\_write\_dense  
+$ ./tiledb_array_aio_write_dense  
 AIO in progress  
 AIO request completed  
 
@@ -3799,24 +3798,24 @@ AIO request completed
 
 ### Example #50: Reading from an Array Asynchronously
 
-[tiledb\_array\_aio\_read\_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_aio_read_dense.cc)
+[tiledb_array_aio_read_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_aio_read_dense.cc)
 
 This example shows how to read a subarray of an array asynchronously. Observe that the read command returns immediately control to the main function, and performs the read operation in the background. As soon as the read completes, it sets a flag and invokes a user defined function. Note that this example focuses on a dense array, but the case of sparse arrays is similar.
 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to prepare a dense array.
 
-$ ./tiledb\_workspace\_group_create  
-$ ./tiledb\_array\_create_dense  
-$ ./tiledb\_array\_aio\_write\_dense  
+$ ./tiledb_workspace_group_create  
+$ ./tiledb_array_create_dense  
+$ ./tiledb_array_aio_write_dense  
 
 **Program execution:**  
 Note that the message "AIO request completed" may be interleaved with the subarray print out. This is because this message is printed by another thread working in parallel in the background.
 
-$ ./tiledb\_array\_aio\_read\_dense  
+$ ./tiledb_array_aio_read_dense  
 AIO in progress  
  a1         a2     (a3.first, a3.second)  
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-  
+-----------------------------------------  
   9         jj            (  9.1,  9.2)  
  11       llll            ( 11.1, 11.2)  
  12          m            ( 12.1, 12.2)  
@@ -3831,7 +3830,7 @@ AIO request completed
 
 ### Example #51: Catching Errors
 
-[tiledb\_catching\_errors.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_catching_errors.cc)
+[tiledb_catching_errors.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_catching_errors.cc)
 
 This shows how to catch TileDB errors. The program initially creates a workspace successfully. Then it attempts to create the same workspace, and TileDB returns an error. The code shows how to catch and print this error to standard output.
 
@@ -3840,8 +3839,8 @@ Make sure that there is no directory called my_workspace in your current working
 
 **Program execution:**
 
-$ ./tiledb\_catching\_errors  
+$ ./tiledb_catching_errors  
 Workspace created successfully!  
-\[TilDB::utils\] Error: Cannot create directory '&lt;current\_working\_directory&gt;/my_workspace'; Directory already exists
+[TilDB::utils] Error: Cannot create directory '&lt;current_working_directory&gt;/my_workspace'; Directory already exists
 
 [Back to Example Summary](#examples)
