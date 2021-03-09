@@ -444,16 +444,18 @@ This tutorial explains the TileDB C API. It also contains many examples, whose c
 
 Constants
 ---------
-
-**#define** TILEDB_VERSION    "0.6.0"
-
 The TileDB version.
-
-**#define** TILEDB_OK     0  
-**#define** TILEDB_ERR   -1
+```
+**#define** TILEDB_VERSION    "0.6.0"
+```
 
 Return codes.
-
+```
+**#define** TILEDB_OK     0  
+**#define** TILEDB_ERR   -1
+```
+Array modes.
+```
 **#define** TILEDB\_ARRAY\_READ                0  
 **#define** TILEDB\_ARRAY\_READ\_SORTED\_COL     1  
 **#define** TILEDB\_ARRAY\_READ\_SORTED\_ROW     2  
@@ -461,8 +463,7 @@ Return codes.
 **#define** TILEDB\_ARRAY\_WRITE\_SORTED\_COL    4  
 **#define** TILEDB\_ARRAY\_WRITE\_SORTED\_ROW    5  
 **#define** TILEDB\_ARRAY\_WRITE_UNSORTED      6
-
-Array modes.
+```
 
 **#define** TILEDB\_METADATA\_READ    0  
 **#define** TILEDB\_METADATA\_WRITE   1
