@@ -456,72 +456,83 @@ Return codes.
 ```
 Array modes.
 ```
-**#define** TILEDB\_ARRAY\_READ                0  
-**#define** TILEDB\_ARRAY\_READ\_SORTED\_COL     1  
-**#define** TILEDB\_ARRAY\_READ\_SORTED\_ROW     2  
-**#define** TILEDB\_ARRAY\_WRITE               3  
-**#define** TILEDB\_ARRAY\_WRITE\_SORTED\_COL    4  
-**#define** TILEDB\_ARRAY\_WRITE\_SORTED\_ROW    5  
-**#define** TILEDB\_ARRAY\_WRITE_UNSORTED      6
+**#define** TILEDB_ARRAY_READ                0  
+**#define** TILEDB_ARRAY_READ_SORTED_COL     1  
+**#define** TILEDB_ARRAY_READ_SORTED\_ROW     2  
+**#define** TILEDB_ARRAY_WRITE               3  
+**#define** TILEDB_ARRAY_WRITE_SORTED_COL    4  
+**#define** TILEDB_ARRAY_WRITE_SORTED_ROW    5  
+**#define** TILEDB_ARRAY_WRITE_UNSORTED      6
 ```
 
-**#define** TILEDB\_METADATA\_READ    0  
-**#define** TILEDB\_METADATA\_WRITE   1
-
 Metadata modes.
+```
+**#define** TILEDB_METADATA_READ    0  
+**#define** TILEDB_METADATA_WRITE   1
+```
 
+The TileDB home directory. If it is set to the empty string (""), then the home directory is set to the current working directory.
+```
 **#define** TILEDB_HOME    ""
+```
 
-The TileDB home directory, where TileDB-related system metadata structures are kept. If it is set to the empty string (""), then the home directory is set to ~/.tiledb/ by default.
-
+TileDB object types.
+```
 **#define** TILEDB_WORKSPACE   0  
 **#define** TILEDB_GROUP       1  
 **#define** TILEDB_ARRAY       2  
 **#define** TILEDB_METADATA    3
-
-TileDB object types.
-
-**#define** TILEDB\_IO\_MMAP     0  
-**#define** TILEDB\_IO\_READ     1  
-**#define** TILEDB\_IO\_MPI      2  
-**#define** TILEDB\_IO\_WRITE    0
+```
 
 The TileDB I/O (read and write) methods.
-
-**#define** TILEDB\_AIO\_ERR         -1  
-**#define** TILEDB\_AIO\_COMPLETED    0  
-**#define** TILEDB\_AIO\_INPROGRESS   1  
-**#define** TILEDB\_AIO\_OVERFLOW     2
+```
+**#define** TILEDB_IO_MMAP     0  
+**#define** TILEDB_IO_READ     1  
+**#define** TILEDB_IO_MPI      2  
+**#define** TILEDB_IO_WRITE    0
+```
 
 Asynchronous I/O (AIO) codes.
-
-**#define** TILEDB\_NAME\_MAX_LEN    256
+```
+**#define** TILEDB_AIO_ERR         -1  
+**#define** TILEDB_AIO_COMPLETED    0  
+**#define** TILEDB_AIO_INPROGRESS   1  
+**#define** TILEDB_AIO_OVERFLOW     2
+```
 
 The maximum length for the names of TileDB objects.
+```
+**#define** TILEDB\_NAME\_MAX_LEN    4096
+```
 
+Size of the buffer used during consolidation ~10MB.
+```
 **#define** TILEDB\_CONSOLIDATION\_BUFFER_SIZE    10000000
-
-Size of the buffer used during consolidation.
-
-**#define** TILEDB\_EMPTY\_INT8         INT8_MAX  
-**#define** TILEDB\_EMPTY\_UINT8       UINT8_MAX  
-**#define** TILEDB\_EMPTY\_INT16       INT16_MAX  
-**#define** TILEDB\_EMPTY\_UINT16     UINT16_MAX  
-**#define** TILEDB\_EMPTY\_INT32       INT32_MAX  
-**#define** TILEDB\_EMPTY\_UINT32     UINT32_MAX  
-**#define** TILEDB\_EMPTY\_INT64       INT64_MAX  
-**#define** TILEDB\_EMPTY\_UINT64     UINT64_MAX  
-**#define** TILEDB\_EMPTY\_FLOAT32       FLT_MAX  
-**#define** TILEDB\_EMPTY\_FLOAT64       DBL_MAX  
-**#define** TILEDB\_EMPTY\_CHAR         CHAR_MAX
+```
 
 Special empty cell values.
-
-**#define** TILEDB\_VAR\_NUM       INT_MAX  
-**#define** TILEDB\_VAR\_SIZE   (size_t)-1
+```
+**#define** TILEDB_EMPTY_INT8         INT8_MAX  
+**#define** TILEDB_EMPTY_UINT8       UINT8_MAX  
+**#define** TILEDB_EMPTY_INT16       INT16_MAX  
+**#define** TILEDB_EMPTY_UINT16     UINT16_MAX  
+**#define** TILEDB_EMPTY_INT32       INT32_MAX  
+**#define** TILEDB_EMPTY_UINT32     UINT32_MAX  
+**#define** TILEDB_EMPTY_INT64       INT64_MAX  
+**#define** TILEDB_EMPTY_UINT64     UINT64_MAX  
+**#define** TILEDB_EMPTY_FLOAT32       FLT_MAX  
+**#define** TILEDB_EMPTY_FLOAT64       DBL_MAX  
+**#define** TILEDB_EMPTY_CHAR         CHAR_MAX
+```
 
 Special values indicating a variable number or size.
+```
+**#define** TILEDB_VAR_NUM       INT_MAX  
+**#define** TILEDB_VAR_SIZE   (size_t)-1
+```
 
+Data types.
+```
 **#define** TILEDB_INT32       0  
 **#define** TILEDB_INT64       1  
 **#define** TILEDB_FLOAT32     2  
@@ -533,70 +544,68 @@ Special values indicating a variable number or size.
 **#define** TILEDB_UINT16      8  
 **#define** TILEDB_UINT32      9  
 **#define** TILEDB_UINT64     10
-
-Data types.
-
-**#define** TILEDB\_ROW\_MAJOR       0  
-**#define** TILEDB\_COL\_MAJOR       1
+```
 
 Tile or cell orders.
+```
+**#define** TILEDB\_ROW\_MAJOR       0  
+**#define** TILEDB\_COL\_MAJOR       1
+```
 
-**#define** TILEDB\_NO\_COMPRESSION     0  
+Compression types.
+```
+**#define** TILEDB_NO_COMPRESSION     0  
 **#define** TILEDB_GZIP               1  
 **#define** TILEDB_ZSTD               2  
 **#define** TILEDB_LZ4                3  
 **#define** TILEDB_BLOSC              4  
-**#define** TILEDB\_BLOSC\_LZ4          5  
-**#define** TILEDB\_BLOSC\_LZ4HC        6  
-**#define** TILEDB\_BLOSC\_SNAPPY       7  
-**#define** TILEDB\_BLOSC\_ZLIB         8  
-**#define** TILEDB\_BLOSC\_ZSTD         9  
-**#define** TILEDB_RLE               10  
-**#define** TILEDB_BZIP2             11
-
-Compression types.
-
-**#define** TILEDB\_COORDS     "\_\_coords"  
-**#define** TILEDB\_KEY           "\_\_key"
+**#define** TILEDB_BLOSC_LZ4          5  
+**#define** TILEDB_BLOSC_LZ4HC        6  
+**#define** TILEDB_BLOSC_SNAPPY       7  
+**#define** TILEDB_BLOSC_ZLIB         8  
+**#define** TILEDB_BLOSC_ZSTD         9  
+**#define** TILEDB_RLE               10
+```
 
 Special attribute names.
-
-**#define** TILEDB\_FILE\_SUFFIX     ".tdb"  
-**#define** TILEDB\_GZIP\_SUFFIX      ".gz"
+```
+**#define** TILEDB_COORDS     "\_\_coords"  
+**#define** TILEDB_KEY           "\_\_key"
+```
 
 Special TileDB file name suffices.
-
-**#define** TILEDB\_GZIP\_CHUNK_SIZE    131072
+```
+**#define** TILEDB_FILE_SUFFIX     ".tdb"  
+**#define** TILEDB_GZIP_SUFFIX      ".gz"
+```
 
 Chunk size in GZIP compression.
-
-**#define** TILEDB\_ARRAY\_SCHEMA\_FILENAME           "\_\_array_schema.tdb"  
-**#define** TILEDB\_METADATA\_SCHEMA\_FILENAME     "\_\_metadata_schema.tdb"  
-**#define** TILEDB\_BOOK\_KEEPING\_FILENAME           "\_\_book_keeping.tdb"  
-**#define** TILEDB\_FRAGMENT\_FILENAME            "\_\_tiledb\_fragment.tdb"  
-**#define** TILEDB\_GROUP\_FILENAME                  "\_\_tiledb\_group.tdb"  
-**#define** TILEDB\_WORKSPACE\_FILENAME          "\_\_tiledb\_workspace.tdb"  
+```
+**#define** TILEDB\_GZIP\_CHUNK_SIZE    131072
+```
 
 Special TileDB file names.
-
-**#define** TILEDB\_SORTED\_BUFFER_SIZE        10000000  
-**#define** TILEDB\_SORTED\_BUFFER\_VAR\_SIZE    10000000
+```
+**#define** TILEDB_ARRAY_SCHEMA_FILENAME           "__array_schema.tdb"  
+**#define** TILEDB_METADATA_SCHEMA_FILENAME     "__metadata_schema.tdb"  
+**#define** TILEDB_BOOK_KEEPING_FILENAME           "__book_keeping.tdb"  
+**#define** TILEDB_FRAGMENT_FILENAME            "__tiledb_fragment.tdb"  
+**#define** TILEDB_GROUP_FILENAME                  "__tiledb_group.tdb"  
+**#define** TILEDB_WORKSPACE_FILENAME          "__tiledb_workspace.tdb"  
+```
 
 Sizes of buffers used for sorting.
+```
+**#define** TILEDB_SORTED_BUFFER_SIZE        10000000  
+**#define** TILEDB_SORTED_BUFFER_VAR_SIZE    10000000
+```
 
-**#define** TILEDB\_COMPRESSION\_LEVEL\_GZIP        Z\_DEFAULT_COMPRESSION  
-**#define** TILEDB\_COMPRESSION\_LEVEL_ZSTD                            1  
-**#define** TILEDB\_COMPRESSION\_LEVEL_BLOSC                           5
-
-Compression levels (set to default, but tunable at compilation time with pre-processor flags).
-
-For Ubuntu/CentOS Linux:  
-**#define** TILEDB\_MAC\_ADDRESS_INTERFACE        eth0  
-  
-For Mac OS X:  
-**#define** TILEDB\_MAC\_ADDRESS_INTERFACE         en0  
-
-The network interface that carries the MAC address (set to default, but tunable at compilation time with pre-processor flags).
+Compression levels (set to default, usually set in the array schema)
+```
+**#define** TILEDB_COMPRESSION_LEVEL_GZIP        Z_DEFAULT_COMPRESSION  
+**#define** TILEDB_COMPRESSION_LEVEL_ZSTD                            1  
+**#define** TILEDB_COMPRESSION_LEVEL_BLOSC                           5
+```
 
 <a name="configuration"></a>
 
