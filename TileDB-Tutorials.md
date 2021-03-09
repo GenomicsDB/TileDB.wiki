@@ -611,14 +611,14 @@ Compression levels (set to default, usually set in the array schema)
 Configuration
 -------------
 
-<code>
-<b>typedef struct</b> TileDB_Config {  
-    **const char*** home_;  
-    MPI_Comm* mpi_comm_;  
-    **int** read_method_;  
-    **int** write_method_;  
+```
+<b>typedef struct</b> TileDB_Config {\n 
+    **const char*** home_;\n
+    MPI_Comm* mpi_comm_;\n
+    **int** read_method_;\n 
+    **int** write_method_;\n 
 } TileDB_Config;
-</code>
+```
 
 <b>typedef struct</b> <a name="array_schema">TileDB_Config</a> {                                       <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>const char*</b> home_;                                                             <br>
@@ -626,6 +626,8 @@ Configuration
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> read_method_;                                                              <br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<b>int</b> write_method_;                                                             <br>
                         } TileDB_Config;
+
+
 **Members**
 
 home_ `The TileDB home directory. If it is set to "" (empty string) or NULL, then the default home directory will be used, which is ~/.tiledb/.`
