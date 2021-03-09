@@ -2012,22 +2012,11 @@ This example demonstrates how to write to a dense array.
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense
+[[/images/Example_5_1.png|ALT TEXT]]
 
-**Program execution:**  
+**Program execution:**
 
-$ ./tiledb_array_write_dense_1  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6410996_1459528436005  
-__array_schema.tdb  
-$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6410996_1459528436005/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__tiledb_fragment.tdb
+[[/images/Example_5_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2042,22 +2031,11 @@ This example demonstrates how to write to a dense array, invoking the write func
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense
+[[/images/Example_5_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_write_dense_2  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6411153_14595293314517  
-__array_schema.tdb  
-$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6411153_14595293314517/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__tiledb_fragment.tdb
+[[/images/Example_6.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2072,22 +2050,11 @@ This example demonstrates how to write to a subarray of a dense array, providing
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense
+[[/images/Example_5_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_write_dense_sorted  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6423452_14595293456234  
-__array_schema.tdb  
-$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6423452_14595293456234/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__tiledb_fragment.tdb
+[[/images/Example_7.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2102,23 +2069,11 @@ This example demonstrates how to write to a sparse array.
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse
+[[/images/Example_8_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_write_sparse_1  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6411312_1459529878154  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411312_1459529878154/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb
+[[/images/Example_8.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2133,23 +2088,11 @@ This example demonstrates how to write to a sparse array with two sorted batch w
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse
+[[/images/Example_8_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_write_sparse_2  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6411400_1459530190347  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411400_1459530190347/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb
+[[/images/Example_9.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2164,23 +2107,11 @@ This example demonstrates how to write unsorted cells to a sparse array. This wi
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse
+[[/images/Example_8_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_write_sparse_3  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6411471_1459530441281  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411471_1459530441281/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb
+[[/images/Example_10.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2195,32 +2126,11 @@ This example demonstrates how to write unsorted cells to a sparse array with two
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse
+[[/images/Example_8_1.png|ALT TEXT]]
 
-**Program execution:**  
+**Program execution:**
 
-$ ./tiledb_array_write_sparse_4  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6411567_1459530691665  
-__00332a0b8c6411567_1459530692267  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6411567_1459530691665/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__11567_1459530692267/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb
+[[/images/Example_11.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2235,27 +2145,11 @@ This example demonstrates how to update a dense array, writing into a subarray o
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, as well as populate the array with the initial data:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6411688_1459531350491  
-__array_schema.tdb
+[[/images/Example_12.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_udpate_dense_1  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6411688_1459531350491  
-__00332a0b8c6411792_1459531648343  
-__array_schema.tdb  
-$ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6411792_1459531648343/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__tiledb_fragment.tdb
+[[/images/Example_12_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2270,27 +2164,11 @@ This example demonstrates how to update a dense array, writing random sparse upd
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array, as well as populate the array with the initial data:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6411903_1459532136764  
-__array_schema.tdb
+[[/images/Example_12.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_udpate_dense_2  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6411903_1459532136764  
-__00332a0b8c6411905_1459532141879  
-__array_schema.tdb $ ls -1 my_workspace/dense_arrays/my_array_A/__00332a0b8c6411905_1459532141879/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb
+[[/images/Example_13.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2305,28 +2183,11 @@ This example demonstrates how to update a sparse array. Observe that updates are
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, as well as populate the array with the initial data:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6412029_1459532522554  
-__array_schema.tdb
+[[/images/Example_12.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_udpate_sparse_1  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6412029_1459532522554  
-__00332a0b8c6412042_1459532572135  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412042_1459532572135/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb
+[[/images/Example_14.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2341,28 +2202,11 @@ This example demonstrates how to update a sparse array, including how to handle 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, as well as populate the array with the initial data:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6412116_1459532816870  
-__array_schema.tdb
+[[/images/Example_12.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_udpate_sparse_2  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6412116_1459532816870  
-__00332a0b8c6412118_1459532820457  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412118_1459532820457/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb
+[[/images/Example_15.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2377,18 +2221,11 @@ This example demonstrates how to write to a dense array in parallel with pthread
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense
+[[/images/Example_16_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_write_dense_1  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c64123145302839296_1461001950621  
-__00332a0b8c64123145303375872_1461001950621  
-__00332a0b8c64123145303912448_1461001950621  
-__00332a0b8c64123145304449024_1461001950621  
-__array_schema.tdb  
+[[/images/Example_16_2.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2403,18 +2240,11 @@ This example is equivalent to that of [Example #16](#example_16). The only diffe
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense
+[[/images/Example_16_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_write_dense_2  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c64123145302839296_1461002301018  
-__00332a0b8c64123145303375872_1461002301018  
-__00332a0b8c64123145303912448_1461002301018  
-__00332a0b8c64140735269994496_1461002301018  
-__array_schema.tdb  
+[[/images/Example_16_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2429,16 +2259,11 @@ This example demonstrates how to write to a sparse array in parallel with pthrea
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse
+[[/images/Example_8_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_write_sparse_1  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c64123145302839296_1461002562848  
-__00332a0b8c64123145303375872_1461002562848  
-__array_schema.tdb  
+[[/images/Example_18.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2453,16 +2278,11 @@ This example is equivalent to that of [Example #18](#example_18). The only diffe
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse
+[[/images/Example_8_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_write_sparse_2  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c64123145302839296_1461002689531  
-__00332a0b8c64140735269994496_1461002689531  
-__array_schema.tdb  
+[[/images/Example_19.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2477,47 +2297,11 @@ This example demonstrates how to consolidate arrays. After array consolidation, 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups/arrays, populate the arrays with the initial data, and perform some updates:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_dense_1  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_array_update_dense_1  
-$ ./tiledb_array_update_dense_2  
-$ ./tiledb_array_update_sparse_1  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6412275_1459533265194  
-__00332a0b8c6412279_1459533285458  
-__00332a0b8c6412281_1459533286868  
-__array_schema.tdb $ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6412227_1459533273342  
-__00332a0b8c6412284_1459533292973  
-__array_schema.tdb
+[[/images/Example_20.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_consolidate  
-$ ls -1 my_workspace/dense_arrays/my_array_A/  
-__00332a0b8c6412326_1459533471118  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412326_1459533471118/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__tiledb_fragment.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6412326_1459533472132  
-__array_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/__00332a0b8c6412326_1459533472132/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-a3.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__tiledb_fragment.tdb  
+[[/images/Example_20_2.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
