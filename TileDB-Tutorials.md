@@ -636,7 +636,7 @@ read_method_ `The method for reading data from a file.` It can be one of the fol
 write_method_ `The method for writing data to a file.` It can be one of the following:
 
 <b>TILEDB_IO_WRITE</b> (standard OS write)<br>
-<b>TILEDB_IO_MPI>/b> (use of MPI-IO)
+<b>TILEDB_IO_MPI></b> (use of MPI-IO)
 
 <a name="context"></a>
 
@@ -649,9 +649,11 @@ Context
 The TileDB context encapsulates the various TileDB modules (which are implemented in C++), and constitutes the state maintained throughout the subsequent TileDB C API calls. The user must initialize a TileDB context prior to using any other TileDB C API (via tiledb_ctx_init), and always finalize it when done using the API (via tiledb_ctx_finalize).
 ```
 
-TILEDB_EXPORT <b>int</b> tiledb_ctx_init(  
-    TileDB_CTX** tiledb_ctx,  
-    <b>const</b> TileDB_Config* tiledb_config);
+```cpp
+TILEDB_EXPORT int tiledb_ctx_init(  
+    TileDB_CTX** tiledb_ctx,  
+    const TileDB_Config* tiledb_config);
+```
 
 Initializes a TileDB context. This function should always be called before invoking any other TileDB C API function.
 
