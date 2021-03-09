@@ -2531,14 +2531,11 @@ This example is equivalent to that of [Example #31](#example_31). The only diffe
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_parallel_write_dense_1
+[[/images/Example_32_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_read_dense_2  
-Number of a1 values greater than 10: 5
+[[/images/Example_32_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2553,14 +2550,11 @@ This example demonstrates how to read from a sparse array in parallel with pthre
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_parallel_write_sparse_1
+[[/images/Example_33_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_read_sparse_1  
-Number of a1 values greater than 5: 2
+[[/images/Example_33_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2575,14 +2569,11 @@ This example is equivalent to that of [Example #33](#example_33). The only diffe
 **Preparation:**  
 Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_parallel_write_sparse_1
+[[/images/Example_34_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_read_sparse_2  
-Number of a1 values greater than 5: 2
+[[/images/Example_34_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2597,26 +2588,11 @@ This example demonstrates how to consolidate a dense array, while performing 4 c
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and dense array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_parallel_write_dense_1  
-$ ./tiledb_array_parallel_udpate_dense_1  
-$ ./tiledb_array_parallel_udpate_dense_2
+[[/images/Example_35_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_consolidate_dense  
-Started consolidation  
-Started reading  
-Finished reading  
-Finished consolidation  
-Started reading  
-Finished reading  
-Started reading  
-Finished reading  
-Started reading  
-Finished reading  
-Number of a1 values greater than 10: 6
+[[/images/Example_35_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2631,21 +2607,11 @@ This example demonstrates how to consolidate a sparse array, while performing 2 
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_parallel_write_sparse_1  
-$ ./tiledb_array_parallel_update_sparse_1
+[[/images/Example_36_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_parallel_consolidate_sparse  
-Started consolidation  
-Started reading  
-Started reading  
-Finished reading  
-Finished reading  
-Finished consolidation  
-Number of a1 values greater than 5: 4
+[[/images/Example_36_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2660,20 +2626,12 @@ This example shows how to create metadata associated with sparse array my_worksp
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and sparse array, as well as populate the sparse array (optional):
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
+[[/images/Example_37_1.png|ALT TEXT]]
 
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb_metadata_create  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/  
-__00332a0b8c6415132_1459540694438  
-__array_schema.tdb  
-meta  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
-__metadata_schema.tdb
+[[/images/Example_37_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2688,18 +2646,11 @@ This example shows how to initialize/finalize a metadata object. Moreover, it sh
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_metadata_create  
+[[/images/Example_38_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_metadata_primitive  
-Metadata name: &lt;current working directory&gt;/my_workspace/sparse_arrays/my_array_B/meta  
-Attributes: a1 a2  
-Metadata name: &lt;current working directory&gt;/my_workspace/sparse_arrays/my_array_B/meta  
-Attributes: a1 a2
+[[/images/Example_38_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2714,26 +2665,12 @@ This example shows how to write metadata. This creates the metadata shown in [Fi
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_metadata_create  
+[[/images/Example_39_1.png|ALT TEXT]]
+  
 
-**Program execution:**  
+**Program execution:**
 
-$ ./tiledb_metadata_write  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
-__00332a0b8c6415823_1459543947894  
-__metadata_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/__00332a0b8c6415823_1459543947894/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__key.tdb  
-__key_var.tdb  
-__tiledb_fragment.tdb  
+[[/images/Example_39_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2748,31 +2685,11 @@ This example shows how to modify or delete a metadata item.
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_metadata_create  
-$ ./tiledb_metadata_write  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
-__00332a0b8c6415823_1459544114567  
-__metadata_schema.tdb  
+[[/images/Example_40_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_metadata_update  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
-__00332a0b8c6415823_1459544114567  
-__00332a0b8c6415823_1459545084921  
-__metadata_schema.tdb  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/__00332a0b8c6415823_1459545084921/  
-a1.tdb  
-a2.tdb  
-a2_var.tdb  
-__book_keeping.tdb.gz  
-__coords.tdb  
-__key.tdb  
-__key_var.tdb  
-__tiledb_fragment.tdb  
+[[/images/Example_40_2.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2787,23 +2704,11 @@ This example shows how to consolidate metadata.
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data and perform some updates.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_metadata_create  
-$ ./tiledb_metadata_write  
-$ ./tiledb_metadata_update  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
-__00332a0b8c6415823_1459544114567  
-__00332a0b8c6415823_1459545084921  
-__metadata_schema.tdb  
+[[/images/Example_41_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_metadata_consolidate  
-$ ls -1 my_workspace/sparse_arrays/my_array_B/meta/  
-__00332a0b8c6417194_1459545573721  
-__metadata_schema.tdb  
+[[/images/Example_41_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2818,29 +2723,11 @@ This example shows how to read metadata, demonstrating how to detect buffer over
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_metadata_create  
-$ ./tiledb_metadata_write  
+[[/images/Example_42_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_metadata_read k1  
-k1: a1=1, a2=a  
-$ ./tiledb_metadata_read k2  
-k2: a1=2, a2=bb  
-$ ./tiledb_metadata_read k3  
-Reading values on attribute 'a2' for key 'k3' resulted in a buffer overflow!  
-$ ./tiledb_metadata_read k4  
-Key 'k4' does not exist in the metadata!  
-$  
-$ ./tiledb_metadata_update  
-$  
-$ ./tiledb_metadata_read k1  
-k1: a1=100, a2=A  
-$ ./tiledb_metadata_read k2  
-Key 'k2' has been deleted!  
+[[/images/Example_42_2.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -2855,19 +2742,12 @@ This example shows how to use a metadata iterator. Observe in the results of the
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups, sparse array, and metadata, as well as populate the metadata with some initial data.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_metadata_create  
-$ ./tiledb_metadata_write  
+[[/images/Example_43_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_metadata_iterator  
-k3  
-k1  
-k2  
-
+[[/images/Example_43_2.png|ALT TEXT]]
+ 
 [Back to Example Summary](#examples)
 
 <a name="example_44"></a>
@@ -2881,24 +2761,11 @@ This example shows how to clear, delete and move TileDB objects. Specifically, i
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups/arrays/metadata, as well as populate the arrays and metadata with some initial data.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_array_write_dense_1  
-$ ./tiledb_array_write_sparse_1  
-$ ./tiledb_metadata_create  
-$ ./tiledb_metadata_write  
+[[/images/Example_44_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_clear_delete_move  
-$ ls -1 my_workspace  
-ls: cannot access my_workspace: No such file or directory  
-$ ls -1 my_workspace_2  
-sparse_arrays  
-__tiledb_workspace.tdb  
-$ ls -1 my_workspace_2/sparse_arrays/my_array_B  
-__array_schema.tdb  
+[[/images/Example_44_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2913,12 +2780,11 @@ This example shows how to list the TileDB workspaces.
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace and groups.
 
+[[/images/Example_45_1.png|ALT TEXT]]
+
 $ ./tiledb_workspace_group_create  
 
-**Program execution:**  
-
-$ ./tiledb_ls_workspaces  
-&lt;full path of current working directory&gt;/my_workspace
+[[/images/Example_45_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2933,22 +2799,12 @@ This example shows how to explore the contents of a TileDB directory.
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups/arrays/metadata.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_create_sparse  
-$ ./tiledb_metadata_create  
+[[/images/Example_46_1.png|ALT TEXT]] 
 
 **Program execution:**  
 
-$ ./tiledb_ls my_workspace  
-sparse_arrays GROUP  
-dense_arrays GROUP  
-$ ./tiledb_ls my_workspace/dense_arrays  
-my_array_A ARRAY  
-$ ./tiledb_ls my_workspace/sparse_arrays  
-my_array_B ARRAY  
-$ ./tiledb_ls my_workspace/sparse_arrays/my_array_B  
-meta METADATA  
+[[/images/Example_46_2.png|ALT TEXT]]
+ 
 
 [Back to Example Summary](#examples)
 
@@ -2958,17 +2814,14 @@ meta METADATA
 
 [tiledb_config.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_config.cc)
 
-This example shows how to change the TileDB configuration parameters. Observe that in this example we are changing the TileDB home directory from the default ~/.tiledb/ to the current working directory, in which the TileDB master catalog is created.
+**Obsolete currently!!!**
+
+This example shows how to change the TileDB configuration parameters.
 
 **Preparation:**  
-Suppose the current working directory is empty.
 
 **Program execution:**  
 
-$ ls  
-$ ./tiledb_config  
-$ ls  
-master_catalog  
 
 [Back to Example Summary](#examples)
 
@@ -2983,17 +2836,11 @@ This example shows how to read an array in parallel with MPI, activating also th
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to prepare a dense array.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_write_dense_1  
+[[/images/Example_48_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ mpiexec -n 4 ./tiledb_array_parallel_read_mpi_io_dense  
-Process 0: Number of a1 values greater than 10: 0  
-Process 2: Number of a1 values greater than 10: 1  
-Process 1: Number of a1 values greater than 10: 0  
-Process 3: Number of a1 values greater than 10: 4  
+[[/images/Example_48_2.png|ALT TEXT]] 
 
 [Back to Example Summary](#examples)
 
@@ -3008,15 +2855,12 @@ This example shows how to write to an array asynchronously. The effect of this e
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to prepare a dense array.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
+[[/images/Example_49_1.png|ALT TEXT]] 
 
 **Program execution:**  
 
-$ ./tiledb_array_aio_write_dense  
-AIO in progress  
-AIO request completed  
-
+[[/images/Example_49_2.png|ALT TEXT]]
+  
 [Back to Example Summary](#examples)
 
 <a name="example_50"></a>
@@ -3030,24 +2874,13 @@ This example shows how to read a subarray of an array asynchronously. Observe th
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to prepare a dense array.
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_aio_write_dense  
+[[/images/Example_50_1.png|ALT TEXT]]
 
 **Program execution:**  
 Note that the message "AIO request completed" may be interleaved with the subarray print out. This is because this message is printed by another thread working in parallel in the background.
 
-$ ./tiledb_array_aio_read_dense  
-AIO in progress  
- a1         a2     (a3.first, a3.second)  
------------------------------------------  
-  9         jj            (  9.1,  9.2)  
- 11       llll            ( 11.1, 11.2)  
- 12          m            ( 12.1, 12.2)  
- 13         nn            ( 13.1, 13.2)  
- 14        ooo            ( 14.1, 14.2)  
- 15       pppp            ( 15.1, 15.2)  
-AIO request completed  
+[[/images/Example_50_2.png|ALT TEXT]]
+
 
 [Back to Example Summary](#examples)
 
@@ -3064,8 +2897,6 @@ Make sure that there is no directory called my_workspace in your current working
 
 **Program execution:**
 
-$ ./tiledb_catching_errors  
-Workspace created successfully!  
-[TilDB::utils] Error: Cannot create directory '&lt;current_working_directory&gt;/my_workspace'; Directory already exists
+[[/images/Example_51.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
