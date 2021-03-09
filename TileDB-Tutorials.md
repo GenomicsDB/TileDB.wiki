@@ -1938,19 +1938,7 @@ Make sure that there is no directory called my_workspace in your current working
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb_workspace_group_create  
-$ ls -1  
-my_workspace  
-$ ls -1 my_workspace/  
-dense_arrays  
-sparse_arrays  
-__tiledb_workspace.tdb  
-$ ls -1 my_workspace/dense_arrays/  
-__tiledb_group.tdb  
-$ ls -1 my_workspace/sparse_arrays/  
-__tiledb_group.tdb  
-$ ls -1 ~/.tiledb/  
-master_catalog
+[[/images/Example_1.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -1965,20 +1953,12 @@ This example shows how to create a dense array called my_array_A inside group my
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace and group:
 
-$ ./tiledb_workspace_group_create  
+[[/images/Example_2_1.png|ALT TEXT]]
 
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb_array_create_dense  
-$ ls -1 my_workspace/dense_arrays/  
-my_array_A  
-__tiledb_group.tdb  
-$ ls -1a my_workspace/dense_arrays/my_array_A/  
-.  
-..  
-__array_schema.tdb  
-.__consolidation_lock.tdb
+[[/images/Example_2_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -1993,21 +1973,12 @@ This example shows how to create a sparse array called my_array_B inside group m
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace and group:
 
-$ ./tiledb_workspace_group_create  
+[[/images/Example_2_1.png|ALT TEXT]]
 
 **Program execution:**  
 (directories are depicted in blue, and files in green)
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_sparse  
-$ ls -1 my_workspace/sparse_arrays/  
-my_array_B  
-__tiledb_group.tdb  
-$ ls -1a my_workspace/sparse_arrays/my_array_B/  
-.  
-..  
-__array_schema.tdb  
-.__consolidation_lock.tdb
+[[/images/Example_3.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
@@ -2022,19 +1993,11 @@ This example demonstrates how to initialize/finalize an array. Moreover, it show
 **Preparation:**  
 Make sure that there is no directory called my_workspace in your current working directory. Moreover, run the following to create the workspace/groups and arrays:
 
-$ ./tiledb_workspace_group_create  
-$ ./tiledb_array_create_dense  
-$ ./tiledb_array_create_sparse
+[[/images/Example_4_1.png|ALT TEXT]]
 
 **Program execution:**  
 
-$ ./tiledb_array_primitive  
-Array name: &lt;current working directory&gt;/my_workspace/dense_arrays/my_array_A  
-Attributes: a1 a2 a3  
-The array is dense  
-Array name: &lt;current working directory&gt;/my_workspace/sparse_arrays/my_array_B  
-Attributes: a1 a2 a3  
-The array is sparse
+[[/images/Example_4_2.png|ALT TEXT]]
 
 [Back to Example Summary](#examples)
 
