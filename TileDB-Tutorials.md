@@ -1926,7 +1926,7 @@ Below we provide a wide set of examples for using the TileDB C API. The examples
 
 <a name="example_1"></a>
 
-## Example#1: Creating Workspaces and Groups
+## Example #1: Creating Workspaces and Groups
 
 [tiledb_workspace_group_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_workspace_group_create.cc)
 
@@ -1944,7 +1944,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_2"></a>
 
-## Example#2: Creating a Dense Array
+## Example #2: Creating a Dense Array
 
 [tiledb_array_create_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_dense.cc)
 
@@ -1964,7 +1964,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_3"></a>
 
-## Example#3: Creating a Sparse Array
+## Example #3: Creating a Sparse Array
 
 [tiledb_array_create_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_create_sparse.cc)
 
@@ -1984,7 +1984,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_4"></a>
 
-## Example#4: Primitive Array Operations
+## Example #4: Primitive Array Operations
 
 [tiledb_array_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_primitive.cc)
 
@@ -2003,7 +2003,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_5"></a>
 
-## Example#5: Writing to a Dense Array (1/2)
+## Example #5: Writing to a Dense Array (1/2)
 
 [tiledb_array_write_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_1.cc)
 
@@ -2022,7 +2022,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_6"></a>
 
-## Example#6: Writing to a Dense Array (2/2)
+## Example #6: Writing to a Dense Array (2/2)
 
 [tiledb_array_write_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_2.cc)
 
@@ -2041,7 +2041,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_7"></a>
 
-## Example#7: Writing to a Dense Array in Sorted Mode
+## Example #7: Writing to a Dense Array in Sorted Mode
 
 [tiledb_array_write_dense_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_dense_sorted.cc)
 
@@ -2060,7 +2060,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_8"></a>
 
-## Example#8: Writing to a Sparse Array (1/4)
+## Example #8: Writing to a Sparse Array (1/4)
 
 [tiledb_array_write_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_1.cc)
 
@@ -2079,7 +2079,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_9"></a>
 
-## Example#9: Writing to a Sparse Array (2/4)
+## Example #9: Writing to a Sparse Array (2/4)
 
 [tiledb_array_write_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_2.cc)
 
@@ -2098,7 +2098,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_10"></a>
 
-## Example#10: Writing to a Sparse Array (3/4)
+## Example #10: Writing to a Sparse Array (3/4)
 
 [tiledb_array_write_sparse_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_3.cc)
 
@@ -2117,7 +2117,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_11"></a>
 
-## Example#11: Writing to a Sparse Array (4/4)
+## Example #11: Writing to a Sparse Array (4/4)
 
 [tiledb_array_write_sparse_4.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_write_sparse_4.cc)
 
@@ -2136,7 +2136,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_12"></a>
 
-## Example#12: Updating a Dense Array (1/2)
+## Example #12: Updating a Dense Array (1/2)
 
 [tiledb_array_update_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_1.cc)
 
@@ -2155,7 +2155,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_13></a>
 
-## Example#13: Updating a Dense Array (2/2)
+## Example #13: Updating a Dense Array (2/2)
 
 [tiledb_array_update_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_dense_2.cc)
 
@@ -2174,7 +2174,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_14"></a>
 
-## Example#14: Updating a Sparse Array (1/2)
+## Example #14: Updating a Sparse Array (1/2)
 
 [tiledb_array_update_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_1.cc)
 
@@ -2193,7 +2193,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_15"></a>
 
-## Example#15: Updating a Sparse Array (2/2)
+## Example #15: Updating a Sparse Array (2/2)
 
 [tiledb_array_update_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_update_sparse_2.cc)
 
@@ -2212,7 +2212,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_16"></a>
 
-## Example#16: Writing to a Dense Array in Parallel (1/2)
+## Example #16: Writing to a Dense Array in Parallel (1/2)
 
 [tiledb_array_parallel_write_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_1.cc)
 
@@ -2231,7 +2231,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_17"></a>
 
-## Example#17: Writing to a Dense Array in Parallel (2/2)
+## Example #17: Writing to a Dense Array in Parallel (2/2)
 
 [tiledb_array_parallel_write_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_dense_2.cc)
 
@@ -2250,7 +2250,7 @@ Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no 
 
 <a name="example_18"></a>
 
-## Example#18: Writing to a Sparse Array in Parallel (1/2)
+## Example #18: Writing to a Sparse Array in Parallel (1/2)
 
 [tiledb_array_parallel_write_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_1.cc)
 
@@ -2269,7 +2269,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_19"></a>
 
-## Example#19: Writing to a Sparse Array in Parallel (2/2)
+## Example #19: Writing to a Sparse Array in Parallel (2/2)
 
 [tiledb_array_parallel_write_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_write_sparse_2.cc)
 
@@ -2288,7 +2288,7 @@ Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no 
 
 <a name="example_20"></a>
 
-## Example#20: Consolidating Arrays
+## Example #20: Consolidating Arrays
 
 [tiledb_array_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_consolidate.cc)
 
@@ -2307,7 +2307,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_21"></a>
 
-## Example#21: Reading from a Dense Array (1/3)
+## Example #21: Reading from a Dense Array (1/3)
 
 [tiledb_array_read_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_1.cc)
 
@@ -2326,7 +2326,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_22"></a>
 
-## Example#22: Reading from a Dense Array (2/3)
+## Example #22: Reading from a Dense Array (2/3)
 
 [tiledb_array_read_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_2.cc)
 
@@ -2345,7 +2345,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_23"></a>
 
-## Example#23: Reading from a Dense Array (3/3)
+## Example #23: Reading from a Dense Array (3/3)
 
 [tiledb_array_read_dense_3.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_3.cc)
 
@@ -2364,7 +2364,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_24"></a>
 
-## Example#24: Reading from a Dense Array in Sorted Mode
+## Example #24: Reading from a Dense Array in Sorted Mode
 
 [tiledb_array_read_dense_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_dense_sorted.cc)
 
@@ -2383,7 +2383,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_25"></a>
 
-## Example#25: Reading from a Dense Array With Empty Cells
+## Example #25: Reading from a Dense Array With Empty Cells
 
 This example demonstrates how to read a subarray from a dense array that contains empty cells. This example is identical to [Example #22](#example_22), with the difference that we only write a single tile (the lower right one) in the array. Therefore, now the subarray overlaps also with empty cells.
 
@@ -2400,7 +2400,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_26"></a>
 
-## Example#26: Reading from a Sparse Array (1/2)
+## Example #26: Reading from a Sparse Array (1/2)
 
 [tiledb_array_read_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_1.cc)
 
@@ -2419,7 +2419,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_27"></a>
 
-## Example#27: Reading from a Sparse Array (2/2)
+## Example #27: Reading from a Sparse Array (2/2)
 
 [tiledb_array_read_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_2.cc)
 
@@ -2448,7 +2448,7 @@ Now delete my_workspace in your current working directory and ~/.tiledb, and run
 
 <a name="example_28"></a>
 
-## Example#28: Reading from a Sparse Array in Sorted Mode
+## Example #28: Reading from a Sparse Array in Sorted Mode
 
 [tiledb_array_read_sparse_sorted.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_read_sparse_sorted.cc)
 
@@ -2465,7 +2465,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 [Back to Example Summary](#examples)
 
-## Example#29: Using a Dense Array Iterator
+## Example #29: Using a Dense Array Iterator
 
 [tiledb_array_iterator_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_dense.cc)
 
@@ -2484,7 +2484,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_30"></a>
 
-## Example#30: Using a Sparse Array Iterator
+## Example #30: Using a Sparse Array Iterator
 
 [tiledb_array_iterator_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_iterator_sparse.cc)
 
@@ -2503,7 +2503,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_31"></a>
 
-## Example#31: Reading from a Dense Array in Parallel (1/2)
+## Example #31: Reading from a Dense Array in Parallel (1/2)
 
 [tiledb_array_parallel_read_dense_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_1.cc)
 
@@ -2522,7 +2522,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_32"></a>
 
-## Example#32: Reading from a Dense Array in Parallel (2/2)
+## Example #32: Reading from a Dense Array in Parallel (2/2)
 
 [tiledb_array_parallel_read_dense_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_dense_2.cc)
 
@@ -2541,7 +2541,7 @@ Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no 
 
 <a name="example_33"></a>
 
-## Example#33: Reading from a Sparse Array in Parallel (1/2)
+## Example #33: Reading from a Sparse Array in Parallel (1/2)
 
 [tiledb_array_parallel_read_sparse_1.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_1.cc)
 
@@ -2560,7 +2560,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_34"></a>
 
-## Example#34: Reading from a Sparse Array in Parallel (2/2)
+## Example #34: Reading from a Sparse Array in Parallel (2/2)
 
 [tiledb_array_parallel_read_sparse_2.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_read_sparse_2.cc)
 
@@ -2579,7 +2579,7 @@ Make sure to compile TileDB with flag OPENMP=1. Also make sure that there is no 
 
 <a name="example_35"></a>
 
-## Example#35: Consolidating a Dense Array in Parallel
+## Example #35: Consolidating a Dense Array in Parallel
 
 [tiledb_array_parallel_consolidate_dense.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_dense.cc)
 
@@ -2598,7 +2598,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_36"></a>
 
-## Example#36: Consolidating a Sparse Array in Parallel
+## Example #36: Consolidating a Sparse Array in Parallel
 
 [tiledb_array_parallel_consolidate_sparse.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_array_parallel_consolidate_sparse.cc)
 
@@ -2617,7 +2617,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_37"></a>
 
-## Example#37: Creating Metadata
+## Example #37: Creating Metadata
 
 [tiledb_metadata_create.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_create.cc)
 
@@ -2637,7 +2637,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_38"></a>
 
-## Example#38: Primitive Metadata Operations
+## Example #38: Primitive Metadata Operations
 
 [tiledb_metadata_primitive.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_primitive.cc)
 
@@ -2656,7 +2656,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_39"></a>
 
-## Example#39: Writing Metadata
+## Example #39: Writing Metadata
 
 [tiledb_metadata_write.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_write.cc)
 
@@ -2676,7 +2676,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_40"></a>
 
-## Example#40: Updating Metadata
+## Example #40: Updating Metadata
 
 [tiledb_metadata_update.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_update.cc)
 
@@ -2695,7 +2695,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_41"></a>
 
-## Example#41: Consolidating Metadata
+## Example #41: Consolidating Metadata
 
 [tiledb_metadata_consolidate.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_consolidate.cc)
 
@@ -2714,7 +2714,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_42"></a>
 
-## Example#42: Reading Metadata
+## Example #42: Reading Metadata
 
 [tiledb_metadata_read.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_read.cc)
 
@@ -2733,7 +2733,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_43"></a>
 
-## Example#43: Using a Metadata Iterator
+## Example #43: Using a Metadata Iterator
 
 [tiledb_metadata_iterator.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_metadata_iterator.cc)
 
@@ -2752,7 +2752,7 @@ Make sure that there is no directory called my_workspace in your current working
 
 <a name="example_44"></a>
 
-## Example#44: Clearing, Deleting and Moving TileDB objects
+## Example #44: Clearing, Deleting and Moving TileDB objects
 
 [tiledb_clear_delete_move.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_clear_delete_move.cc)
 
@@ -2790,7 +2790,7 @@ $ ./tiledb_workspace_group_create
 
 <a name="example_46"></a>
 
-## Example#46: Listing the TileDB Objects in a Directory
+## Example #46: Listing the TileDB Objects in a Directory
 
 [tiledb_ls.cc](https://github.com/OmicsDataAutomation/TileDB/blob/master/examples/src/tiledb_ls.cc)
 
