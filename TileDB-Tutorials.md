@@ -628,16 +628,15 @@ mpi_comm_ `The MPI communicator.`
 
 read_method_ `The method for reading data from a file.` It can be one of the following:
 
-<b>TILEDB_IO_MMAP</b> (use of memory map) <br>
-<b>TILEDB_IO_READ/b> (standard OS read) <br>
+<b>TILEDB_IO_MMAP</b> (use of memory map)<br>
+<b>TILEDB_IO_READ</b> (standard OS read)<br>
 <b>TILEDB_IO_MPI</b> (use of MPI-IO)
 
 
 write_method_ `The method for writing data to a file.` It can be one of the following:
-```
-* TILEDB_IO_WRITE (standard OS write)
-* TILEDB_IO_MPI (use of MPI-IO)
-```
+
+<b>TILEDB_IO_WRITE</b> (standard OS write)<br>
+<b>TILEDB_IO_MPI>/b> (use of MPI-IO)
 
 <a name="context"></a>
 
@@ -646,42 +645,34 @@ Context
 
 **typedef struct** TileDB_CTX TileDB_CTX;
 
+```
 The TileDB context encapsulates the various TileDB modules (which are implemented in C++), and constitutes the state maintained throughout the subsequent TileDB C API calls. The user must initialize a TileDB context prior to using any other TileDB C API (via tiledb_ctx_init), and always finalize it when done using the API (via tiledb_ctx_finalize).
+```
 
-TILEDB_EXPORT **int** tiledb_ctx_init(  
+TILEDB_EXPORT <b>int</b> tiledb_ctx_init(  
     TileDB_CTX** tiledb_ctx,  
-    **const** TileDB_Config* tiledb_config);
+    <b>const</b> TileDB_Config* tiledb_config);
 
 Initializes a TileDB context. This function should always be called before invoking any other TileDB C API function.
 
 **Parameters**
 
-tiledb_ctx
+tiledb_ctx `The TileDB context to be initialized.`
 
-The TileDB context to be initialized.
+tiledb_config `The TileDB configuration parameters. If it is NULL, then TileDB will use its default configuration parameters.`
 
-tiledb_config
+**Returns** `TILEDB_OK on success, and TILEDB_ERR on error.`
 
-The TileDB configuration parameters. If it is NULL, then TileDB will use its default configuration parameters.
-
-**Returns**
-
-TILEDB_OK on success, and TILEDB_ERR on error.
-
-TILEDB_EXPORT **int** tiledb_ctx_finalize(  
+TILEDB_EXPORT <b>int</b> tiledb_ctx_finalize(  
     TileDB_CTX* tiledb_ctx);
 
 Finalizes the TileDB context, cleaning the maintained state and freeing the memory allocated for pointer tiledb_ctx. This function should always be called when done using the TileDB C API.
 
 **Parameters**
 
-tiledb_ctx
+tiledb_ctx `The TileDB context to be finalized.`
 
-The TileDB context to be finalized.
-
-**Returns**
-
-TILEDB_OK on success, and TILEDB_ERR on error.
+**Returns** `TILEDB_OK on success, and TILEDB_ERR on error.`
 
 <a name="workspace_group"></a>
 
