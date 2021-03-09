@@ -179,21 +179,29 @@ Fortunately, TileDB supports two additional write modes, called TILEDB_ARRAY_WRI
 
 ### Loading into Sparse Fragments
 
-There are two different modes for creating sparse fragments. In the first, the user provides cell buffers to write. These buffers must be sorted in the global cell order. There are three differences with the dense case. First, the user provides values only for the **non-empty** cells. Second, the user includes an extra buffer with the coordinates of the non-empty cells. The coordinates must be defined as an extra attribute upon the initialization of the array prior to writing, with the special name TILEDB_COORDS. Third, TileDB maintains some extra **write state** information for each created data tile (recall that a data tile may be different from a space tile). Specifically, it counts the number of cells seen so far and, for every \\(c\\) cells (where \\(c\\) is the data tile capacity specified upon array creation), TileDB stores the minimum bounding rectangle (MBR) and the bounding coordinates (first and last coordinates) of the data tile. Note that the MBR initially includes the first coordinates in the data tile, and expands as more coordinates are seen. For each data tile, TileDB stores its MBR and bounding coordinates into the fragment bookkeeping.
+There are two different modes for creating sparse fragments. In the first, the user provides cell buffers to write. These buffers must be sorted in the global cell order. There are three differences with the dense case.
 
-[Figure 12](#figure_12) illustrates an example, using the same sparse array as [Figure 7](#figure_7), and assuming that the user has specified the coordinates as the last attribute after a1 and a2. The figure shows the logical view of the array, as well as the contents of the buffers when the user populates the array with a single write operation. Similar to the dense case, the user may populate the array with multiple write API calls, as shown at the lower part of the figure.
+1. The user provides values only for the **non-empty** cells.
+2. The user includes an extra buffer with the coordinates of the non-empty cells. The coordinates must be defined as an extra attribute upon the initialization of the array prior to writing, with the special name TILEDB_COORDS.
+3. Third, TileDB maintains some extra **write state** information for each created data tile (recall that a data tile may be different from a space tile). Specifically, it counts the number of cells seen so far and, for every (c) cells (where (c) is the data tile capacity specified upon array creation), TileDB stores the minimum bounding rectangle (MBR) and the bounding coordinates (first and last coordinates) of the data tile. Note that the MBR initially includes the first coordinates in the data tile, and expands as more coordinates are seen. For each data tile, TileDB stores its MBR and bounding coordinates into the fragment bookkeeping.
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_12.png) **Figure 12:** Writing to sparse fragments
+[Figure 12](#figure_12) illustrates an example, using the same sparse array as [Figure 7](#figure_7), and assuming that the user has specified the coordinates as the last attribute after a1 and a2. The figure shows the logical view of the array, as well as the contents of the buffers when the user populates the array with a single write operation. Similar to the dense case, the user may populate the array with multiple write API calls.
+
+<a name="figure_12"></a>
+
+[[/images/Figure_12.png|ALT TEXT]]
 
 Sparse fragments are typically created when random updates arrive at the system, and it may be cumbersome for the user to sort the random cells along the global order. To handle this, TileDB also enables the user to provide **unsorted** cell buffers to write. This mode is called TILEDB_ARRAY_WRITE_UNSORTED in the C API (whereas the mode for writing sorted cells is called TILEDB_ARRAY_WRITE). TileDB internally sorts the buffers (using multiple threads), and then proceeds as explained above for the sorted case. Due to this internal sorting, write call in unsorted mode creates a **separate fragment**. Therefore, the write operations in this mode are not simple append operations as in the sorted cell mode, but they are rather similar to the **sorted runs** of the traditional [Merge Sort](https://en.wikipedia.org/wiki/Merge_sort) algorithm. We will soon explain that TileDB can effectively merge all the sorted fragments into a single one.
 
 [Figure 13](#figure_13) demonstrates the unsorted mode of operation for the same array as in [Figure 12](#figure_12). The figure displays the contents of the user's buffers. Observe that the cell coordinates in buffers[3] are not sorted on the array global cell order. Also observe that there is a one-to-one correspondence between the coordinates and the cell values in the rest of the buffers. TileDB will internally sort all the values properly, prior to writing the data to the files. Eventually, the written data will correspond to the logical view of [Figure 12](#figure_12), and the physical storage will be identical to that of [Figure 7](#figure_7).
 
-![](/web/20171130001625im_/http://istc-bigdata.org/tiledb/tutorials/tiledb_mechanics_101_figures/Figure_13.png) **Figure 13:** Writing to sparse fragments in unsorted mode
+<a name="figure_13"></a>
+
+[[/images/Figure_13.png|ALT TEXT]]
 
 The unsorted mode of operation allows multiple writes as well. However, there are two differences as compared to the multiple writes in the sorted cell mode. The lower part of [Figure 13](#figure_13) depicts the contents of the buffers for two writes. The first difference is that the attribute buffers **must be synchronized**, i.e., there must be a one-to-one correspondence between the values of each cell across all attributes. The second difference is that each write will create a **new fragment**, i.e., a new sub directory under the array directory, as shown in the figure.
 
-Note that the TILEDB\_ARRAY\_WRITE mode for sparse arrays is much more efficient than TILEDB\_ARRAY\_WRITE_UNSORTED. This is becuase the latter involves an in-memory sorting. Therefore, if the user is certain that the data in her buffers follow the array cell order, she must always use TILEDB\_ARRAY\_WRITE.
+Note that the TILEDB_ARRAY_WRITE mode for sparse arrays is much more efficient than TILEDB_ARRAY_WRITE_UNSORTED. This is becuase the latter involves an in-memory sorting. Therefore, if the user is certain that the data in their buffers follow the array cell order, they must always use TILEDB_ARRAY_WRITE.
 
 ### Updating Dense Arrays
 
