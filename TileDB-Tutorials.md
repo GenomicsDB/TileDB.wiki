@@ -624,14 +624,14 @@ home_ `The TileDB home directory.`
    If it is set to "" (empty string) or NULL, then the default home directory will be used, which is ~/.tiledb/.
 
 mpi_comm_ `The MPI communicator.`
-   Use NULL, it no MPI is used.`
+   Use NULL, if no MPI is used.`
 
 read_method_ `The method for reading data from a file.` It can be one of the following:
-```
-<b>TILEDB_IO_MMAP<\b> (use of memory map)
-* TILEDB_IO_READ (standard OS read)
-* TILEDB_IO_MPI (use of MPI-IO)
-```
+<code>
+&nbsp;&nbsp;<b>TILEDB_IO_MMAP<\b> (use of memory map) <br>
+* TILEDB_IO_READ (standard OS read) <br>
+* TILEDB_IO_MPI (use of MPI-IO) <br>
+</code>
 
 write_method_ `The method for writing data to a file.` It can be one of the following:
 ```
