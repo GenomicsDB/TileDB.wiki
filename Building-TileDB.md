@@ -88,7 +88,7 @@ If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen
 
 Run:
 
-    git clone https://github.com/Intel-HLS/TileDB.git
+    git clone https://github.com/OmicsDataAutomation/TileDB.git
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
